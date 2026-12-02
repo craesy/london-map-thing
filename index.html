@@ -22,7 +22,7 @@
 <div id="side"><b>Lines</b> (click to pin)</div>
 <div id="wrap">
   <svg id="map" viewBox="0 0 4032 2922.48">
-    <image href="base.svg" width="4032" height="2922.48"/>
+    <!-- <image href="base.svg" width="4032" height="2922.48"/> -->
     <rect id="dim" width="4032" height="2922.48"/>
     <g id="show"></g>
     <g id="hit"></g>
@@ -34,12 +34,25 @@ const NS = "http://www.w3.org/2000/svg";
 const svg = document.getElementById("map"), show = document.getElementById("show"),
       hit = document.getElementById("hit"), dim = document.getElementById("dim"),
       tip = document.getElementById("tip"), side = document.getElementById("side");
+
+const wrap = document.getElementById("wrap");
+      
 let pinned = null;
+
+// svg background rather than img
+
+fetch("base.svg").then(r => r.text()).then(text => {
+  const root = new DOMParser().parseFromString(text, "image/svg+xml").documentElement;
+  for (const child of [...root.children]) {
+    svg.insertBefore(document.importNode(child, true), dim);
+  }
+})
+
 
 function highlight(line) {
   const active = line || pinned;
   dim.style.opacity = active ? 0.8 : 0;
-  for (const p of show.children) p.style.display = p.dataset.line === active ? "" : "none";
+  for (const p of show.children) p.style.display = (p.dataset.line === active || p.dataset.route === active) ? "" : "none";
   for (const d of side.querySelectorAll("div")) d.classList.toggle("on", d.dataset.line === pinned);
 }
 
@@ -51,7 +64,7 @@ fetch("lines.json").then(r => r.json()).then(strokes => {
       p.setAttribute("d", s.d);
       p.setAttribute("stroke-width", w);
       if (layer === show) { p.setAttribute("stroke", s.colour); p.style.display = "none"; }
-      Object.assign(p.dataset, { line: s.line, tph: s.tph ?? "", id: s.id });
+      Object.assign(p.dataset, { line: s.line, tph: s.tph ?? "", id: s.id, route: s.route });
       layer.appendChild(p);
     }
     if (s.role === "main") colours[s.line] ??= s.colour;
@@ -69,15 +82,15 @@ fetch("lines.json").then(r => r.json()).then(strokes => {
 });
 
 hit.addEventListener("mouseover", e => {
-  const { line, tph } = e.target.dataset;
-  highlight(line);
+  const { line, tph, route } = e.target.dataset;
+  highlight(route);
   tip.textContent = tph ? `${line} · at least ${tph} tph` : line;
   tip.style.display = "block";
 });
 hit.addEventListener("mouseout", () => { highlight(null); tip.style.display = "none"; });
-hit.addEventListener("click", e => { pinned = pinned === e.target.dataset.line ? null : e.target.dataset.line; highlight(null); });
+hit.addEventListener("click", e => { pinned = pinned === e.target.dataset.line ? null : e.target.dataset.route; highlight(null); });
 svg.addEventListener("mousemove", e => {
-  const r = svg.getBoundingClientRect();
+  const r = wrap.getBoundingClientRect();
   tip.style.left = e.clientX - r.left + 14 + "px";
   tip.style.top = e.clientY - r.top + 14 + "px";
 });
@@ -85,21 +98,57 @@ svg.addEventListener("mousemove", e => {
 // Pan (drag) + zoom (wheel) by editing the viewBox
 let vb = [0, 0, 4032, 2922.48], drag = null;
 const setVB = () => svg.setAttribute("viewBox", vb.join(" "));
+
+
+let scale = 1, ox = 0, oy = 0, settle;
+svg.style.transformOrigin = "0 0";
+
+// Anti lag, render one scroll has stopped
+
 svg.addEventListener("wheel", e => {
   e.preventDefault();
-  const r = svg.getBoundingClientRect(), k = e.deltaY > 0 ? 1.15 : 1 / 1.15;
-  const mx = vb[0] + (e.clientX - r.left) / r.width * vb[2], my = vb[1] + (e.clientY - r.top) / r.height * vb[3];
-  vb = [mx - (mx - vb[0]) * k, my - (my - vb[1]) * k, vb[2] * k, vb[3] * k];
-  setVB();
+  const r = wrap.getBoundingClientRect();
+  const k = e.deltaY > 0 ? 1 / 1.15 : 1.15;
+  const px = e.clientX - r.left, py = e.clientY - r.top;
+  ox = px - (px - ox) * k;
+  oy = py - (py - oy) * k;
+  scale *= k;
+  svg.style.transform = `translate(${ox}px, ${oy}px) scale(${scale})`;
+  clearTimeout(settle);
+  settle = setTimeout(commit, 150);
 }, { passive: false });
-svg.addEventListener("mousedown", e => { drag = [e.clientX, e.clientY, vb[0], vb[1]]; });
-addEventListener("mouseup", () => { drag = null; });
+
+function commit() {
+  clearTimeout(settle);
+  if (scale === 1 && !ox && !oy) return;
+  const r = wrap.getBoundingClientRect();
+  const s = Math.max(vb[2] / r.width, vb[3] / r.height);
+  const x0 = vb[0] - (r.width * s - vb[2]) / 2, y0 = vb[1] - (r.height * s - vb[3]) / 2;
+  vb = [x0 - ox / scale * s, y0 - oy / scale * s, r.width * s / scale, r.height * s / scale];
+  scale = 1; ox = oy = 0;
+  svg.style.transform = "";
+  setVB();
+}
+
+
+svg.addEventListener("mousedown", e => { commit(); drag = [e.clientX, e.clientY]; });
+
+addEventListener("mouseup", () => {
+  if (!drag) return;
+  drag = null;
+  commit();
+});
+
 addEventListener("mousemove", e => {
   if (!drag) return;
-  const r = svg.getBoundingClientRect(), s = Math.max(vb[2] / r.width, vb[3] / r.height);
-  vb[0] = drag[2] - (e.clientX - drag[0]) * s; vb[1] = drag[3] - (e.clientY - drag[1]) * s;
-  setVB();
+  ox += e.clientX - drag[0];
+  oy += e.clientY - drag[1];
+  drag = [e.clientX, e.clientY];
+  svg.style.transform = `translate(${ox}px, ${oy}px) scale(${scale})`;
 });
+
+
+
 </script>
 </body>
 </html>

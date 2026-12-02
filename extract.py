@@ -1,14 +1,13 @@
-"""Extract tagged line strokes + station labels from london_frequency_map.pdf.
+"""Extract tagged line strokes + station labels from map. """
 
-Outputs (same coordinate space as the PDF/SVG, 1 unit = 1 pt, origin top-left):
-  palette.json  colour -> line name (read from the map's own legend)
-  lines.json    one entry per stroke: line, colour, width, tph, role, SVG path d
-  stations.json station label text + bounding box
-"""
+
 import json
 import sys
 
 import pymupdf
+import math
+import re
+
 
 PDF = sys.argv[1] if len(sys.argv) > 1 else "/Users/wpp18471/Downloads/london_frequency_map.pdf"
 LEGEND_TOP = 2700  # everything below this y is key/legend, not map
@@ -120,6 +119,36 @@ def main():
             "bbox": [round(v, 1) for v in d["rect"]],
             "d": to_d(d["items"]),
         })
+
+
+    # individual line parse: join strokes whose ends touch (within 1pt) into routes
+    def ends(s):
+        nums = [float(n) for n in re.findall(r"-?\d+\.?\d*", s["d"])]
+        return (nums[0], nums[1]), (nums[-2], nums[-1])
+
+    parent = list(range(len(lines)))
+
+    def root(i):
+        while parent[i] != i:
+            i = parent[i]
+        return i
+
+    pts = [ends(s) for s in lines]
+    for a in range(len(lines)):
+        for b in range(a + 1, len(lines)):
+            if lines[a]["line"] == lines[b]["line"] and any(
+                math.dist(p, q) < 1 for p in pts[a] for q in pts[b]
+            ):
+                parent[root(a)] = root(b)
+
+    route_no = {}
+    for i, s in enumerate(lines):
+        per_line = route_no.setdefault(s["line"], {})
+        r = root(i)
+        if r not in per_line:
+            per_line[r] = len(per_line) + 1
+        s["route"] = f'{s["line"]} {per_line[r]}'
+
 
     stations = []
     for b in page.get_text("dict")["blocks"]:
