@@ -14,8 +14,34 @@
   svg { width: 100%; height: 100%; cursor: grab; }
   #dim { fill: #fff; opacity: 0; pointer-events: none; transition: opacity .15s; }
   #marks path { pointer-events: none; }
+  #labelsTop { fill: #000; stroke: #fff; stroke-width: 2; stroke-linejoin: round; paint-order: stroke; pointer-events: none; }
+  #bridges path { fill: none; pointer-events: none; stroke-linejoin: round; }
   #show path { fill: none; stroke-linecap: butt; pointer-events: none; }
   #hit path { fill: none; stroke: transparent; pointer-events: stroke; cursor: pointer; }
+  #info { position: absolute; top: 10px; right: 10px; width: 270px; max-height: calc(100% - 20px); overflow: auto; box-sizing: border-box;
+          background: #fff; border-radius: 8px; box-shadow: 0 2px 12px rgba(0,0,0,.25); padding: 10px 12px; display: none; }
+  #info h3 { margin: 0 0 2px; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+  #info h3 i { width: 14px; height: 14px; border-radius: 3px; flex: none; }
+  #info .sub { color: #666; margin-bottom: 8px; }
+  #info .status { padding: 6px 8px; border-radius: 6px; margin-bottom: 4px; font-weight: 600; }
+  #info .reason { font-size: 12px; font-weight: 400; margin-top: 4px; }
+  #info .good { background: #e3f4e6; color: #145c26; }
+  #info .warn { background: #fff3d6; color: #7a5200; }
+  #info .bad  { background: #fde2e1; color: #8f1d16; }
+  #info .none { background: #f0f0f0; color: #555; font-weight: 400; }
+  #info ol, #info ul { margin: 4px 0 0; padding-left: 24px; }
+  #info li { padding: 1px 0; }
+  #info li[data-i] { cursor: pointer; }
+  #info li[data-i]:hover { text-decoration: underline; }
+  #info button { font: inherit; border: 0; background: #eee; border-radius: 4px; padding: 2px 8px; cursor: pointer; margin-bottom: 6px; }
+  #info .chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 8px; }
+  #info .chip { display: flex; align-items: center; gap: 4px; background: #f3f3f3; border-radius: 10px; padding: 1px 7px 1px 4px; font-size: 12px; }
+  #info .chip i, #info .plat i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  #info .plat { display: flex; align-items: center; gap: 6px; font-weight: 600; margin: 8px 0 2px; font-size: 12px; }
+  #info .arr { display: flex; gap: 8px; font-size: 12px; padding: 1px 0 1px 16px; }
+  #info .arr span { width: 42px; flex: none; color: #555; text-align: right; }
+  #info .foot { color: #888; font-size: 11px; margin-top: 8px; }
+  #stHit rect, #stHit polygon { fill: transparent; pointer-events: all; cursor: pointer; }
   #tip { position: absolute; pointer-events: none; background: #222; color: #fff; padding: 4px 8px; border-radius: 4px; display: none; white-space: nowrap; }
 </style>
 </head>
@@ -24,31 +50,37 @@
 <div id="wrap">
   <svg id="map" viewBox="0 0 4032 2922.48">
     <!-- <image href="base.svg" width="4032" height="2922.48"/> -->
-    <defs>
-      <mask id="dimMask">
-        <rect width="4032" height="2922.48" fill="#fff"/>
-        <g id="holes"></g>
-      </mask>
-    </defs>
-    <rect id="dim" width="4032" height="2922.48" mask="url(#dimMask)"/>
+    <rect id="dim" width="4032" height="2922.48"/>
     <g id="show"></g>
+    <g id="bridges"></g>
     <g id="marks"></g>
+    <g id="labelsTop"></g>
     <g id="hit"></g>
+    <g id="stHit"></g>
   </svg>
   <div id="tip"></div>
+  <div id="info"></div>
 </div>
 <script>
 const NS = "http://www.w3.org/2000/svg";
-const svg = document.getElementById("map"), show = document.getElementById("show"),
+const svg = document.getElementById("map"), show = document.getElementById("show"), bridgesG = document.getElementById("bridges"),
       hit = document.getElementById("hit"), dim = document.getElementById("dim"),
       tip = document.getElementById("tip"), side = document.getElementById("side");
 
       
 const wrap = document.getElementById("wrap"), marks = document.getElementById("marks");
-const holes = document.getElementById("holes");
+const labelsTop = document.getElementById("labelsTop");
 let links = [], labelBox = {}, labelPoly = {}, markerInfo = {};
+let glyphs = [], labelInkCache = {};
 
 let pinned = null;
+const info = document.getElementById("info");
+let trunkOf = {}, strokeInfo = {};
+let joins = [], routeGroup = {};
+// lines whose thin shared section is redrawn as full-width strands carrying straight on
+const BRIDGE_LINES = new Set(["Thameslink"]);
+let bridgeList = [], bridgedIds = new Set();  // joins from match.html: [[strokeId, strokeId]] → routes lit together
+let routeInfo = {}, lineColour = {}, tflStatus = null, statusError = false, panelKey;
 
 // svg background rather than img
 
@@ -57,61 +89,377 @@ fetch("base.svg").then(r => r.text()).then(text => {
   for (const child of [...root.children]) {
     svg.insertBefore(document.importNode(child, true), dim);
   }
+  // every piece of label ink in the base map: text glyphs (<use>) + text drawn as black shapes (angled names)
+  for (const u of svg.querySelectorAll("use")) glyphs.push({ el: u, x: +u.getAttribute("x"), y: +u.getAttribute("y") });
+  for (const p of svg.querySelectorAll('path[fill="#000000"]')) {
+    const b = p.getBBox();
+    glyphs.push({ el: p, x: b.x + b.width / 2, y: b.y + b.height / 2 });
+  }
+  baseReady = true;
+  highlight(null);
 })
 
-
-function highlight(line) {
-  const active = line || pinned;
-  dim.style.opacity = active ? 0.8 : 0;
-  for (const p of show.children) p.style.display = (p.dataset.line === active || p.dataset.route === active) ? "" : "none";
-  for (const m of marks.children) {
-    const on = m.dataset.routes.split("|").includes(active) || m.dataset.lines.split("|").includes(active);
-    m.style.display = on ? "" : "none";
+function insidePoly(poly, x, y) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i], [xj, yj] = poly[j];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
   }
-  holes.replaceChildren();
-  for (const link of links) {
-    const on = link.markers.some(id => markerInfo[id] &&
-      (markerInfo[id].routes.includes(active) || markerInfo[id].lines.includes(active)));
-    if (!on) continue;
-    for (const key of link.labels) {
-      if (labelPoly[key]) {
-        const h = document.createElementNS(NS, "polygon");
-        h.setAttribute("points", labelPoly[key].join(" "));
-        holes.appendChild(h);
-        continue;
+  return inside;
+}
+
+// the glyphs that make up one station label (worked out once per label)
+function labelInk(key) {
+  if (labelInkCache[key]) return labelInkCache[key];
+  const poly = labelPoly[key], [x0, y0, x1, y1] = labelBox[key];
+  const inside = poly ? (x, y) => insidePoly(poly, x, y)
+                      : (x, y) => x >= x0 - 1 && x <= x1 + 1 && y >= y0 - 1 && y <= y1 + 3;
+  const ink = glyphs.filter(g => inside(g.x, g.y)).map(g => g.el);
+  if (glyphs.length) labelInkCache[key] = ink;
+  return ink;
+}
+
+
+// shared trunks: a route that dead-ends right beside a same-line route carrying on also lights that onward section
+function buildTrunks(strokes) {
+  const main = strokes.filter(s => s.role === "main"), ends = [];
+  for (const s of main) {
+    const n = s.d.match(/-?[\d.]+/g).map(Number), pts = [];
+    for (let i = 0; i < n.length; i += 2) pts.push([n[i], n[i + 1]]);
+    const out = (p, seq) => {
+      const q = seq.find(q => Math.hypot(q[0] - p[0], q[1] - p[1]) > 0.5);
+      if (!q) return null;
+      const l = Math.hypot(p[0] - q[0], p[1] - q[1]);
+      return [(p[0] - q[0]) / l, (p[1] - q[1]) / l];
+    };
+    const a = pts[0], b = pts[pts.length - 1], ua = out(a, pts.slice(1)), ub = out(b, pts.slice(0, -1).reverse());
+    if (ua) ends.push({ s, p: a, u: ua });
+    if (ub) ends.push({ s, p: b, u: ub });
+  }
+  const near = (p, q, d) => Math.abs(p[0] - q[0]) < d && Math.abs(p[1] - q[1]) < d && Math.hypot(p[0] - q[0], p[1] - q[1]) < d;
+  const byLine = {};
+  for (const e of ends) (byLine[e.s.line] ??= []).push(e);
+  const dead = ends.filter(e => !byLine[e.s.line].some(f => f.s !== e.s && f.s.route === e.s.route && near(e.p, f.p, 1.5)));
+  // where a dead end meets another route of the same line heading on the other way, offset sideways by < 20pt
+  const merges = [];
+  for (const e of dead) {
+    let best = null, bd = 20;
+    for (const f of byLine[e.s.line]) {
+      if (f.s.route === e.s.route || e.u[0] * f.u[0] + e.u[1] * f.u[1] > -0.9) continue;
+      const dx = f.p[0] - e.p[0], dy = f.p[1] - e.p[1], d = Math.hypot(dx, dy);
+      if (d < bd && Math.abs(dx * e.u[0] + dy * e.u[1]) < 3) { best = f; bd = d; }
+    }
+    if (best) merges.push({ e, f: best });
+  }
+  const isMerge = (line, q) => dead.some(e => e.s.line === line && near(e.p, q, 20) &&
+    Math.abs((q[0] - e.p[0]) * e.u[0] + (q[1] - e.p[1]) * e.u[1]) < 3);
+  const trunkOf = {};
+  for (const { e, f } of merges) {
+    const got = (trunkOf[e.s.route] ??= new Set()), seen = new Set([f.s]);
+    let todo = [[f.s, f.p]];
+    while (todo.length && seen.size < 400) {
+      const [s, from] = todo.pop();
+      got.add(s.id);
+      for (const q of [ends.find(x => x.s === s && !near(x.p, from, 0.01))?.p].filter(Boolean)) {
+        if (isMerge(s.line, q) && !near(q, f.p, 25)) continue; // reached the far end of the shared section
+        for (const g of byLine[s.line]) if (g.s.route === s.route && !seen.has(g.s) && near(g.p, q, 1.5)) { seen.add(g.s); todo.push([g.s, g.p]); }
       }
-      const [x0, y0, x1, y1] = labelBox[key];
-      const h = document.createElementNS(NS, "rect");
-      h.setAttribute("x", x0 - 1);
-      h.setAttribute("y", y0 - 1);
-      h.setAttribute("width", x1 - x0 + 2);
-      h.setAttribute("height", y1 - y0 + 2);
-      holes.appendChild(h);
+    }
+  }
+  const inner = strokes.filter(s => s.role !== "main"), byId = Object.fromEntries(strokes.map(s => [s.id, s]));
+  const withInner = set => {
+    for (const id of [...set]) {
+      const b = byId[id].bbox;
+      for (const s of inner) if (s.route === byId[id].route && s.bbox[0] >= b[0] - 2 && s.bbox[1] >= b[1] - 2 &&
+                                 s.bbox[2] <= b[2] + 2 && s.bbox[3] <= b[3] + 2) set.add(s.id);
+    }
+    return set;
+  };
+  for (const set of Object.values(trunkOf)) withInner(set);
+
+  // bridges: each branch strand carried across the shared section at its own sideways offset and full width
+  const chainFrom = f => {
+    const pts = [], ids = new Set(), seen = new Set();
+    let s = f.s, from = f.p;
+    while (s && seen.size < 200) {
+      seen.add(s); ids.add(s.id);
+      let p = pathPoints(s.d);
+      if (Math.hypot(p[0][0] - from[0], p[0][1] - from[1]) > Math.hypot(p.at(-1)[0] - from[0], p.at(-1)[1] - from[1])) p.reverse();
+      pts.push(...p);
+      const q = p.at(-1);
+      if (isMerge(s.line, q) && !near(q, f.p, 25)) break;
+      const g = byLine[s.line].find(g => g.s.route === s.route && !seen.has(g.s) && near(g.p, q, 1.5));
+      s = g?.s; from = g?.p;
+    }
+    return { pts: pts.filter((p, i) => !i || Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) > 0.01), ids };
+  };
+  const bridges = [], own = {};
+  const endPts = s => { const q = pathPoints(s.d); return [q[0], q.at(-1)]; };
+  // the stroke of `role` on `route` that ends at p (outside the shared section)
+  const touching = (route, ps, role, skip) => strokes.find(s => s.route === route && s.role === role && !skip.has(s.id) &&
+    endPts(s).some(q => ps.some(p => near(q, p, 1.5))));
+  const stripe = st => st && { colour: st.colour, width: st.width };
+  for (const { e, f } of merges) {
+    if (!BRIDGE_LINES.has(e.s.line)) continue;
+    const { pts, ids } = chainFrom(f);
+    if (pts.length < 2) continue;
+    const t = pts.find(q => Math.hypot(q[0] - pts[0][0], q[1] - pts[0][1]) > 0.5) ?? pts[1];
+    const l = Math.hypot(t[0] - pts[0][0], t[1] - pts[0][1]), n = [-(t[1] - pts[0][1]) / l, (t[0] - pts[0][0]) / l];
+    const off = (e.p[0] - f.p[0]) * n[0] + (e.p[1] - f.p[1]) * n[1];
+    const line = e.s.line, colour = e.s.colour, width = e.s.width;
+    const path = offsetPts(pts, off);
+    bridges.push({ line, route: e.s.route, colour, width, d: toD([e.p, ...path]), ids: withInner(ids),
+                   inner: stripe(touching(e.s.route, [e.p], "inner", ids)) });
+    const key = [...ids].sort().join();
+    if (!own[key]) {
+      const ends2 = [pts[0], pts.at(-1)], m = touching(f.s.route, ends2, "main", ids);
+      own[key] = { line, route: f.s.route, colour: m?.colour ?? colour, width: m?.width ?? width, d: toD(offsetPts(pts, 0)),
+                   ids: withInner(new Set(ids)), inner: stripe(touching(f.s.route, ends2, "inner", ids)) };
+    }
+  }
+  bridges.push(...Object.values(own));
+  return { trunkOf, merges, bridges };
+}
+
+// points along an M/L/C path, with curves sampled
+function pathPoints(d) {
+  const t = d.match(/[MLC]|-?\d*\.?\d+(?:e-?\d+)?/g), pts = [];
+  let cmd, cur = [0, 0];
+  for (let i = 0; i < t.length;) {
+    if (/[MLC]/.test(t[i])) cmd = t[i++];
+    if (cmd === "C") {
+      const c = t.slice(i, i + 6).map(Number); i += 6;
+      for (let k = 1; k <= 8; k++) {
+        const u = k / 8, v = 1 - u, w = [v * v * v, 3 * v * v * u, 3 * v * u * u, u * u * u];
+        pts.push([0, 1].map(j => w[0] * cur[j] + w[1] * c[j] + w[2] * c[2 + j] + w[3] * c[4 + j]));
+      }
+      cur = [c[4], c[5]];
+    } else { cur = [+t[i], +t[i + 1]]; i += 2; pts.push(cur); }
+  }
+  return pts;
+}
+
+// shift a polyline sideways by `off` (positive = left of travel direction)
+function offsetPts(pts, off) {
+  pts = cleanPts(pts);
+  if (!off) return pts;
+  const W = 3;  // normals from points ±3pt away, so small kinks don't swing them
+  const out = pts.map((p, i) => {
+    const a = pts[Math.max(i - W, 0)], b = pts[Math.min(i + W, pts.length - 1)];
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    return [p[0] - off * (b[1] - a[1]) / l, p[1] + off * (b[0] - a[0]) / l];
+  });
+  return removeLoops(out);
+}
+
+// strokes overlap slightly where they meet; drop those back-steps, then resample every 1pt
+function cleanPts(pts) {
+  let q = [pts[0]];
+  for (const p of pts.slice(1)) if (Math.hypot(p[0] - q.at(-1)[0], p[1] - q.at(-1)[1]) > 0.8) q.push(p);
+  if (q.length > 1 && Math.hypot(pts.at(-1)[0] - q.at(-1)[0], pts.at(-1)[1] - q.at(-1)[1]) > 0.01) q[q.length - 1] = pts.at(-1);
+  for (let changed = true; changed;) {
+    changed = false;
+    for (let i = 1; i < q.length - 1; i++) {
+      const u = [q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1]], v = [q[i + 1][0] - q[i][0], q[i + 1][1] - q[i][1]];
+      if (u[0] * v[0] + u[1] * v[1] < -0.3 * Math.hypot(...u) * Math.hypot(...v)) { q.splice(i, 1); changed = true; i--; }
+    }
+  }
+  const out = [q[0]];
+  let carry = 0;
+  for (let i = 1; i < q.length; i++) {
+    const a = q[i - 1], b = q[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    for (let t = 1 - carry; t < l; t += 1) out.push([a[0] + (b[0] - a[0]) * t / l, a[1] + (b[1] - a[1]) * t / l]);
+    carry = (l - (1 - carry)) % 1;
+    if (carry < 0) carry += l;
+  }
+  out.push(q.at(-1));
+  return out;
+}
+
+// on the inside of a tight bend an offset line folds back on itself; cut those loops out
+function removeLoops(pts) {
+  const cross = (a, b, c, d) => {
+    const r = [b[0] - a[0], b[1] - a[1]], q = [d[0] - c[0], d[1] - c[1]], den = r[0] * q[1] - r[1] * q[0];
+    if (Math.abs(den) < 1e-9) return null;
+    const t = ((c[0] - a[0]) * q[1] - (c[1] - a[1]) * q[0]) / den, u = ((c[0] - a[0]) * r[1] - (c[1] - a[1]) * r[0]) / den;
+    return t > 0 && t < 1 && u > 0 && u < 1 ? [a[0] + t * r[0], a[1] + t * r[1]] : null;
+  };
+  for (let i = 0; i < pts.length - 3; i++) {
+    for (let j = Math.min(pts.length - 2, i + 80); j >= i + 2; j--) {
+      const x = cross(pts[i], pts[i + 1], pts[j], pts[j + 1]);
+      if (x) { pts.splice(i + 1, j - i, x); break; }
+    }
+  }
+  return pts;
+}
+const toD = pts => "M" + pts.map(p => p.map(v => v.toFixed(2)).join(" ")).join(" L");
+
+// routes joined in match.html act as one: routeGroup[route] = every route in its group
+function buildJoinGroups() {
+  routeGroup = {};
+  const parent = {};
+  const root = r => { while (parent[r] && parent[r] !== r) r = parent[r]; return r; };
+  for (const [a, b] of joins) {
+    const ra = root(strokeInfo[a]?.route), rb = root(strokeInfo[b]?.route);
+    if (ra && rb && ra !== rb) parent[ra] = rb;
+  }
+  const groups = {};
+  for (const r of Object.keys(parent)) (groups[root(r)] ??= new Set([root(r)])).add(r);
+  for (const g of Object.values(groups)) for (const r of g) routeGroup[r] = [...g];
+}
+
+// base-map copies of strokes redrawn in Illustrator (and their white casings): hidden while their line is lit so the old thin trunk doesn't show through
+let baseTwins = null, twinIds = null, baseReady = false;
+function findTwins() {
+  if (baseTwins || !twinIds || !baseReady) return;
+  const toShow = show.getScreenCTM().inverse();
+  const want = twinIds.map(id => strokeInfo[id]).filter(Boolean);
+  const cols = new Set(want.map(s => s.colour.toLowerCase()));
+  baseTwins = [];
+  for (const el of svg.querySelectorAll("path[stroke]")) {
+    const c = el.getAttribute("stroke").toLowerCase();
+    const casing = c === "#ffffff" && +el.getAttribute("stroke-width") <= 8;
+    if (!(cols.has(c) || casing) || el.closest("#show, #hit, #bridges, #marks")) continue;
+    const b = el.getBBox(), m = toShow.multiply(el.getScreenCTM());
+    const pts = [[b.x, b.y], [b.x + b.width, b.y + b.height]].map(([x, y]) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]);
+    const box = [Math.min(pts[0][0], pts[1][0]), Math.min(pts[0][1], pts[1][1]), Math.max(pts[0][0], pts[1][0]), Math.max(pts[0][1], pts[1][1])];
+    // the thin line itself, or the white casing drawn under it where it crosses other lines
+    const s = casing ? want.find(s => box[0] > s.bbox[0] - 2 && box[1] > s.bbox[1] - 2 && box[2] < s.bbox[2] + 2 && box[3] < s.bbox[3] + 2)
+                     : want.find(s => s.colour.toLowerCase() === c && s.bbox.every((v, i) => Math.abs(v - box[i]) < 1.5));
+    if (s) baseTwins.push({ el, line: s.line });
+  }
+}
+
+// what to light for a set of routes/lines: their own strokes + markers, plus any shared section they merge into
+function makeLit(active) {
+  active = new Set([...active].flatMap(r => routeGroup[r] ?? [r]));
+  const extra = new Set(), boxes = [], trunkRoutes = new Set();
+  for (const r of active) for (const id of trunkOf[r] ?? []) {
+    extra.add(id);
+    boxes.push(strokeInfo[id].bbox);
+    trunkRoutes.add(strokeInfo[id].route);
+  }
+  const nearTrunk = c => boxes.some(b => c[0] > b[0] - 20 && c[0] < b[2] + 20 && c[1] > b[1] - 20 && c[1] < b[3] + 20);
+  return {
+    stroke: p => !bridgedIds.has(p.dataset.id) && (active.has(p.dataset.line) || active.has(p.dataset.route) || extra.has(p.dataset.id) ||
+                 !!p.dataset.routes?.split("|").some(r => active.has(r))),
+    bridge: b => active.has(b.line) || active.has(b.route),
+    marker: m => m.routes.some(r => active.has(r)) || m.lines.some(l => active.has(l)) ||
+                 (m.routes.some(r => trunkRoutes.has(r)) && nearTrunk(m.c)),
+  };
+}
+
+// a station plus every name that shares a white bar with it (e.g. King's Cross + St Pancras)
+function stationGroup(st) {
+  const group = [st], bars = new Set(st.markers);
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const link of links) {
+      if (group.includes(link) || !link.markers.some(id => bars.has(id))) continue;
+      group.push(link);
+      link.markers.forEach(id => bars.add(id));
+      grew = true;
+    }
+  }
+  return group;
+}
+
+// lights up a hovered line/route, else a clicked station's routes, else the pinned line
+function highlight(line) {
+  hoverLine = line;
+  const st = line ? null : pinnedStation;
+  const group = st ? stationGroup(st) : [];
+  const bars = group.flatMap(link => link.markers);
+  const active = new Set(line ? [line] : st ? bars.flatMap(id => markerInfo[id]?.routes ?? []) : pinned ? [pinned] : []);
+  const lit = makeLit(active);
+  dim.style.opacity = active.size ? 0.8 : 0;
+  const litLines = new Set();
+  for (const p of show.children) {
+    const on = lit.stroke(p);
+    p.style.display = on ? "" : "none";
+    if (on) litLines.add(p.dataset.line);
+  }
+  bridgeList.forEach((b, i) => {
+    const on = lit.bridge(b);
+    bridgesG.children[i].style.display = on ? "" : "none";
+    if (on) litLines.add(b.line);
+  });
+  findTwins();
+  for (const t of baseTwins ?? []) t.el.style.visibility = litLines.has(t.line) ? "hidden" : "";
+  // a selected station shows only its own bars and names; its lines stay lit
+  const barSet = new Set(bars);
+  // with a station selected, other stations on its lines sit on top of the lines but see-through
+  for (const el of marks.children) {
+    const m = markerInfo[el.dataset.id], own = st && barSet.has(m.id), on = lit.marker(m);
+    el.style.display = own || on ? "" : "none";
+    el.style.opacity = st && !own ? 0.35 : "";
+  }
+  showPanel();
+  labelsTop.replaceChildren();
+  for (const link of st ? group : links) {
+    if (!st && !link.markers.some(id => markerInfo[id] && lit.marker(markerInfo[id]))) continue;
+    for (const key of link.labels) {
+      for (const el of labelInk(key)) labelsTop.appendChild(el.cloneNode(true));
     }
   }
   for (const d of side.querySelectorAll("div")) d.classList.toggle("on", d.dataset.line === pinned);
 }
 
-fetch("lines.json").then(r => r.json()).then(strokes => {
-  const colours = {};
-  for (const s of strokes) {
-    for (const [layer, w] of [[show, s.width], [hit, Math.max(s.width, 10)]]) {
+// overrides.json (from overrides.py): strokes redrawn in Illustrator, used when lit
+Promise.all([fetch("lines.json").then(r => r.json()), fetch("overrides.json").then(r => r.ok ? r.json() : {}).catch(() => ({}))])
+.then(([strokes, over]) => {
+  const colours = lineColour, changed = over.strokes ?? {};
+  // strands added in Illustrator: lit with any route they connect to
+  (over.extra ?? []).forEach((x, i) => {
+    for (const [layer, w] of [[show, x.width], [hit, Math.max(x.width, 10)]]) {
       const p = document.createElementNS(NS, "path");
-      p.setAttribute("d", s.d);
+      p.setAttribute("d", x.d);
+      p.setAttribute("stroke-width", w);
+      if (layer === show) { p.setAttribute("stroke", x.colour); p.style.display = "none"; }
+      if (x.cap) p.style.strokeLinecap = x.cap;
+      Object.assign(p.dataset, { line: x.line, tph: "", id: "x" + i, route: x.routes[0] ?? "", routes: x.routes.join("|") });
+      layer.appendChild(p);
+    }
+  });
+  for (const s of strokes) {
+    const o = changed[s.id] ?? {}, w0 = o.width ?? s.width;
+    for (const [layer, w] of [[show, w0], [hit, Math.max(w0, 10)]]) {
+      if (layer === show && o.hide) continue;
+      const p = document.createElementNS(NS, "path");
+      p.setAttribute("d", o.d ?? s.d);
       p.setAttribute("stroke-width", w);
       if (layer === show) { p.setAttribute("stroke", s.colour); p.style.display = "none"; }
       Object.assign(p.dataset, { line: s.line, tph: s.tph ?? "", id: s.id, route: s.route });
       layer.appendChild(p);
     }
     if (s.role === "main") colours[s.line] ??= s.colour;
+    routeInfo[s.route] ??= { line: s.line, tph: new Set() };
+    if (s.tph) routeInfo[s.route].tph.add(+s.tph);
+    strokeInfo[s.id] = s;
   }
+  const tr = buildTrunks(strokes);
+  trunkOf = tr.trunkOf;
+  bridgeList = tr.bridges;
+  bridgedIds = new Set(bridgeList.flatMap(b => [...b.ids]));
+  twinIds = [...Object.keys(changed), ...bridgedIds];
+  bridgesG.replaceChildren(...bridgeList.map(b => {
+    const g = document.createElementNS(NS, "g");
+    for (const { colour, width } of [b, b.inner].filter(Boolean)) {
+      const p = document.createElementNS(NS, "path");
+      Object.entries({ d: b.d, stroke: colour, "stroke-width": width }).forEach(([k, v]) => p.setAttribute(k, v));
+      g.appendChild(p);
+    }
+    g.style.display = "none";
+    return g;
+  }));
+  buildJoinGroups();
   for (const [line, colour] of Object.entries(colours).sort()) {
     const row = document.createElement("div");
     row.dataset.line = line;
     row.innerHTML = `<i style="background:${colour}"></i>${line}`;
     row.onmouseenter = () => highlight(line);
     row.onmouseleave = () => highlight(null);
-    row.onclick = () => { pinned = pinned === line ? null : line; highlight(null); };
+    row.onclick = () => { pinned = pinned === line ? null : line; pinnedStation = null; highlight(null); };
     side.appendChild(row);
   }
   if (location.hash) { pinned = decodeURIComponent(location.hash.slice(1)); highlight(null); }
@@ -124,7 +472,11 @@ hit.addEventListener("mouseover", e => {
   tip.style.display = "block";
 });
 hit.addEventListener("mouseout", () => { highlight(null); tip.style.display = "none"; });
-hit.addEventListener("click", e => { pinned = pinned === e.target.dataset.line ? null : e.target.dataset.route; highlight(null); });
+hit.addEventListener("click", e => {
+  pinned = pinned === e.target.dataset.line ? null : e.target.dataset.route;
+  pinnedStation = null;
+  highlight(null);
+});
 svg.addEventListener("mousemove", e => {
   const r = wrap.getBoundingClientRect();
   tip.style.left = e.clientX - r.left + 14 + "px";
@@ -188,7 +540,9 @@ Promise.all([fetch("stations.json").then(r => r.json()), fetch("links.json").the
     for (const st of stations) labelBox[`${st.name}@${Math.round(st.bbox[0])},${Math.round(st.bbox[1])}`] = st.bbox;
     for (const b of list.boxes ?? []) { labelBox[b.key] = b.bbox; if (b.poly) labelPoly[b.key] = b.poly; }
     links = list.links ?? list;
-    highlight(null);
+    joins = list.joins ?? [];
+    buildJoinGroups();
+    buildStationHits(); highlight(null); showPanel(true);
   });
 
 fetch("markers.json").then(r => r.json()).then(list => {
@@ -201,13 +555,271 @@ fetch("markers.json").then(r => r.json()).then(list => {
     p.style.display = "none";
     p.dataset.routes = m.routes.join("|");
     p.dataset.lines = m.lines.join("|");
+    p.dataset.id = m.id;
+    const n = m.d.match(/-?[\d.]+/g).map(Number);
+    let cx = 0, cy = 0;
+    for (let i = 0; i < n.length; i += 2) { cx += n[i]; cy += n[i + 1]; }
+    m.c = [cx / (n.length / 2), cy / (n.length / 2)];
+    const xs = n.filter((_, i) => i % 2 === 0), ys = n.filter((_, i) => i % 2 === 1);
+    m.box = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
     markerInfo[m.id] = m;
     marks.appendChild(p);
   }
-  highlight(null);
+  buildStationHits(); highlight(null); showPanel(true);
 });
 
 
+
+
+// ---------- info panel: line status + stations, station arrivals ----------
+const TFL_ID = { "Docklands Light Railway": "dlr", "Croydon Tramlink": "tram", "LNER": "london-north-eastern-railway",
+                 "London Northwestern Railway": "west-midlands-trains" };
+const tflId = line => TFL_ID[line] ?? line.toLowerCase().replace(/ line$/, "").replace(/ & /g, "-").replace(/ /g, "-");
+// lines TfL gives live arrivals for (tfl_stops.json covers these)
+const TFL_LIVE = new Set(["bakerloo", "central", "circle", "district", "hammersmith-city", "jubilee", "metropolitan", "northern",
+  "piccadilly", "victoria", "waterloo-city", "dlr", "elizabeth", "liberty", "lioness", "mildmay", "suffragette", "weaver", "windrush", "tram"]);
+// map name -> TfL name, for names that don't match automatically
+const TFL_ALIAS = { "kings cross": "King's Cross St. Pancras", "st pancras international": "King's Cross St. Pancras" };
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const cleanName = n => n.replace(/®/g, "").replace(/(\w)- +/g, "$1-").replace(/\s+/g, " ").trim();
+const stHit = document.getElementById("stHit");
+let hoverLine = null, hoverStation = null, pinnedStation = null;
+let tflStops = [], stopIndex = null;
+const arrivals = {};
+
+function loadStatus() {
+  fetch("https://api.tfl.gov.uk/Line/Mode/tube,overground,dlr,elizabeth-line,tram,national-rail/Status")
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(list => { tflStatus = Object.fromEntries(list.map(l => [l.id, l.lineStatuses])); statusError = false; })
+    .catch(() => { statusError = true; })
+    .finally(() => showPanel(true));
+}
+loadStatus();
+setInterval(loadStatus, 120000);
+
+fetch("tfl_stops.json").then(r => r.json()).then(list => { tflStops = list; stopIndex = null; showPanel(true); }).catch(() => {});
+
+// ---- stations ----
+const linesAt = link => [...new Set(link.markers.flatMap(id => markerInfo[id]?.lines ?? []))].sort();
+
+// lower-case, punctuation-free spellings of a name, plus word-order-free versions ("Park Wimbledon" = "Wimbledon Park")
+function nameVariants(n) {
+  n = cleanName(n).replace(/-Underground$/i, "").replace(/ ELL$/, "");
+  const flat = [n, n.replace(/\(.*?\)/g, "")].map(v => v.toLowerCase().replace(/[&/]/g, " and ").replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, " ").trim());
+  return [...new Set([...flat, ...flat.map(v => v.split(" ").sort().join(" "))])];
+}
+
+// TfL station(s) for a map station: same name, preferring ones that share a line with it
+function stopsFor(link) {
+  if (!stopIndex && tflStops.length) {
+    stopIndex = new Map();
+    for (const s of tflStops) for (const v of nameVariants(s.name)) {
+      if (!stopIndex.has(v)) stopIndex.set(v, []);
+      stopIndex.get(v).push(s);
+    }
+  }
+  if (!stopIndex) return [];
+  const name = cleanName(link.name), found = new Set();
+  for (const v of nameVariants(TFL_ALIAS[nameVariants(name)[0]] ?? name)) for (const s of stopIndex.get(v) ?? []) found.add(s);
+  const mine = new Set(linesAt(link).map(tflId));
+  const shared = [...found].filter(s => s.lines.some(l => mine.has(l)));
+  return shared.length ? shared : [...found];
+}
+
+// boxes around a station's name(s) and white bars, padded by padLabel / padMarker
+function stationShapes(link, padLabel, padMarker) {
+  const out = [];
+  const add = (tag, attrs) => {
+    const el = document.createElementNS(NS, tag);
+    for (const k in attrs) el.setAttribute(k, attrs[k]);
+    out.push(el);
+  };
+  for (const key of link.labels) {
+    if (labelPoly[key]) add("polygon", { points: labelPoly[key].join(" ") });
+    else if (labelBox[key]) {
+      const [x0, y0, x1, y1] = labelBox[key], p = padLabel;
+      add("rect", { x: x0 - p, y: y0 - p, width: x1 - x0 + 2 * p, height: y1 - y0 + 2 * p, rx: p });
+    }
+  }
+  for (const id of link.markers) {
+    const b = markerInfo[id]?.box, p = padMarker;
+    if (b) add("rect", { x: b[0] - p, y: b[1] - p, width: b[2] - b[0] + 2 * p, height: b[3] - b[1] + 2 * p, rx: p });
+  }
+  return out;
+}
+
+function buildStationHits() {
+  if (!links.length || !Object.keys(markerInfo).length) return;
+  stHit.replaceChildren();
+  links.forEach((link, i) => {
+    const g = document.createElementNS(NS, "g");
+    g.dataset.i = i;
+    g.append(...stationShapes(link, 1, 2));
+    stHit.appendChild(g);
+  });
+}
+
+let downAt = null;
+svg.addEventListener("mousedown", e => { downAt = [e.clientX, e.clientY]; });
+stHit.addEventListener("mouseover", e => {
+  hoverStation = links[+e.target.parentNode.dataset.i];
+  tip.textContent = cleanName(hoverStation.name);
+  tip.style.display = "block";
+  showPanel();
+});
+stHit.addEventListener("mouseout", () => { hoverStation = null; tip.style.display = "none"; showPanel(); });
+stHit.addEventListener("click", e => {
+  if (downAt && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 4) return; // was a pan, not a click
+  const link = links[+e.target.parentNode.dataset.i];
+  pinnedStation = pinnedStation === link ? null : link;
+  highlight(null);
+  showPanel(true);
+});
+info.addEventListener("click", e => {
+  const li = e.target.closest("li[data-i]");
+  if (li) { pinnedStation = links[+li.dataset.i]; highlight(null); showPanel(true); }
+  else if (e.target.closest("[data-back]")) { pinnedStation = null; highlight(null); showPanel(true); }
+});
+// clicking empty map (not a line or station, and not the end of a pan) clears every selection
+svg.addEventListener("click", e => {
+  if (hit.contains(e.target) || stHit.contains(e.target)) return;
+  if (downAt && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 4) return;
+  if (!pinned && !pinnedStation) return;
+  pinned = null;
+  pinnedStation = null;
+  highlight(null);
+  showPanel(true);
+});
+addEventListener("keydown", e => { if (e.key === "Escape" && pinnedStation) { pinnedStation = null; highlight(null); showPanel(true); } });
+
+// ---- live arrivals ----
+function loadArrivals(ids, force) {
+  const key = ids.join(","), a = arrivals[key];
+  if (a && (a.loading || (!force && Date.now() - a.at < 25000))) return;
+  arrivals[key] = { ...a, loading: true };
+  Promise.all(ids.map(id => fetch(`https://api.tfl.gov.uk/StopPoint/${id}/Arrivals`).then(r => r.ok ? r.json() : Promise.reject(r.status))))
+    .then(lists => {
+      const seen = new Set(); // the same train can be listed under two of the station's TfL IDs
+      const list = lists.flat().filter(x => {
+        const k = `${x.lineId}|${x.platformName}|${x.destinationName}|${x.expectedArrival}`;
+        return !seen.has(k) && seen.add(k);
+      });
+      arrivals[key] = { at: Date.now(), list };
+    })
+    .catch(() => { arrivals[key] = { at: Date.now(), error: true }; })
+    .finally(() => showPanel(true));
+}
+setInterval(() => {
+  const st = hoverStation ?? (hoverLine ? null : pinnedStation);
+  const ids = st ? stopsFor(st).map(s => s.id) : [];
+  if (ids.length) loadArrivals(ids, true);
+}, 30000);
+
+function arrivalsHtml(link) {
+  const ids = stopsFor(link).map(s => s.id);
+  if (!ids.length) {
+    const tflLine = linesAt(link).some(l => TFL_LIVE.has(tflId(l)));
+    return `<div class="status none">${tflLine ? "No TfL station with this name – check the spelling in match.html"
+                                               : "No live arrivals for National Rail yet"}</div>`;
+  }
+  loadArrivals(ids);
+  const a = arrivals[ids.join(",")];
+  if (!a?.list) return `<div class="status none">${a?.error ? "Couldn't load arrivals (offline?)" : "Loading arrivals…"}</div>`;
+  if (!a.list.length) return `<div class="status none">No trains due right now</div>`;
+  const activeId = (hoverLine || pinned) && tflId(routeInfo[hoverLine || pinned]?.line ?? (hoverLine || pinned));
+  const groups = new Map();
+  for (const x of [...a.list].sort((p, q) => p.timeToStation - q.timeToStation)) {
+    const g = `${x.lineId}|${x.platformName}`;
+    if (!groups.has(g)) groups.set(g, []);
+    groups.get(g).push(x);
+  }
+  const order = [...groups].sort(([g1, l1], [g2, l2]) =>
+    (l1[0].lineId !== activeId) - (l2[0].lineId !== activeId) || g1.localeCompare(g2));
+  const place = n => (n || "").replace(/ (Underground|DLR|Rail|Tram) (Station|Stop)$/, "").replace(/ ELL$/, "")
+    .replace(/ \((H&C|Dist&Picc|Circle|Bakerloo|Central)( Line)?\)/, "");
+  return order.map(([, list]) => {
+    const x = list[0], line = Object.keys(lineColour).find(l => tflId(l) === x.lineId);
+    const rows = list.slice(0, 3).map(t => {
+      const mins = t.timeToStation < 60 ? "due" : Math.round(t.timeToStation / 60) + " min";
+      return `<div class="arr"><span>${mins}</span>${esc(place(t.destinationName) || t.towards || "?")}</div>`;
+    }).join("");
+    return `<div class="plat"><i style="background:${lineColour[line] ?? "#999"}"></i>${esc(x.lineName)} · ${esc(x.platformName)}</div>${rows}`;
+  }).join("") + `<div class="foot">Live from TfL · updated ${new Date(a.at).toLocaleTimeString()}</div>`;
+}
+
+function stationHtml(link) {
+  const chips = linesAt(link).map(l => `<span class="chip"><i style="background:${lineColour[l] ?? "#999"}"></i>${esc(l)}</span>`).join("");
+  const back = link === pinnedStation && link !== hoverStation ? `<button data-back>← back (Esc)</button>` : "";
+  return `${back}<h3>${esc(cleanName(link.name))}</h3><div class="chips">${chips}</div>
+    <b>Next trains</b>${arrivalsHtml(link)}`;
+}
+
+// ---- line view ----
+// stations on a route, walked from one end to the other (nearest-neighbour); whole lines are listed A–Z
+function stationsOn(active, isRoute) {
+  const pts = new Map(), lit = makeLit(new Set([active]));
+  for (const link of links) {
+    const ms = link.markers.map(id => markerInfo[id]).filter(m => m && lit.marker(m));
+    const name = cleanName(link.name);
+    if (!ms.length || pts.has(name)) continue;
+    pts.set(name, { name, link, p: [ms.reduce((t, m) => t + m.c[0], 0) / ms.length, ms.reduce((t, m) => t + m.c[1], 0) / ms.length] });
+  }
+  let rest = [...pts.values()];
+  if (!isRoute || rest.length < 3) return rest.sort((a, b) => a.name.localeCompare(b.name));
+  const dist = (a, b) => Math.hypot(a.p[0] - b.p[0], a.p[1] - b.p[1]);
+  const farthest = from => rest.reduce((best, s) => dist(s, from) > dist(best, from) ? s : best);
+  let cur = farthest(rest[0]);
+  const order = [];
+  while (rest.length) {
+    order.push(cur);
+    rest = rest.filter(s => s !== cur);
+    if (rest.length) cur = rest.reduce((best, s) => dist(s, cur) < dist(best, cur) ? s : best);
+  }
+  return order;
+}
+
+function statusHtml(line) {
+  if (!tflStatus) return `<div class="status none">${statusError ? "Live status unavailable (offline?)" : "Loading live status…"}</div>`;
+  const list = tflStatus[tflId(line)];
+  if (!list) return `<div class="status none">No live status for this line</div>`;
+  const seen = new Set();
+  return list.filter(st => !seen.has(st.statusSeverityDescription + st.reason) && seen.add(st.statusSeverityDescription + st.reason))
+    .map(st => {
+      const sev = st.statusSeverity;
+      const cls = sev === 10 || sev === 18 ? "good" : sev === 19 ? "none" : sev === 7 || sev === 9 ? "warn" : "bad";
+      const reason = st.reason ? `<div class="reason">${esc(st.reason)}</div>` : "";
+      return `<div class="status ${cls}">${esc(st.statusSeverityDescription)}${reason}</div>`;
+    }).join("");
+}
+
+function lineHtml(active) {
+  const isRoute = !lineColour[active] && !!routeInfo[active];
+  const line = isRoute ? routeInfo[active].line : active;
+  const group = isRoute ? routeGroup[active] ?? [active] : [];
+  const tph = Object.entries(routeInfo).filter(([r, v]) => isRoute ? group.includes(r) : v.line === line).flatMap(([, v]) => [...v.tph]);
+  const lo = Math.min(...tph), hi = Math.max(...tph);
+  const freq = tph.length ? `at least ${lo === hi ? lo : `${lo}–${hi}`} trains/hour` : "";
+  const count = stationsOn(active, isRoute).length;
+  return `
+    <h3><i style="background:${lineColour[line] ?? "#999"}"></i>${esc(line)}</h3>
+    <div class="sub">${isRoute ? `Route ${esc(group.map(r => r.slice(line.length).trim()).join(" + "))}` : "Whole line"} · ${count} stations${freq ? " · " + freq : ""}${pinned ? " · pinned" : ""}</div>
+    ${statusHtml(line)}`;
+}
+
+// hovered station > hovered line > pinned station > pinned line
+function showPanel(force) {
+  const st = hoverStation ?? (hoverLine ? null : pinnedStation);
+  const ln = st ? null : hoverLine || pinned;
+  const key = st ? "st" + links.indexOf(st) : ln ? "line" + ln : null;
+  if (key === panelKey && force !== true) return;
+  const same = key === panelKey, scroll = info.scrollTop;
+  panelKey = key;
+  if (!key) { info.style.display = "none"; return; }
+  info.innerHTML = st ? stationHtml(st) : lineHtml(ln);
+  info.style.display = "block";
+  info.scrollTop = same ? scroll : 0;
+}
 
 </script>
 </body>

@@ -1,0 +1,1218 @@
+{
+ "strokes": {
+  "s130": {
+   "hide": true
+  },
+  "s6059": {
+   "hide": true
+  },
+  "s6060": {
+   "hide": true
+  },
+  "s6063": {
+   "hide": true
+  },
+  "s6075": {
+   "hide": true
+  },
+  "s6086": {
+   "hide": true
+  },
+  "s6087": {
+   "hide": true
+  },
+  "s6101": {
+   "hide": true
+  },
+  "s4033": {
+   "hide": true
+  },
+  "s4034": {
+   "hide": true
+  },
+  "s6082": {
+   "hide": true
+  },
+  "s6473": {
+   "hide": true
+  },
+  "s6474": {
+   "hide": true
+  },
+  "s6475": {
+   "hide": true
+  },
+  "s6487": {
+   "hide": true
+  },
+  "s110": {
+   "hide": true
+  },
+  "s2295": {
+   "hide": true
+  },
+  "s4030": {
+   "hide": true
+  },
+  "s6071": {
+   "hide": true
+  },
+  "s6076": {
+   "hide": true
+  },
+  "s6077": {
+   "hide": true
+  },
+  "s6083": {
+   "hide": true
+  },
+  "s6099": {
+   "hide": true
+  },
+  "s6100": {
+   "hide": true
+  },
+  "s6478": {
+   "hide": true
+  },
+  "s6479": {
+   "hide": true
+  },
+  "s6480": {
+   "hide": true
+  },
+  "s6486": {
+   "hide": true
+  },
+  "s6056": {
+   "hide": true
+  },
+  "s6065": {
+   "hide": true
+  },
+  "s6067": {
+   "hide": true
+  },
+  "s6068": {
+   "hide": true
+  },
+  "s6088": {
+   "hide": true
+  },
+  "s6092": {
+   "hide": true
+  },
+  "s6093": {
+   "hide": true
+  },
+  "s6483": {
+   "hide": true
+  },
+  "s6484": {
+   "hide": true
+  },
+  "s6069": {
+   "width": 30.0
+  },
+  "s6070": {
+   "width": 30.0
+  },
+  "s6089": {
+   "width": 30.0
+  },
+  "s6090": {
+   "width": 30.0
+  },
+  "s6091": {
+   "width": 30.0
+  },
+  "s6119": {
+   "width": 30.0
+  },
+  "s6121": {
+   "width": 30.0
+  },
+  "s6064": {
+   "hide": true
+  },
+  "s6094": {
+   "hide": true
+  },
+  "s6095": {
+   "hide": true
+  },
+  "s6118": {
+   "hide": true
+  },
+  "s6456": {
+   "hide": true
+  }
+ },
+ "extra": [
+  {
+   "line": "Central Line",
+   "routes": [
+    "Central Line 4",
+    "Central Line 7"
+   ],
+   "colour": "#dc241f",
+   "width": 15.0,
+   "d": "M1599.70 1196.93L1634.00 1196.93"
+  },
+  {
+   "line": "Central Line",
+   "routes": [
+    "Central Line 4",
+    "Central Line 7"
+   ],
+   "colour": "#dc241f",
+   "width": 15.0,
+   "d": "M1703.42 1131.14L1639.89 1194.67"
+  },
+  {
+   "line": "Central Line",
+   "routes": [
+    "Central Line 4",
+    "Central Line 7"
+   ],
+   "colour": "#dc241f",
+   "width": 15.0,
+   "d": "M1709.11 1128.89L2222.36 1128.89"
+  },
+  {
+   "line": "Central Line",
+   "routes": [
+    "Central Line 4",
+    "Central Line 7"
+   ],
+   "colour": "#dc241f",
+   "width": 15.0,
+   "d": "M2226.74 1108.64L2226.74 1123.38"
+  },
+  {
+   "line": "Central Line",
+   "routes": [
+    "Central Line 4",
+    "Central Line 7"
+   ],
+   "colour": "#dc241f",
+   "width": 15.0,
+   "d": "M1709.20 1128.85C1706.93 1128.83 1704.75 1129.72 1703.14 1131.32"
+  },
+  {
+   "line": "Central Line",
+   "routes": [
+    "Central Line 4",
+    "Central Line 7"
+   ],
+   "colour": "#dc241f",
+   "width": 15.0,
+   "d": "M1633.96 1196.95C1636.23 1196.97 1638.41 1196.08 1640.02 1194.48"
+  },
+  {
+   "line": "Central Line",
+   "routes": [
+    "Central Line 4",
+    "Central Line 7"
+   ],
+   "colour": "#dc241f",
+   "width": 15.0,
+   "d": "M2221.26 1128.89C2223.53 1128.91 2226.74 1125.93 2226.74 1123.38"
+  },
+  {
+   "line": "Central Line",
+   "routes": [
+    "Central Line 1",
+    "Central Line 8"
+   ],
+   "colour": "#dc241f",
+   "width": 4.5,
+   "d": "M2215.03 1094.83L2215.03 1108.65"
+  },
+  {
+   "line": "Central Line",
+   "routes": [
+    "Central Line 1",
+    "Central Line 8"
+   ],
+   "colour": "#dc241f",
+   "width": 4.5,
+   "d": "M1613.57 1185.40L1626.47 1185.40"
+  },
+  {
+   "line": "Central Line",
+   "routes": [
+    "Central Line 1",
+    "Central Line 8"
+   ],
+   "colour": "#dc241f",
+   "width": 4.5,
+   "d": "M1695.72 1119.13L1630.91 1183.93"
+  },
+  {
+   "line": "Central Line",
+   "routes": [
+    "Central Line 1",
+    "Central Line 8"
+   ],
+   "colour": "#dc241f",
+   "width": 4.5,
+   "d": "M1700.96 1117.13L2210.63 1117.13"
+  },
+  {
+   "line": "Central Line",
+   "routes": [
+    "Central Line 1",
+    "Central Line 8"
+   ],
+   "colour": "#dc241f",
+   "width": 4.5,
+   "d": "M2215.03 1105.98L2215.03 1111.69"
+  },
+  {
+   "line": "Central Line",
+   "routes": [
+    "Central Line 1",
+    "Central Line 8"
+   ],
+   "colour": "#dc241f",
+   "width": 4.5,
+   "d": "M1701.30 1117.13C1699.03 1117.11 1696.85 1118.00 1695.24 1119.60"
+  },
+  {
+   "line": "Central Line",
+   "routes": [
+    "Central Line 1",
+    "Central Line 8"
+   ],
+   "colour": "#dc241f",
+   "width": 4.5,
+   "d": "M1625.97 1185.39C1628.24 1185.41 1630.42 1184.52 1632.03 1182.92"
+  },
+  {
+   "line": "Central Line",
+   "routes": [
+    "Central Line 1",
+    "Central Line 8"
+   ],
+   "colour": "#dc241f",
+   "width": 4.5,
+   "d": "M2209.56 1117.19C2211.83 1117.21 2215.04 1114.23 2215.04 1111.68"
+  },
+  {
+   "line": "Central Line",
+   "routes": [
+    "Central Line 3",
+    "Central Line 5"
+   ],
+   "colour": "#dc241f",
+   "width": 4.5,
+   "d": "M1617.01 1225.11L1651.31 1225.11"
+  },
+  {
+   "line": "Central Line",
+   "routes": [
+    "Central Line 3",
+    "Central Line 5"
+   ],
+   "colour": "#dc241f",
+   "width": 4.5,
+   "d": "M1720.72 1159.32L1657.19 1222.85"
+  },
+  {
+   "line": "Central Line",
+   "routes": [
+    "Central Line 3",
+    "Central Line 5"
+   ],
+   "colour": "#dc241f",
+   "width": 4.5,
+   "d": "M1726.41 1157.07L2250.12 1157.07"
+  },
+  {
+   "line": "Central Line",
+   "routes": [
+    "Central Line 3",
+    "Central Line 5"
+   ],
+   "colour": "#dc241f",
+   "width": 4.5,
+   "d": "M2255.27 1110.54L2255.27 1151.57"
+  },
+  {
+   "line": "Central Line",
+   "routes": [
+    "Central Line 3",
+    "Central Line 5"
+   ],
+   "colour": "#dc241f",
+   "width": 4.5,
+   "d": "M1726.51 1157.03C1724.24 1157.01 1722.06 1157.90 1720.45 1159.50"
+  },
+  {
+   "line": "Central Line",
+   "routes": [
+    "Central Line 3",
+    "Central Line 5"
+   ],
+   "colour": "#dc241f",
+   "width": 4.5,
+   "d": "M1651.26 1225.13C1653.53 1225.15 1655.71 1224.26 1657.32 1222.66"
+  },
+  {
+   "line": "Central Line",
+   "routes": [
+    "Central Line 3",
+    "Central Line 5"
+   ],
+   "colour": "#dc241f",
+   "width": 4.5,
+   "d": "M2249.79 1157.07C2252.06 1157.09 2255.27 1154.11 2255.27 1151.56"
+  },
+  {
+   "line": "Central Line",
+   "routes": [
+    "Central Line 2",
+    "Central Line 6"
+   ],
+   "colour": "#dc241f",
+   "width": 15.0,
+   "d": "M1616.57 1213.74L1644.08 1213.74"
+  },
+  {
+   "line": "Central Line",
+   "routes": [
+    "Central Line 2",
+    "Central Line 6"
+   ],
+   "colour": "#dc241f",
+   "width": 15.0,
+   "d": "M1713.48 1147.77L1649.77 1211.48"
+  },
+  {
+   "line": "Central Line",
+   "routes": [
+    "Central Line 2",
+    "Central Line 6"
+   ],
+   "colour": "#dc241f",
+   "width": 15.0,
+   "d": "M1719.34 1145.51L2239.27 1145.51"
+  },
+  {
+   "line": "Central Line",
+   "routes": [
+    "Central Line 2",
+    "Central Line 6"
+   ],
+   "colour": "#dc241f",
+   "width": 15.0,
+   "d": "M2243.65 1115.29L2243.65 1140.00"
+  },
+  {
+   "line": "Central Line",
+   "routes": [
+    "Central Line 2",
+    "Central Line 6"
+   ],
+   "colour": "#dc241f",
+   "width": 15.0,
+   "d": "M1719.34 1145.47C1717.07 1145.45 1714.89 1146.34 1713.28 1147.94"
+  },
+  {
+   "line": "Central Line",
+   "routes": [
+    "Central Line 2",
+    "Central Line 6"
+   ],
+   "colour": "#dc241f",
+   "width": 15.0,
+   "d": "M1644.08 1213.74C1646.35 1213.76 1648.53 1212.87 1650.14 1211.27"
+  },
+  {
+   "line": "Central Line",
+   "routes": [
+    "Central Line 2",
+    "Central Line 6"
+   ],
+   "colour": "#dc241f",
+   "width": 15.0,
+   "d": "M2238.17 1145.51C2240.44 1145.53 2243.65 1142.55 2243.65 1140.00"
+  },
+  {
+   "line": "Bakerloo Line",
+   "routes": [
+    "Bakerloo Line 4"
+   ],
+   "colour": "#b26300",
+   "width": 15.0,
+   "d": "M1878.48 1211.22L1878.48 1156.58"
+  },
+  {
+   "line": "Bakerloo Line",
+   "routes": [
+    "Bakerloo Line 4"
+   ],
+   "colour": "#b26300",
+   "width": 15.0,
+   "d": "M1872.69 1150.93C1875.82 1150.90 1878.38 1153.42 1878.40 1156.56L1878.40 1156.59"
+  },
+  {
+   "line": "Bakerloo Line",
+   "routes": [
+    "Bakerloo Line 4"
+   ],
+   "colour": "#b26300",
+   "width": 15.0,
+   "d": "M1830.20 1148.55L1800.84 1119.19"
+  },
+  {
+   "line": "Bakerloo Line",
+   "routes": [
+    "Bakerloo Line 4"
+   ],
+   "colour": "#b26300",
+   "width": 15.0,
+   "d": "M1836.17 1150.94C1833.90 1150.96 1831.72 1150.07 1830.11 1148.47"
+  },
+  {
+   "line": "Bakerloo Line",
+   "routes": [
+    "Bakerloo Line 4"
+   ],
+   "colour": "#b26300",
+   "width": 15.0,
+   "d": "M1836.00 1150.93L1872.84 1150.93"
+  },
+  {
+   "line": "Bakerloo Line",
+   "routes": [
+    "Bakerloo Line 5"
+   ],
+   "colour": "#b26300",
+   "width": 15.0,
+   "d": "M1895.24 1211.29L1895.24 1139.31"
+  },
+  {
+   "line": "Bakerloo Line",
+   "routes": [
+    "Bakerloo Line 5"
+   ],
+   "colour": "#b26300",
+   "width": 15.0,
+   "d": "M1889.53 1133.69C1892.66 1133.66 1895.22 1136.18 1895.24 1139.32L1895.24 1139.35",
+   "cap": "round"
+  },
+  {
+   "line": "Bakerloo Line",
+   "routes": [
+    "Bakerloo Line 5"
+   ],
+   "colour": "#b26300",
+   "width": 15.0,
+   "d": "M1836.67 1131.31L1807.31 1101.95"
+  },
+  {
+   "line": "Bakerloo Line",
+   "routes": [
+    "Bakerloo Line 5"
+   ],
+   "colour": "#b26300",
+   "width": 15.0,
+   "d": "M1842.64 1133.70C1840.37 1133.72 1838.19 1132.83 1836.58 1131.23"
+  },
+  {
+   "line": "Bakerloo Line",
+   "routes": [
+    "Bakerloo Line 5"
+   ],
+   "colour": "#b26300",
+   "width": 15.0,
+   "d": "M1842.47 1133.69L1889.53 1133.69"
+  },
+  {
+   "line": "Northern Line",
+   "routes": [
+    "Northern Line 10"
+   ],
+   "colour": "#000000",
+   "width": 15.0,
+   "d": "M1960.75 1355.23C1976.53 1370.89 1976.61 1396.37 1960.95 1412.14C1960.89 1412.20 1960.83 1412.26 1960.77 1412.32"
+  },
+  {
+   "line": "Northern Line",
+   "routes": [
+    "Northern Line 11",
+    "Northern Line 4"
+   ],
+   "colour": "#000000",
+   "width": 15.0,
+   "d": "M1838.63 1210.92L1838.63 1132.62"
+  },
+  {
+   "line": "Northern Line",
+   "routes": [
+    "Northern Line 11",
+    "Northern Line 4"
+   ],
+   "colour": "#000000",
+   "width": 15.0,
+   "d": "M1838.64 1125.64C1838.62 1122.51 1841.14 1119.95 1844.27 1119.93L1844.31 1119.93",
+   "cap": "square"
+  },
+  {
+   "line": "Northern Line",
+   "routes": [
+    "Northern Line 11",
+    "Northern Line 4"
+   ],
+   "colour": "#000000",
+   "width": 15.0,
+   "d": "M1851.74 1119.93L1873.11 1119.93"
+  },
+  {
+   "line": "Northern Line",
+   "routes": [
+    "Northern Line 11",
+    "Northern Line 4"
+   ],
+   "colour": "#000000",
+   "width": 15.0,
+   "d": "M1884.05 1114.22C1884.07 1117.35 1881.55 1119.91 1878.42 1119.93L1878.38 1119.93",
+   "cap": "square"
+  },
+  {
+   "line": "Northern Line",
+   "routes": [
+    "Northern Line 3"
+   ],
+   "colour": "#000000",
+   "width": 4.5,
+   "d": "M1895.44 1126.87L1895.44 1115.76"
+  },
+  {
+   "line": "Northern Line",
+   "routes": [
+    "Northern Line 3"
+   ],
+   "colour": "#000000",
+   "width": 4.5,
+   "d": "M1850.05 1137.74C1850.03 1134.61 1852.55 1132.05 1855.68 1132.03L1855.72 1132.03"
+  },
+  {
+   "line": "Northern Line",
+   "routes": [
+    "Northern Line 3"
+   ],
+   "colour": "#000000",
+   "width": 4.5,
+   "d": "M1850.05 1162.01L1850.05 1137.74"
+  },
+  {
+   "line": "Northern Line",
+   "routes": [
+    "Northern Line 3"
+   ],
+   "colour": "#000000",
+   "width": 4.5,
+   "d": "M1855.57 1132.05L1890.14 1132.05"
+  },
+  {
+   "line": "Northern Line",
+   "routes": [
+    "Northern Line 3"
+   ],
+   "colour": "#000000",
+   "width": 4.5,
+   "d": "M1895.44 1126.34C1895.46 1129.47 1892.94 1132.03 1889.81 1132.05L1889.77 1132.05"
+  },
+  {
+   "line": "Northern Line",
+   "routes": [
+    "Northern Line 13"
+   ],
+   "colour": "#000000",
+   "width": 15.0,
+   "d": "M2179.49 1116.92L2179.49 1122.92"
+  },
+  {
+   "line": "Northern Line",
+   "routes": [
+    "Northern Line 13"
+   ],
+   "colour": "#000000",
+   "width": 15.0,
+   "d": "M2219.79 1179.54L2219.79 1170.18"
+  },
+  {
+   "line": "Northern Line",
+   "routes": [
+    "Northern Line 13"
+   ],
+   "colour": "#000000",
+   "width": 15.0,
+   "d": "M2179.56 1122.93C2179.55 1125.19 2180.44 1127.37 2182.04 1128.98"
+  },
+  {
+   "line": "Northern Line",
+   "routes": [
+    "Northern Line 13"
+   ],
+   "colour": "#000000",
+   "width": 15.0,
+   "d": "M2219.71 1170.32C2219.71 1168.05 2218.83 1165.87 2217.24 1164.26"
+  },
+  {
+   "line": "Northern Line",
+   "routes": [
+    "Northern Line 13"
+   ],
+   "colour": "#000000",
+   "width": 15.0,
+   "d": "M2181.42 1128.45L2217.29 1164.32"
+  },
+  {
+   "line": "Northern Line",
+   "routes": [
+    "Northern Line 1",
+    "Northern Line 6"
+   ],
+   "colour": "#000000",
+   "width": 15.0,
+   "d": "M2196.28 1114.33L2196.28 1116.32"
+  },
+  {
+   "line": "Northern Line",
+   "routes": [
+    "Northern Line 1",
+    "Northern Line 6"
+   ],
+   "colour": "#000000",
+   "width": 15.0,
+   "d": "M2236.74 1175.03L2236.74 1163.39"
+  },
+  {
+   "line": "Northern Line",
+   "routes": [
+    "Northern Line 1",
+    "Northern Line 6"
+   ],
+   "colour": "#000000",
+   "width": 15.0,
+   "d": "M2196.35 1116.06C2196.34 1118.32 2197.23 1120.50 2198.83 1122.11"
+  },
+  {
+   "line": "Northern Line",
+   "routes": [
+    "Northern Line 1",
+    "Northern Line 6"
+   ],
+   "colour": "#000000",
+   "width": 15.0,
+   "d": "M2236.66 1163.53C2236.66 1161.26 2235.78 1159.08 2234.19 1157.47"
+  },
+  {
+   "line": "Northern Line",
+   "routes": [
+    "Northern Line 1",
+    "Northern Line 6"
+   ],
+   "colour": "#000000",
+   "width": 15.0,
+   "d": "M2198.37 1121.66L2234.24 1157.53"
+  },
+  {
+   "line": "Northern Line",
+   "routes": [
+    "Northern Line 10",
+    "Northern Line 2"
+   ],
+   "colour": "#000000",
+   "width": 15.0,
+   "d": "M1907.05 1130.38L1907.05 798.52"
+  },
+  {
+   "line": "Northern Line",
+   "routes": [
+    "Northern Line 10",
+    "Northern Line 2"
+   ],
+   "colour": "#000000",
+   "width": 15.0,
+   "d": "M1861.64 1148.31C1861.62 1145.18 1864.14 1142.62 1867.27 1142.60L1867.31 1142.60",
+   "cap": "square"
+  },
+  {
+   "line": "Northern Line",
+   "routes": [
+    "Northern Line 10",
+    "Northern Line 2"
+   ],
+   "colour": "#000000",
+   "width": 15.0,
+   "d": "M1874.74 1142.60L1896.11 1142.60"
+  },
+  {
+   "line": "Northern Line",
+   "routes": [
+    "Northern Line 10",
+    "Northern Line 2"
+   ],
+   "colour": "#000000",
+   "width": 15.0,
+   "d": "M1907.05 1136.89C1907.07 1140.02 1904.55 1142.58 1901.42 1142.60L1901.38 1142.60",
+   "cap": "square"
+  },
+  {
+   "line": "Northern Line",
+   "routes": [
+    "Northern Line 10"
+   ],
+   "colour": "#000000",
+   "width": 4.5,
+   "d": "M1861.21 1172.46L1861.21 1151.77"
+  },
+  {
+   "line": "Piccadilly Line",
+   "routes": [
+    "Piccadilly Line 1",
+    "Piccadilly Line 6"
+   ],
+   "colour": "#0019a8",
+   "width": 7.5,
+   "d": "M1622.54 1264.54L1727.55 1159.53"
+  },
+  {
+   "line": "Piccadilly Line",
+   "routes": [
+    "Piccadilly Line 1",
+    "Piccadilly Line 6"
+   ],
+   "colour": "#0019a8",
+   "width": 7.5,
+   "d": "M1803.01 1142.14L2079.62 1142.14"
+  },
+  {
+   "line": "Piccadilly Line",
+   "routes": [
+    "Piccadilly Line 1",
+    "Piccadilly Line 6"
+   ],
+   "colour": "#0019a8",
+   "width": 7.5,
+   "d": "M1734.80 1157.64L1780.58 1157.64"
+  },
+  {
+   "line": "Piccadilly Line",
+   "routes": [
+    "Piccadilly Line 1",
+    "Piccadilly Line 6"
+   ],
+   "colour": "#0019a8",
+   "width": 7.5,
+   "d": "M1786.39 1155.23L1797.22 1144.40"
+  },
+  {
+   "line": "Piccadilly Line",
+   "routes": [
+    "Piccadilly Line 1",
+    "Piccadilly Line 6"
+   ],
+   "colour": "#0019a8",
+   "width": 7.5,
+   "d": "M1735.08 1157.57C1731.49 1157.54 1728.04 1158.95 1725.49 1161.48"
+  },
+  {
+   "line": "Piccadilly Line",
+   "routes": [
+    "Piccadilly Line 1",
+    "Piccadilly Line 6"
+   ],
+   "colour": "#0019a8",
+   "width": 7.5,
+   "d": "M1780.47 1157.64C1782.73 1157.65 1784.91 1156.76 1786.52 1155.16"
+  },
+  {
+   "line": "Piccadilly Line",
+   "routes": [
+    "Piccadilly Line 1",
+    "Piccadilly Line 6"
+   ],
+   "colour": "#0019a8",
+   "width": 7.5,
+   "d": "M1803.06 1142.14C1800.79 1142.12 1798.62 1143.01 1797.01 1144.61"
+  },
+  {
+   "line": "Piccadilly Line",
+   "routes": [
+    "Piccadilly Line 1",
+    "Piccadilly Line 6"
+   ],
+   "colour": "#0019a8",
+   "width": 7.5,
+   "d": "M2085.08 1117.06L2085.08 1136.62"
+  },
+  {
+   "line": "Piccadilly Line",
+   "routes": [
+    "Piccadilly Line 1",
+    "Piccadilly Line 6"
+   ],
+   "colour": "#0019a8",
+   "width": 7.5,
+   "d": "M2085.08 1136.30C2085.10 1139.43 2082.58 1141.98 2079.45 1142.00L2079.41 1142.00"
+  },
+  {
+   "line": "Piccadilly Line",
+   "routes": [
+    "Piccadilly Line 7"
+   ],
+   "colour": "#0019a8",
+   "width": 7.5,
+   "d": "M1616.22 1257.66L1721.23 1152.65"
+  },
+  {
+   "line": "Piccadilly Line",
+   "routes": [
+    "Piccadilly Line 7"
+   ],
+   "colour": "#0019a8",
+   "width": 7.5,
+   "d": "M1793.67 1131.69L2070.28 1131.69"
+  },
+  {
+   "line": "Piccadilly Line",
+   "routes": [
+    "Piccadilly Line 7"
+   ],
+   "colour": "#0019a8",
+   "width": 7.5,
+   "d": "M1730.66 1148.85L1767.35 1148.85"
+  },
+  {
+   "line": "Piccadilly Line",
+   "routes": [
+    "Piccadilly Line 7"
+   ],
+   "colour": "#0019a8",
+   "width": 7.5,
+   "d": "M1773.36 1146.38L1785.87 1133.87"
+  },
+  {
+   "line": "Piccadilly Line",
+   "routes": [
+    "Piccadilly Line 7"
+   ],
+   "colour": "#0019a8",
+   "width": 7.5,
+   "d": "M1730.66 1148.85C1727.07 1148.82 1723.62 1150.23 1721.07 1152.76"
+  },
+  {
+   "line": "Piccadilly Line",
+   "routes": [
+    "Piccadilly Line 7"
+   ],
+   "colour": "#0019a8",
+   "width": 7.5,
+   "d": "M1767.35 1148.85C1769.61 1148.86 1771.79 1147.97 1773.40 1146.37"
+  },
+  {
+   "line": "Piccadilly Line",
+   "routes": [
+    "Piccadilly Line 7"
+   ],
+   "colour": "#0019a8",
+   "width": 7.5,
+   "d": "M1793.90 1131.69C1790.67 1131.66 1787.58 1132.64 1785.28 1134.40"
+  },
+  {
+   "line": "Piccadilly Line",
+   "routes": [
+    "Piccadilly Line 7"
+   ],
+   "colour": "#0019a8",
+   "width": 7.5,
+   "d": "M2075.74 1106.61L2075.74 1126.17"
+  },
+  {
+   "line": "Piccadilly Line",
+   "routes": [
+    "Piccadilly Line 7"
+   ],
+   "colour": "#0019a8",
+   "width": 7.5,
+   "d": "M2075.74 1125.85C2075.76 1128.98 2073.24 1131.53 2070.11 1131.55L2070.07 1131.55"
+  },
+  {
+   "line": "Piccadilly Line",
+   "routes": [
+    "Piccadilly Line 3"
+   ],
+   "colour": "#0019a8",
+   "width": 15.0,
+   "d": "M1630.55 1274.51L1728.78 1175.64"
+  },
+  {
+   "line": "Piccadilly Line",
+   "routes": [
+    "Piccadilly Line 3"
+   ],
+   "colour": "#0019a8",
+   "width": 15.0,
+   "d": "M1816.11 1156.80L2092.72 1156.80"
+  },
+  {
+   "line": "Piccadilly Line",
+   "routes": [
+    "Piccadilly Line 3"
+   ],
+   "colour": "#0019a8",
+   "width": 15.0,
+   "d": "M1737.57 1172.40L1793.68 1172.40"
+  },
+  {
+   "line": "Piccadilly Line",
+   "routes": [
+    "Piccadilly Line 3"
+   ],
+   "colour": "#0019a8",
+   "width": 15.0,
+   "d": "M1799.50 1169.98L1810.33 1159.08"
+  },
+  {
+   "line": "Piccadilly Line",
+   "routes": [
+    "Piccadilly Line 3"
+   ],
+   "colour": "#0019a8",
+   "width": 15.0,
+   "d": "M1737.83 1172.40C1734.24 1172.37 1730.79 1173.79 1728.24 1176.34"
+  },
+  {
+   "line": "Piccadilly Line",
+   "routes": [
+    "Piccadilly Line 3"
+   ],
+   "colour": "#0019a8",
+   "width": 15.0,
+   "d": "M1793.58 1172.40C1795.84 1172.41 1798.02 1171.52 1799.63 1169.91"
+  },
+  {
+   "line": "Piccadilly Line",
+   "routes": [
+    "Piccadilly Line 3"
+   ],
+   "colour": "#0019a8",
+   "width": 15.0,
+   "d": "M1816.16 1156.80C1813.89 1156.78 1811.72 1157.67 1810.11 1159.28"
+  },
+  {
+   "line": "Piccadilly Line",
+   "routes": [
+    "Piccadilly Line 3"
+   ],
+   "colour": "#0019a8",
+   "width": 15.0,
+   "d": "M2098.18 1116.72L2098.18 1151.24"
+  },
+  {
+   "line": "Piccadilly Line",
+   "routes": [
+    "Piccadilly Line 3"
+   ],
+   "colour": "#0019a8",
+   "width": 15.0,
+   "d": "M2098.18 1150.93C2098.20 1154.08 2095.68 1156.65 2092.55 1156.67L2092.51 1156.67"
+  },
+  {
+   "line": "Jubilee Line",
+   "routes": [
+    "Jubilee Line 5"
+   ],
+   "colour": "#838393",
+   "width": 15.0,
+   "d": "M1730.98 1112.01L1730.98 1128.49"
+  },
+  {
+   "line": "Jubilee Line",
+   "routes": [
+    "Jubilee Line 5"
+   ],
+   "colour": "#838393",
+   "width": 15.0,
+   "d": "M1759.44 1163.81C1759.46 1161.54 1758.57 1159.36 1756.97 1157.75"
+  },
+  {
+   "line": "Jubilee Line",
+   "routes": [
+    "Jubilee Line 5"
+   ],
+   "colour": "#838393",
+   "width": 15.0,
+   "d": "M1730.97 1128.31C1730.95 1130.57 1731.84 1132.75 1733.44 1134.36"
+  },
+  {
+   "line": "Jubilee Line",
+   "routes": [
+    "Jubilee Line 5"
+   ],
+   "colour": "#838393",
+   "width": 15.0,
+   "d": "M1757.12 1157.89L1733.28 1134.05"
+  },
+  {
+   "line": "Jubilee Line",
+   "routes": [
+    "Jubilee Line 5"
+   ],
+   "colour": "#838393",
+   "width": 15.0,
+   "d": "M1759.48 1186.04L1759.48 1163.56"
+  },
+  {
+   "line": "Jubilee Line",
+   "routes": [
+    "Jubilee Line 3",
+    "Jubilee Line 6"
+   ],
+   "colour": "#838393",
+   "width": 7.5,
+   "d": "M1753.33 1112.67L1753.33 1118.91"
+  },
+  {
+   "line": "Jubilee Line",
+   "routes": [
+    "Jubilee Line 3",
+    "Jubilee Line 6"
+   ],
+   "colour": "#838393",
+   "width": 7.5,
+   "d": "M1781.78 1154.23C1781.80 1151.96 1780.91 1149.78 1779.31 1148.17"
+  },
+  {
+   "line": "Jubilee Line",
+   "routes": [
+    "Jubilee Line 3",
+    "Jubilee Line 6"
+   ],
+   "colour": "#838393",
+   "width": 7.5,
+   "d": "M1753.32 1118.73C1753.30 1120.99 1754.19 1123.17 1755.79 1124.78"
+  },
+  {
+   "line": "Jubilee Line",
+   "routes": [
+    "Jubilee Line 3",
+    "Jubilee Line 6"
+   ],
+   "colour": "#838393",
+   "width": 7.5,
+   "d": "M1779.46 1148.31L1755.62 1124.47"
+  },
+  {
+   "line": "Jubilee Line",
+   "routes": [
+    "Jubilee Line 3",
+    "Jubilee Line 6"
+   ],
+   "colour": "#838393",
+   "width": 7.5,
+   "d": "M1781.82 1176.46L1781.82 1153.98"
+  },
+  {
+   "line": "Jubilee Line",
+   "routes": [
+    "Jubilee Line 2"
+   ],
+   "colour": "#838393",
+   "width": 7.5,
+   "d": "M1743.94 1112.43L1743.94 1122.72"
+  },
+  {
+   "line": "Jubilee Line",
+   "routes": [
+    "Jubilee Line 2"
+   ],
+   "colour": "#838393",
+   "width": 7.5,
+   "d": "M1772.39 1158.04C1772.41 1155.77 1771.52 1153.59 1769.92 1151.98"
+  },
+  {
+   "line": "Jubilee Line",
+   "routes": [
+    "Jubilee Line 2"
+   ],
+   "colour": "#838393",
+   "width": 7.5,
+   "d": "M1743.93 1122.54C1743.91 1124.80 1744.80 1126.98 1746.40 1128.59"
+  },
+  {
+   "line": "Jubilee Line",
+   "routes": [
+    "Jubilee Line 2"
+   ],
+   "colour": "#838393",
+   "width": 7.5,
+   "d": "M1770.07 1152.12L1746.23 1128.28"
+  },
+  {
+   "line": "Jubilee Line",
+   "routes": [
+    "Jubilee Line 2"
+   ],
+   "colour": "#838393",
+   "width": 7.5,
+   "d": "M1772.43 1180.27L1772.43 1157.79"
+  },
+  {
+   "line": "Jubilee Line",
+   "routes": [
+    "Jubilee Line 4",
+    "Jubilee Line 8"
+   ],
+   "colour": "#838393",
+   "width": 7.5,
+   "d": "M1762.64 1107.89L1762.64 1114.13"
+  },
+  {
+   "line": "Jubilee Line",
+   "routes": [
+    "Jubilee Line 4",
+    "Jubilee Line 8"
+   ],
+   "colour": "#838393",
+   "width": 7.5,
+   "d": "M1791.09 1149.45C1791.11 1147.18 1790.22 1145.00 1788.62 1143.39"
+  },
+  {
+   "line": "Jubilee Line",
+   "routes": [
+    "Jubilee Line 4",
+    "Jubilee Line 8"
+   ],
+   "colour": "#838393",
+   "width": 7.5,
+   "d": "M1762.62 1113.95C1762.60 1116.21 1763.49 1118.39 1765.09 1120.00"
+  },
+  {
+   "line": "Jubilee Line",
+   "routes": [
+    "Jubilee Line 4",
+    "Jubilee Line 8"
+   ],
+   "colour": "#838393",
+   "width": 7.5,
+   "d": "M1788.77 1143.53L1764.93 1119.69"
+  },
+  {
+   "line": "Jubilee Line",
+   "routes": [
+    "Jubilee Line 4",
+    "Jubilee Line 8"
+   ],
+   "colour": "#838393",
+   "width": 7.5,
+   "d": "M1791.13 1176.97L1791.13 1149.21"
+  }
+ ]
+}

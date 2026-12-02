@@ -28,6 +28,16 @@
   #draft > * { fill: rgba(150, 0, 255, .15); stroke: #90f; stroke-width: 1; pointer-events: none; }
   svg.drawing { cursor: crosshair; }
   #overlay.hidden { display: none; }
+  #joinLayer { display: none; }
+  body.joining #joinLayer { display: inline; }
+  body.joining #overlay { display: none; }
+  #joinLayer path { fill: none; stroke-linecap: round; opacity: .25; cursor: pointer; }
+  #joinLayer path.hov { opacity: .8; }
+  #joinLayer path.sel { opacity: 1; filter: drop-shadow(0 0 3px #3b82f6) drop-shadow(0 0 3px #3b82f6); }
+  #joinLayer line { stroke: #000; stroke-width: 3; stroke-dasharray: 6 4; cursor: pointer; }
+  #joinLayer line:hover { stroke: #c00; stroke-width: 5; }
+  #joinMode { display: none; background: #fff3cd; border-radius: 4px; padding: 6px; font-weight: 600; }
+  body.joining #joinMode { display: block; }
   #tip { position: absolute; pointer-events: none; background: #222; color: #fff; padding: 4px 8px; border-radius: 4px; display: none; white-space: nowrap; }
 </style>
 </head>
@@ -47,7 +57,10 @@
      <kbd>X</kbd> delete selected <span style="color:#90f">purple</span> (hand-drawn) box<br>
      Click a <span style="color:#2a2">green</span> name to re-edit its station<br>
      A bar can belong to several stations (e.g. King's Cross + St Pancras) – it turns <span style="color:#2bb5a8">teal</span>.
-     To take a bar off a station: click that station's name, click the bar, <kbd>Enter</kbd></p>
+     To take a bar off a station: click that station's name, click the bar, <kbd>Enter</kbd><br>
+     <kbd>J</kbd> join mode: click a line, then the line it should connect to. Dashed black = joined (click it to remove).
+     <kbd>Backspace</kbd> undo last join, <kbd>J</kbd> again to leave</p>
+  <p id="joinMode">JOIN MODE – <span id="joinCount"></span></p>
   <p>Colours: <span style="color:#e55">red</span> = not matched,
      <span style="color:#2a2">green</span> = matched,
      <span style="color:#36f">blue</span> = selected</p>
@@ -64,6 +77,7 @@
       <g id="bars"></g>
       <g id="draft"></g>
     </g>
+    <g id="joinLayer"><rect x="0" y="0" width="4032" height="2922.48" fill="#fff" opacity=".6"></rect></g>
   </svg>
   <div id="tip"></div>
 </div>
@@ -80,7 +94,9 @@ let hidden = JSON.parse(localStorage.getItem("hidden") || "[]");  // original bo
 const sel = { labels: new Set(), markers: new Set() };
 const keyOf = (name, bbox) => `${name}@${Math.round(bbox[0])},${Math.round(bbox[1])}`;
 let drawing = null, draftStart = null, angle = 0;  // angle of drawn boxes: 0, -45 (↗) or 45 (↘)
-let editing = null;  // station taken out of links for re-editing; Esc puts it back
+let editing = null;
+let strokes = [], joins = JSON.parse(localStorage.getItem("joins") || "[]"), joinSel = null;  // joins: [[strokeIdA, strokeIdB], ...]
+const joinLayer = $("joinLayer");  // station taken out of links for re-editing; Esc puts it back
 
 fetch("base.svg").then(r => r.text()).then(text => {
   const root = new DOMParser().parseFromString(text, "image/svg+xml").documentElement;
@@ -91,9 +107,10 @@ Promise.all([
   fetch("stations.json").then(r => r.json()),
   fetch("markers.json").then(r => r.json()),
   links ? Promise.resolve(null) : fetch("links.json").then(r => r.ok ? r.json() : null).catch(() => null),
-]).then(([st, mk, saved]) => {
-  labels = st; markers = mk;
-  if (saved) { links = saved.links ?? saved; boxes = saved.boxes ?? []; hidden = saved.hidden ?? []; }
+  fetch("lines.json").then(r => r.json()),
+]).then(([st, mk, saved, ln]) => {
+  labels = st; markers = mk; strokes = ln;
+  if (saved) { links = saved.links ?? saved; boxes = saved.boxes ?? []; hidden = saved.hidden ?? []; joins = saved.joins ?? []; }
   links ??= [];
   for (const m of markers) {
     const p = document.createElementNS(NS, "path");
@@ -105,7 +122,92 @@ Promise.all([
     bars.appendChild(p);
   }
   drawNames();
+  drawJoins();
   refresh();
+});
+
+// ---- join mode: connect routes that should be one but whose strokes don't touch
+const strokeById = id => strokes.find(s => s.id === id);
+function routeGroups() {
+  const parent = {};
+  const root = r => { while (parent[r] && parent[r] !== r) r = parent[r]; return r; };
+  for (const [a, b] of joins) {
+    const ra = root(strokeById(a)?.route), rb = root(strokeById(b)?.route);
+    if (ra && rb && ra !== rb) parent[ra] = rb;
+  }
+  return r => root(r);
+}
+
+const endsOf = s => { const n = s.d.match(/-?\d+\.?\d*/g).map(Number); return [[n[0], n[1]], [n[n.length - 2], n[n.length - 1]]]; };
+
+function drawJoins() {
+  const keep = joinLayer.firstElementChild;
+  const els = strokes.map(s => {
+    const p = document.createElementNS(NS, "path");
+    p.setAttribute("d", s.d);
+    p.setAttribute("stroke", s.colour);
+    p.setAttribute("stroke-width", Math.max(s.width, 6));
+    Object.assign(p.dataset, { sid: s.id, route: s.route, line: s.line });
+    return p;
+  });
+  const dashes = joins.map(([a, b], i) => {
+    const [ea, eb] = [strokeById(a), strokeById(b)].map(endsOf);
+    let best = [Infinity];
+    for (const p of ea) for (const q of eb) { const d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (d < best[0]) best = [d, p, q]; }
+    const l = document.createElementNS(NS, "line");
+    Object.entries({ x1: best[1][0], y1: best[1][1], x2: best[2][0], y2: best[2][1] }).forEach(([k, v]) => l.setAttribute(k, v));
+    l.dataset.join = i;
+    return l;
+  });
+  joinLayer.replaceChildren(keep, ...els, ...dashes);
+  styleJoins();
+}
+
+function styleJoins(hovRoute) {
+  const group = routeGroups();
+  const selG = joinSel && group(strokeById(joinSel).route), hovG = hovRoute && group(hovRoute);
+  for (const p of joinLayer.querySelectorAll("path")) {
+    const g = group(p.dataset.route);
+    p.classList.toggle("sel", g === selG);
+    p.classList.toggle("hov", g === hovG);
+  }
+  $("joinCount").textContent = `${joins.length} join(s)` + (joinSel ? ` · now click the line to connect "${strokeById(joinSel).route}" to` : " · click a line");
+}
+
+function saveJoins() { localStorage.setItem("joins", JSON.stringify(joins)); drawJoins(); }
+
+function toggleJoinMode() {
+  commit();
+  joinSel = null;
+  document.body.classList.toggle("joining");
+  $("msg").textContent = "";
+  styleJoins();
+}
+
+joinLayer.addEventListener("mouseover", e => {
+  const d = e.target.dataset;
+  if (d.route) { styleJoins(d.route); tip.textContent = d.route; tip.style.display = "block"; }
+  else if (d.join) { tip.textContent = "click to remove this join"; tip.style.display = "block"; }
+});
+joinLayer.addEventListener("mouseout", () => { styleJoins(); tip.style.display = "none"; });
+joinLayer.addEventListener("click", e => {
+  if (moved > 4) return;
+  const d = e.target.dataset;
+  if (d.join) {
+    const [a, b] = joins.splice(+d.join, 1)[0];
+    saveJoins();
+    $("msg").textContent = `Removed join ${strokeById(a).route} ↔ ${strokeById(b).route}`;
+    return;
+  }
+  if (!d.sid) return;
+  if (!joinSel) { joinSel = d.sid; $("msg").textContent = ""; styleJoins(d.route); return; }
+  const a = strokeById(joinSel), b = strokeById(d.sid), group = routeGroups();
+  if (group(a.route) === group(b.route)) { joinSel = null; $("msg").textContent = "Already connected – selection cleared"; styleJoins(); return; }
+  if (a.line !== b.line) { $("msg").textContent = `Different lines (${a.line} / ${b.line}) – pick another ${a.line} piece`; return; }
+  joins.push([a.id, b.id]);
+  joinSel = null;
+  saveJoins();
+  $("msg").textContent = `Joined ${a.route} ↔ ${b.route}`;
 });
 
 function drawNames() {
@@ -292,6 +394,18 @@ addEventListener("mouseup", e => {
 });
 
 addEventListener("keydown", e => {
+  if (document.body.classList.contains("joining")) {
+    if (e.key.toLowerCase() === "j") toggleJoinMode();
+    else if (e.key === "Escape") { joinSel = null; $("msg").textContent = ""; styleJoins(); }
+    else if (e.key === "Backspace" && joins.length) {
+      e.preventDefault();
+      const [a, b] = joins.pop();
+      saveJoins();
+      $("msg").textContent = `Undid join ${strokeById(a).route} ↔ ${strokeById(b).route}`;
+    }
+    return;
+  }
+  if (!drawing && e.key.toLowerCase() === "j") { toggleJoinMode(); return; }
   if (drawing) {
     if (e.key === "Enter") finishSplit();
     else if (e.key === "Escape") { endSplit(); $("msg").textContent = "Split cancelled"; }
@@ -326,7 +440,7 @@ addEventListener("keydown", e => {
 
 $("export").onclick = () => {
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([JSON.stringify({ links, boxes, hidden }, null, 1)], { type: "application/json" }));
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ links, boxes, hidden, joins }, null, 1)], { type: "application/json" }));
   a.download = "links.json";
   a.click();
 };
