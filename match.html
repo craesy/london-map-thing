@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Match stations to names</title>
+<style>
+  html, body { margin: 0; height: 100%; font: 13px system-ui, sans-serif; }
+  body { display: flex; }
+  #side { width: 260px; padding: 10px; box-sizing: border-box; border-right: 1px solid #ddd; overflow: auto; }
+  #side p { margin: 6px 0; }
+  kbd { background: #eee; border: 1px solid #ccc; border-radius: 3px; padding: 0 4px; font-size: 12px; }
+  button { font: inherit; padding: 4px 10px; margin: 4px 4px 4px 0; cursor: pointer; }
+  #count { font-size: 15px; font-weight: 600; }
+  #msg { color: #c00; min-height: 1.2em; }
+  #sel { background: #eef4ff; border-radius: 4px; padding: 6px; }
+  #recent div { padding: 3px 0; border-bottom: 1px solid #f0f0f0; }
+  #wrap { flex: 1; position: relative; overflow: hidden; }
+  svg { width: 100%; height: 100%; cursor: grab; }
+  #bars path { fill: #ffb3b3; cursor: pointer; }
+  #bars path.done { fill: #8fd694; }
+  #bars path.shared { fill: #2bb5a8; }
+  #bars path.sel { fill: #3b82f6; }
+  #names > * { fill: rgba(255, 0, 0, .08); stroke: #f66; stroke-width: .5; stroke-dasharray: 2 2; cursor: pointer; }
+  #names > *.done { fill: rgba(0, 160, 0, .15); stroke: none; }
+  #names > *.sel { fill: rgba(59, 130, 246, .35); stroke: #3b82f6; stroke-dasharray: none; }
+  #bars path:hover, #names > *:hover { stroke: #000; stroke-width: 1.5; stroke-dasharray: none; }
+  #names > *.custom { stroke: #90f; stroke-dasharray: none; }
+  #draft > * { fill: rgba(150, 0, 255, .15); stroke: #90f; stroke-width: 1; pointer-events: none; }
+  svg.drawing { cursor: crosshair; }
+  #overlay.hidden { display: none; }
+  #tip { position: absolute; pointer-events: none; background: #222; color: #fff; padding: 4px 8px; border-radius: 4px; display: none; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="side">
+  <b>Match stations → names</b>
+  <p id="count"></p>
+  <p>1. Click the white bar(s) of one station<br>
+     2. Click its name piece(s)<br>
+     3. <kbd>Enter</kbd> to save</p>
+  <p><kbd>Esc</kbd> clear selection<br>
+     <kbd>Backspace</kbd> undo last save<br>
+     <kbd>H</kbd> hide/show overlay<br>
+     <kbd>S</kbd> split: select a box that covers 2+ names, press S, drag a new box round each name, <kbd>Enter</kbd><br>
+     <kbd>R</kbd> while drawing: turn the box 0° / 45° ↗ / 45° ↘<br>
+     <kbd>S</kbd> with no name selected: draw a box for a name that has none<br>
+     <kbd>X</kbd> delete selected <span style="color:#90f">purple</span> (hand-drawn) box<br>
+     Click a <span style="color:#2a2">green</span> name to re-edit its station<br>
+     A bar can belong to several stations (e.g. King's Cross + St Pancras) – it turns <span style="color:#2bb5a8">teal</span>.
+     To take a bar off a station: click that station's name, click the bar, <kbd>Enter</kbd></p>
+  <p>Colours: <span style="color:#e55">red</span> = not matched,
+     <span style="color:#2a2">green</span> = matched,
+     <span style="color:#36f">blue</span> = selected</p>
+  <div id="sel"></div>
+  <p id="msg"></p>
+  <button id="export">Export links.json</button>
+  <p><b>Recent</b></p>
+  <div id="recent"></div>
+</div>
+<div id="wrap">
+  <svg id="map" viewBox="0 0 4032 2922.48">
+    <g id="overlay">
+      <g id="names"></g>
+      <g id="bars"></g>
+      <g id="draft"></g>
+    </g>
+  </svg>
+  <div id="tip"></div>
+</div>
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id);
+const svg = $("map"), wrap = $("wrap"), overlay = $("overlay"), bars = $("bars"), names = $("names"),
+      draft = $("draft"), tip = $("tip");
+
+let labels = [], markers = [];
+let links = JSON.parse(localStorage.getItem("links") || "null");
+let boxes = JSON.parse(localStorage.getItem("boxes") || "[]");    // hand-drawn name boxes
+let hidden = JSON.parse(localStorage.getItem("hidden") || "[]");  // original boxes replaced by a split
+const sel = { labels: new Set(), markers: new Set() };
+const keyOf = (name, bbox) => `${name}@${Math.round(bbox[0])},${Math.round(bbox[1])}`;
+let drawing = null, draftStart = null, angle = 0;  // angle of drawn boxes: 0, -45 (↗) or 45 (↘)
+let editing = null;  // station taken out of links for re-editing; Esc puts it back
+
+fetch("base.svg").then(r => r.text()).then(text => {
+  const root = new DOMParser().parseFromString(text, "image/svg+xml").documentElement;
+  for (const child of [...root.children]) svg.insertBefore(document.importNode(child, true), overlay);
+});
+
+Promise.all([
+  fetch("stations.json").then(r => r.json()),
+  fetch("markers.json").then(r => r.json()),
+  links ? Promise.resolve(null) : fetch("links.json").then(r => r.ok ? r.json() : null).catch(() => null),
+]).then(([st, mk, saved]) => {
+  labels = st; markers = mk;
+  if (saved) { links = saved.links ?? saved; boxes = saved.boxes ?? []; hidden = saved.hidden ?? []; }
+  links ??= [];
+  for (const m of markers) {
+    const p = document.createElementNS(NS, "path");
+    p.setAttribute("d", m.d);
+    p.setAttribute("stroke", m.stroke);
+    p.setAttribute("stroke-width", m.width);
+    p.dataset.id = m.id;
+    p.dataset.lines = m.lines.join(", ");
+    bars.appendChild(p);
+  }
+  drawNames();
+  refresh();
+});
+
+function drawNames() {
+  const hid = new Set(hidden);
+  const all = [
+    ...labels.map(l => ({ key: keyOf(l.name, l.bbox), name: l.name, bbox: l.bbox })).filter(b => !hid.has(b.key)),
+    ...boxes,
+  ];
+  names.replaceChildren(...all.map(b => {
+    const [x0, y0, x1, y1] = b.bbox;
+    const r = document.createElementNS(NS, b.poly ? "polygon" : "rect");
+    if (b.poly) r.setAttribute("points", b.poly.join(" "));
+    else Object.entries({ x: x0, y: y0, width: x1 - x0, height: y1 - y0 }).forEach(([k, v]) => r.setAttribute(k, v));
+    r.dataset.key = b.key;
+    r.dataset.name = b.name;
+    if (b.from) r.classList.add("custom");
+    return r;
+  }));
+}
+
+function refresh() {
+  localStorage.setItem("links", JSON.stringify(links));
+  localStorage.setItem("boxes", JSON.stringify(boxes));
+  localStorage.setItem("hidden", JSON.stringify(hidden));
+  const doneL = new Set(links.flatMap(k => k.labels)), doneM = new Set(links.flatMap(k => k.markers));
+  for (const r of names.children) {
+    r.classList.toggle("sel", sel.labels.has(r.dataset.key));
+    r.classList.toggle("done", doneL.has(r.dataset.key));
+  }
+  for (const p of bars.children) {
+    p.classList.toggle("sel", sel.markers.has(p.dataset.id));
+    p.classList.toggle("done", doneM.has(p.dataset.id));
+    p.classList.toggle("shared", links.filter(k => k.markers.includes(p.dataset.id)).length > 1);
+  }
+  $("count").textContent = `${links.length} stations saved · ${doneM.size}/${markers.length} bars`;
+  $("sel").textContent = `Selected: ${sel.markers.size} bar(s), ${sel.labels.size} name piece(s)` +
+    (sel.labels.size ? ` – ${guessName()}` : "");
+  $("recent").replaceChildren(...links.slice(-10).reverse().map(k => {
+    const d = document.createElement("div");
+    d.textContent = `${k.name} (${k.markers.length} bar${k.markers.length > 1 ? "s" : ""})`;
+    return d;
+  }));
+}
+
+function guessName() {
+  const picked = [...names.children].filter(r => sel.labels.has(r.dataset.key))
+    .map(r => [r, r.getBBox()]).sort(([, a], [, b]) => a.y - b.y || a.x - b.x).map(([r]) => r);
+  const words = [];
+  for (const w of picked.flatMap(r => r.dataset.name.replace(/^=/, "").split(/\s+/))) if (!words.includes(w)) words.push(w);
+  return words.join(" ");
+}
+
+function pick(kind, id) {
+  $("msg").textContent = "";
+  const owners = links.filter(k => k[kind].includes(id));
+  if (kind === "labels" && owners.length === 1 && !sel.labels.size && !sel.markers.size) {
+    const k = owners[0];
+    links.splice(links.indexOf(k), 1);
+    editing = k;
+    k.labels.forEach(x => sel.labels.add(x));
+    k.markers.forEach(x => sel.markers.add(x));
+    $("msg").textContent = `Editing "${k.name}" – Enter to save again`;
+  } else {
+    const set = sel[kind];
+    set.has(id) ? set.delete(id) : set.add(id);
+    if (kind === "markers" && owners.length) $("msg").textContent = `Bar already in: ${owners.map(k => k.name).join(", ")}`;
+  }
+  refresh();
+}
+
+function save() {
+  if (!sel.markers.size || !sel.labels.size) { $("msg").textContent = "Pick at least one bar and one name first"; return; }
+  const name = prompt("Station name", guessName());
+  if (name === null) return;
+  for (const k of links) {
+    k.labels = k.labels.filter(x => !sel.labels.has(x));
+  }
+  links = links.filter(k => k.labels.length);
+  const sharing = links.filter(k => k.markers.some(x => sel.markers.has(x))).map(k => k.name);
+  links.push({ name: name.trim(), labels: [...sel.labels], markers: [...sel.markers] });
+  sel.labels.clear(); sel.markers.clear();
+  editing = null;
+  refresh();
+  $("msg").textContent = sharing.length ? `Saved – bar(s) also used by ${sharing.join(", ")}` : "";
+}
+
+// ---- split mode: replace selected name box(es) with hand-drawn ones
+const svgPoint = e => {
+  const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  return [p.x, p.y];
+};
+
+function startSplit() {
+  commit();
+  drawing = { from: [...sel.labels], pending: [] };
+  svg.classList.add("drawing");
+  drawMsg();
+}
+
+const ANGLES = { 0: "0°", "-45": "45° ↗", 45: "45° ↘" };
+function drawMsg() {
+  $("msg").textContent = `Drawing at ${ANGLES[angle]} (R to turn) · drag corner to corner round each name · ` +
+    "Enter = done · Backspace = remove last · Esc = cancel";
+}
+
+// corners of a box dragged from s to p, with its sides at `angle` degrees
+function corners([sx, sy], [px, py]) {
+  const a = angle * Math.PI / 180, ux = Math.cos(a), uy = Math.sin(a);
+  const dx = px - sx, dy = py - sy;
+  const along = dx * ux + dy * uy, across = -dx * uy + dy * ux;
+  return [[sx, sy], [sx + along * ux, sy + along * uy],
+          [sx + along * ux - across * uy, sy + along * uy + across * ux], [sx - across * uy, sy + across * ux]]
+    .map(c => c.map(v => Math.round(v * 10) / 10));
+}
+
+function endSplit() {
+  drawing = null; draftStart = null;
+  draft.replaceChildren();
+  svg.classList.remove("drawing");
+}
+
+function finishSplit() {
+  const { from, pending } = drawing;
+  endSplit();
+  if (!pending.length) { $("msg").textContent = "No boxes drawn – nothing changed"; return; }
+  const custom = Object.fromEntries(boxes.map(b => [b.key, b]));
+  const origins = [...new Set(from.flatMap(k => custom[k]?.from ?? [k]))];
+  boxes = boxes.filter(b => !from.includes(b.key));
+  hidden.push(...from.filter(k => !custom[k]));
+  const made = pending.map(p => ({ key: keyOf(p.name, p.bbox) + "*", name: p.name, bbox: p.bbox, ...(p.poly && { poly: p.poly }), from: origins }));
+  boxes.push(...made);
+  const lost = dropLabels(from);
+  sel.labels.clear();
+  if (made.length === 1) sel.labels.add(made[0].key);  // one new box: ready to link, just pick bars + Enter
+  drawNames(); refresh();
+  $("msg").textContent = (from.length ? `Split into ${pending.length} box(es)` : `Added ${pending.length} box(es)`) + (lost.length ? ` · relink: ${lost.join(", ")}` : "");
+}
+
+// remove label keys from saved stations; stations left with no name are dropped and returned
+function dropLabels(keys) {
+  for (const k of links) k.labels = k.labels.filter(x => !keys.includes(x));
+  const lost = links.filter(k => !k.labels.length).map(k => k.name);
+  links = links.filter(k => k.labels.length);
+  return lost;
+}
+
+function deleteCustom() {
+  const gone = boxes.filter(b => sel.labels.has(b.key));
+  if (!gone.length) { $("msg").textContent = "Select a purple box first"; return; }
+  boxes = boxes.filter(b => !sel.labels.has(b.key));
+  const stillUsed = new Set(boxes.flatMap(b => b.from));
+  hidden = hidden.filter(k => stillUsed.has(k));   // bring back originals that no longer have any split boxes
+  const lost = dropLabels(gone.map(b => b.key));
+  sel.labels.clear();
+  drawNames(); refresh();
+  $("msg").textContent = `Deleted ${gone.length} box(es)` + (lost.length ? ` · relink: ${lost.join(", ")}` : "");
+}
+
+svg.addEventListener("mousedown", e => {
+  if (!drawing) return;
+  e.stopImmediatePropagation();
+  commit();
+  draftStart = svgPoint(e);
+  draft.appendChild(document.createElementNS(NS, "polygon"));
+}, true);
+
+addEventListener("mousemove", e => {
+  if (!drawing || !draftStart) return;
+  draft.lastChild.setAttribute("points", corners(draftStart, svgPoint(e)).join(" "));
+});
+
+addEventListener("mouseup", e => {
+  if (!drawing || !draftStart) return;
+  const poly = corners(draftStart, svgPoint(e));
+  draftStart = null;
+  const xs = poly.map(c => c[0]), ys = poly.map(c => c[1]);
+  const bbox = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+  const side = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const big = side(poly[0], poly[1]) > 3 && side(poly[0], poly[3]) > 3;
+  const guess = [...names.children].filter(r => drawing.from.includes(r.dataset.key)).map(r => r.dataset.name).join(" ");
+  const name = big ? prompt("Name in this box", guess) : null;
+  if (name) drawing.pending.push({ name: name.trim(), bbox, ...(angle && { poly }) });
+  else draft.lastChild.remove();
+});
+
+addEventListener("keydown", e => {
+  if (drawing) {
+    if (e.key === "Enter") finishSplit();
+    else if (e.key === "Escape") { endSplit(); $("msg").textContent = "Split cancelled"; }
+    else if (e.key.toLowerCase() === "r" && !draftStart) { angle = angle === 0 ? -45 : angle === -45 ? 45 : 0; drawMsg(); }
+    else if (e.key === "Backspace" && drawing.pending.length) { e.preventDefault(); drawing.pending.pop(); draft.lastChild.remove(); }
+    return;
+  }
+  if (e.key === "Enter") save();
+  else if (e.key === "Escape") {
+    if (editing) {
+      const live = new Set([...names.children].map(r => r.dataset.key));
+      editing.labels = editing.labels.filter(x => live.has(x));
+      if (editing.labels.length) links.push(editing);
+      editing = null;
+    }
+    sel.labels.clear(); sel.markers.clear(); $("msg").textContent = ""; refresh();
+  }
+  else if (e.key === "Backspace" && links.length) {
+    e.preventDefault();
+    const k = links.pop();
+    editing = null;
+    sel.labels.clear(); sel.markers.clear();
+    k.labels.forEach(x => sel.labels.add(x));
+    k.markers.forEach(x => sel.markers.add(x));
+    $("msg").textContent = `Undid "${k.name}" – it's selected again`;
+    refresh();
+  }
+  else if (e.key.toLowerCase() === "h") overlay.classList.toggle("hidden");
+  else if (e.key.toLowerCase() === "s") startSplit();
+  else if (e.key.toLowerCase() === "x") deleteCustom();
+});
+
+$("export").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ links, boxes, hidden }, null, 1)], { type: "application/json" }));
+  a.download = "links.json";
+  a.click();
+};
+
+overlay.addEventListener("mouseover", e => {
+  const d = e.target.dataset;
+  if (!d.key && !d.id) return;
+  tip.textContent = d.key ? d.name : `bar · ${d.lines}`;
+  tip.style.display = "block";
+});
+overlay.addEventListener("mouseout", () => { tip.style.display = "none"; });
+
+// Pan (drag) + zoom (wheel): CSS transform while moving, viewBox on settle
+let vb = [0, 0, 4032, 2922.48], scale = 1, ox = 0, oy = 0, settle, drag = null, moved = 0;
+svg.style.transformOrigin = "0 0";
+
+svg.addEventListener("wheel", e => {
+  e.preventDefault();
+  const r = wrap.getBoundingClientRect();
+  const k = e.deltaY > 0 ? 1 / 1.15 : 1.15;
+  const px = e.clientX - r.left, py = e.clientY - r.top;
+  ox = px - (px - ox) * k;
+  oy = py - (py - oy) * k;
+  scale *= k;
+  svg.style.transform = `translate(${ox}px, ${oy}px) scale(${scale})`;
+  clearTimeout(settle);
+  settle = setTimeout(commit, 150);
+}, { passive: false });
+
+function commit() {
+  clearTimeout(settle);
+  if (scale === 1 && !ox && !oy) return;
+  const r = wrap.getBoundingClientRect();
+  const s = Math.max(vb[2] / r.width, vb[3] / r.height);
+  const x0 = vb[0] - (r.width * s - vb[2]) / 2, y0 = vb[1] - (r.height * s - vb[3]) / 2;
+  vb = [x0 - ox / scale * s, y0 - oy / scale * s, r.width * s / scale, r.height * s / scale];
+  scale = 1; ox = oy = 0;
+  svg.style.transform = "";
+  svg.setAttribute("viewBox", vb.join(" "));
+}
+
+svg.addEventListener("mousedown", e => { commit(); drag = [e.clientX, e.clientY]; moved = 0; });
+addEventListener("mouseup", () => { if (drag) { drag = null; commit(); } });
+addEventListener("mousemove", e => {
+  const r = wrap.getBoundingClientRect();
+  tip.style.left = e.clientX - r.left + 14 + "px";
+  tip.style.top = e.clientY - r.top + 14 + "px";
+  if (!drag) return;
+  moved += Math.abs(e.clientX - drag[0]) + Math.abs(e.clientY - drag[1]);
+  ox += e.clientX - drag[0];
+  oy += e.clientY - drag[1];
+  drag = [e.clientX, e.clientY];
+  svg.style.transform = `translate(${ox}px, ${oy}px) scale(${scale})`;
+});
+
+// a click only counts if the mouse didn't drag (so panning doesn't select things)
+overlay.addEventListener("click", e => {
+  if (moved > 4 || drawing) return;
+  const d = e.target.dataset;
+  if (d.id) pick("markers", d.id);
+  else if (d.key) pick("labels", d.key);
+});
+</script>
+</body>
+</html>

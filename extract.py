@@ -78,6 +78,44 @@ def read_legend(page, drawings):
     return palette
 
 
+def samples(items, step=2.0):
+    """Points along a path, every ~step pt on straight bits, 13 per curve."""
+    pts = []
+    for it in items:
+        if it[0] == "l":
+            a, b = it[1], it[2]
+            n = max(1, int(abs(b - a) / step))
+            pts += [(a.x + (b.x - a.x) * k / n, a.y + (b.y - a.y) * k / n) for k in range(n + 1)]
+        elif it[0] == "c":
+            p0, c1, c2, p3 = it[1:5]
+            for k in range(13):
+                t = k / 12
+                m = 1 - t
+                pts.append((m**3 * p0.x + 3 * m * m * t * c1.x + 3 * m * t * t * c2.x + t**3 * p3.x,
+                            m**3 * p0.y + 3 * m * m * t * c1.y + 3 * m * t * t * c2.y + t**3 * p3.y))
+    return pts
+
+
+def inside(pt, poly):
+    """Ray-casting point-in-polygon test."""
+    x, y = pt
+    result = False
+    for (x1, y1), (x2, y2) in zip(poly, poly[1:] + poly[:1]):
+        if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1):
+            result = not result
+    return result
+
+
+def axis(items):
+    """Unit direction of a capsule marker's long side (None for round markers)."""
+    for it in items:
+        if it[0] == "l":
+            dx, dy = it[2].x - it[1].x, it[2].y - it[1].y
+            n = math.hypot(dx, dy)
+            if n > 0.5:
+                return dx / n, dy / n
+    return None
+
 def nearest_line(col, palette, max_dist=20):
     """Map off-legend colours (e.g. #004c45) to the closest legend colour."""
     rgb = [int(col[i:i + 2], 16) for i in (1, 3, 5)]
@@ -88,6 +126,21 @@ def nearest_line(col, palette, max_dist=20):
         if dist < best_d:
             best, best_d = k, dist
     return best if best_d <= max_dist else None
+
+
+def crosses_square(pts, poly, r, ax, tol=0.26):
+    """True if the stroke passes through the marker at ~90 degrees to avoid high density areas being picked up (station wise)."""
+    for i, (x, y) in enumerate(pts):
+        if not (r.x0 <= x <= r.x1 and r.y0 <= y <= r.y1 and inside((x, y), poly)):
+            continue
+        if ax is None or i in (0, len(pts) - 1):
+            return True  # round marker, or the line ends here (terminus / branch end)
+        (x1, y1), (x2, y2) = pts[max(i - 1, 0)], pts[min(i + 1, len(pts) - 1)]
+        dx, dy = x2 - x1, y2 - y1
+        n = math.hypot(dx, dy)
+        if n and abs(dx * ax[0] + dy * ax[1]) / n < tol:
+            return True
+    return False    
 
 
 def main():
@@ -157,6 +210,36 @@ def main():
         text = " ".join("".join(s["text"] for s in l["spans"]).strip() for l in b["lines"]).strip()
         if text:
             stations.append({"name": text, "bbox": [round(v, 1) for v in b["bbox"]]})
+
+
+
+    by_id = {s["id"]: s for s in lines}
+    route_strokes = [
+        (by_id[f"s{d['seqno']}"], d["rect"] + (-1, -1, 1, 1), samples(d["items"]))
+        for d in drawings if f"s{d['seqno']}" in by_id
+    ]
+    markers = []
+    for d in drawings:
+        if (d["type"] != "fs" or d["rect"].y0 >= LEGEND_TOP or hexcol(d["fill"]) != "#ffffff"
+                or hexcol(d["color"]) not in ("#000000", "#ff0000", "#aeaeae")):
+            continue
+        r, poly = d["rect"], samples(d["items"], 1.0)
+        ax = axis(d["items"])
+        hits = [s for s, sr, pts in route_strokes
+                if sr.intersects(r) and crosses_square(pts, poly, r, ax)]
+        if hits:
+            markers.append({
+                "id": f"m{d['seqno']}",
+                "routes": sorted({s["route"] for s in hits}),
+                "lines": sorted({s["line"] for s in hits}),
+                "stroke": hexcol(d["color"]),
+                "width": d["width"],
+                "d": to_d(d["items"]) + "Z",
+            })
+    json.dump(markers, open("markers.json", "w"))
+    print(f"markers.json: {len(markers)} station markers")
+
+
 
     json.dump(palette, open("palette.json", "w"), indent=1)
     json.dump(lines, open("lines.json", "w"))

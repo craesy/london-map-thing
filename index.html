@@ -13,6 +13,7 @@
   #wrap { flex: 1; position: relative; overflow: hidden; }
   svg { width: 100%; height: 100%; cursor: grab; }
   #dim { fill: #fff; opacity: 0; pointer-events: none; transition: opacity .15s; }
+  #marks path { pointer-events: none; }
   #show path { fill: none; stroke-linecap: butt; pointer-events: none; }
   #hit path { fill: none; stroke: transparent; pointer-events: stroke; cursor: pointer; }
   #tip { position: absolute; pointer-events: none; background: #222; color: #fff; padding: 4px 8px; border-radius: 4px; display: none; white-space: nowrap; }
@@ -23,8 +24,15 @@
 <div id="wrap">
   <svg id="map" viewBox="0 0 4032 2922.48">
     <!-- <image href="base.svg" width="4032" height="2922.48"/> -->
-    <rect id="dim" width="4032" height="2922.48"/>
+    <defs>
+      <mask id="dimMask">
+        <rect width="4032" height="2922.48" fill="#fff"/>
+        <g id="holes"></g>
+      </mask>
+    </defs>
+    <rect id="dim" width="4032" height="2922.48" mask="url(#dimMask)"/>
     <g id="show"></g>
+    <g id="marks"></g>
     <g id="hit"></g>
   </svg>
   <div id="tip"></div>
@@ -35,8 +43,11 @@ const svg = document.getElementById("map"), show = document.getElementById("show
       hit = document.getElementById("hit"), dim = document.getElementById("dim"),
       tip = document.getElementById("tip"), side = document.getElementById("side");
 
-const wrap = document.getElementById("wrap");
       
+const wrap = document.getElementById("wrap"), marks = document.getElementById("marks");
+const holes = document.getElementById("holes");
+let links = [], labelBox = {}, labelPoly = {}, markerInfo = {};
+
 let pinned = null;
 
 // svg background rather than img
@@ -53,6 +64,31 @@ function highlight(line) {
   const active = line || pinned;
   dim.style.opacity = active ? 0.8 : 0;
   for (const p of show.children) p.style.display = (p.dataset.line === active || p.dataset.route === active) ? "" : "none";
+  for (const m of marks.children) {
+    const on = m.dataset.routes.split("|").includes(active) || m.dataset.lines.split("|").includes(active);
+    m.style.display = on ? "" : "none";
+  }
+  holes.replaceChildren();
+  for (const link of links) {
+    const on = link.markers.some(id => markerInfo[id] &&
+      (markerInfo[id].routes.includes(active) || markerInfo[id].lines.includes(active)));
+    if (!on) continue;
+    for (const key of link.labels) {
+      if (labelPoly[key]) {
+        const h = document.createElementNS(NS, "polygon");
+        h.setAttribute("points", labelPoly[key].join(" "));
+        holes.appendChild(h);
+        continue;
+      }
+      const [x0, y0, x1, y1] = labelBox[key];
+      const h = document.createElementNS(NS, "rect");
+      h.setAttribute("x", x0 - 1);
+      h.setAttribute("y", y0 - 1);
+      h.setAttribute("width", x1 - x0 + 2);
+      h.setAttribute("height", y1 - y0 + 2);
+      holes.appendChild(h);
+    }
+  }
   for (const d of side.querySelectorAll("div")) d.classList.toggle("on", d.dataset.line === pinned);
 }
 
@@ -145,6 +181,30 @@ addEventListener("mousemove", e => {
   oy += e.clientY - drag[1];
   drag = [e.clientX, e.clientY];
   svg.style.transform = `translate(${ox}px, ${oy}px) scale(${scale})`;
+});
+
+Promise.all([fetch("stations.json").then(r => r.json()), fetch("links.json").then(r => r.json())])
+  .then(([stations, list]) => {
+    for (const st of stations) labelBox[`${st.name}@${Math.round(st.bbox[0])},${Math.round(st.bbox[1])}`] = st.bbox;
+    for (const b of list.boxes ?? []) { labelBox[b.key] = b.bbox; if (b.poly) labelPoly[b.key] = b.poly; }
+    links = list.links ?? list;
+    highlight(null);
+  });
+
+fetch("markers.json").then(r => r.json()).then(list => {
+  for (const m of list) {
+    const p = document.createElementNS(NS, "path");
+    p.setAttribute("d", m.d);
+    p.setAttribute("fill", "#fff");
+    p.setAttribute("stroke", m.stroke);
+    p.setAttribute("stroke-width", m.width);
+    p.style.display = "none";
+    p.dataset.routes = m.routes.join("|");
+    p.dataset.lines = m.lines.join("|");
+    markerInfo[m.id] = m;
+    marks.appendChild(p);
+  }
+  highlight(null);
 });
 
 
