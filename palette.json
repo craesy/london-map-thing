@@ -1,0 +1,178 @@
+{
+ "#b26300": {
+  "line": "Bakerloo Line",
+  "role": "main"
+ },
+ "#dc241f": {
+  "line": "Central Line",
+  "role": "main"
+ },
+ "#ffc80a": {
+  "line": "Circle Line",
+  "role": "main"
+ },
+ "#007d32": {
+  "line": "District Line",
+  "role": "main"
+ },
+ "#f589a6": {
+  "line": "Hammersmith & City Line",
+  "role": "main"
+ },
+ "#838393": {
+  "line": "Jubilee Line",
+  "role": "main"
+ },
+ "#9b0058": {
+  "line": "Metropolitan Line",
+  "role": "main"
+ },
+ "#000000": {
+  "line": "Northern Line",
+  "role": "main"
+ },
+ "#0019a8": {
+  "line": "Piccadilly Line",
+  "role": "main"
+ },
+ "#039be5": {
+  "line": "Victoria Line",
+  "role": "main"
+ },
+ "#76d0bd": {
+  "line": "Waterloo & City Line",
+  "role": "main"
+ },
+ "#5d6061": {
+  "line": "Liberty Line",
+  "role": "main"
+ },
+ "#faa61a": {
+  "line": "Lioness Line",
+  "role": "main"
+ },
+ "#0077ad": {
+  "line": "Mildmay Line",
+  "role": "main"
+ },
+ "#5bbd72": {
+  "line": "Suffragette Line",
+  "role": "main"
+ },
+ "#823a62": {
+  "line": "Weaver Line",
+  "role": "main"
+ },
+ "#ed1b00": {
+  "line": "Windrush Line",
+  "role": "main"
+ },
+ "#60399e": {
+  "line": "Elizabeth Line",
+  "role": "main"
+ },
+ "#0a493e": {
+  "line": "Great Western Railway",
+  "role": "main"
+ },
+ "#660f21": {
+  "line": "CrossCountry",
+  "role": "main"
+ },
+ "#532e63": {
+  "line": "Heathrow Express",
+  "role": "main"
+ },
+ "#24398c": {
+  "line": "South Western Railway",
+  "role": "main"
+ },
+ "#5ea339": {
+  "line": "Southern",
+  "role": "main"
+ },
+ "#eb1e2d": {
+  "line": "Gatwick Express",
+  "role": "main"
+ },
+ "#7bbedf": {
+  "line": "Thameslink",
+  "role": "main"
+ },
+ "#1c184f": {
+  "line": "Southeastern",
+  "role": "main"
+ },
+ "#b7007c": {
+  "line": "c2c",
+  "role": "main"
+ },
+ "#0099ff": {
+  "line": "Great Northern",
+  "role": "main"
+ },
+ "#ce132e": {
+  "line": "LNER",
+  "role": "main"
+ },
+ "#713563": {
+  "line": "East Midlands Railway",
+  "role": "main"
+ },
+ "#004354": {
+  "line": "Avanti West Coast",
+  "role": "main"
+ },
+ "#00a45e": {
+  "line": "London Northwestern Railway",
+  "role": "main"
+ },
+ "#0167b4": {
+  "line": "Chiltern Railways",
+  "role": "main"
+ },
+ "#979da9": {
+  "line": "Greater Anglia",
+  "role": "main"
+ },
+ "#777a7b": {
+  "line": "Liberty Line",
+  "role": "inner"
+ },
+ "#fbbe5b": {
+  "line": "Lioness Line",
+  "role": "inner"
+ },
+ "#0091d2": {
+  "line": "Mildmay Line",
+  "role": "inner"
+ },
+ "#7cca8f": {
+  "line": "Suffragette Line",
+  "role": "inner"
+ },
+ "#9f4777": {
+  "line": "Weaver Line",
+  "role": "inner"
+ },
+ "#ff462d": {
+  "line": "Windrush Line",
+  "role": "inner"
+ },
+ "#8159c3": {
+  "line": "Elizabeth Line",
+  "role": "inner"
+ },
+ "#00afad": {
+  "line": "Docklands Light Railway",
+  "role": "main"
+ },
+ "#5fb526": {
+  "line": "Croydon Tramlink",
+  "role": "main"
+ },
+ "#d6ae00": {
+  "line": "Luton Airport DART",
+  "role": "main"
+ }
+}

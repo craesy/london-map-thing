@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>London Frequency Map – interactive</title>
+<style>
+  html, body { margin: 0; height: 100%; font: 13px system-ui, sans-serif; }
+  body { display: flex; }
+  #side { width: 230px; overflow: auto; border-right: 1px solid #ddd; padding: 8px; box-sizing: border-box; }
+  #side div { display: flex; align-items: center; gap: 6px; padding: 3px 4px; cursor: pointer; border-radius: 4px; }
+  #side div:hover, #side div.on { background: #eee; }
+  #side i { width: 14px; height: 14px; border-radius: 3px; flex: none; }
+  #wrap { flex: 1; position: relative; overflow: hidden; }
+  svg { width: 100%; height: 100%; cursor: grab; }
+  #dim { fill: #fff; opacity: 0; pointer-events: none; transition: opacity .15s; }
+  #show path { fill: none; stroke-linecap: butt; pointer-events: none; }
+  #hit path { fill: none; stroke: transparent; pointer-events: stroke; cursor: pointer; }
+  #tip { position: absolute; pointer-events: none; background: #222; color: #fff; padding: 4px 8px; border-radius: 4px; display: none; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="side"><b>Lines</b> (click to pin)</div>
+<div id="wrap">
+  <svg id="map" viewBox="0 0 4032 2922.48">
+    <image href="base.svg" width="4032" height="2922.48"/>
+    <rect id="dim" width="4032" height="2922.48"/>
+    <g id="show"></g>
+    <g id="hit"></g>
+  </svg>
+  <div id="tip"></div>
+</div>
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("map"), show = document.getElementById("show"),
+      hit = document.getElementById("hit"), dim = document.getElementById("dim"),
+      tip = document.getElementById("tip"), side = document.getElementById("side");
+let pinned = null;
+
+function highlight(line) {
+  const active = line || pinned;
+  dim.style.opacity = active ? 0.8 : 0;
+  for (const p of show.children) p.style.display = p.dataset.line === active ? "" : "none";
+  for (const d of side.querySelectorAll("div")) d.classList.toggle("on", d.dataset.line === pinned);
+}
+
+fetch("lines.json").then(r => r.json()).then(strokes => {
+  const colours = {};
+  for (const s of strokes) {
+    for (const [layer, w] of [[show, s.width], [hit, Math.max(s.width, 10)]]) {
+      const p = document.createElementNS(NS, "path");
+      p.setAttribute("d", s.d);
+      p.setAttribute("stroke-width", w);
+      if (layer === show) { p.setAttribute("stroke", s.colour); p.style.display = "none"; }
+      Object.assign(p.dataset, { line: s.line, tph: s.tph ?? "", id: s.id });
+      layer.appendChild(p);
+    }
+    if (s.role === "main") colours[s.line] ??= s.colour;
+  }
+  for (const [line, colour] of Object.entries(colours).sort()) {
+    const row = document.createElement("div");
+    row.dataset.line = line;
+    row.innerHTML = `<i style="background:${colour}"></i>${line}`;
+    row.onmouseenter = () => highlight(line);
+    row.onmouseleave = () => highlight(null);
+    row.onclick = () => { pinned = pinned === line ? null : line; highlight(null); };
+    side.appendChild(row);
+  }
+  if (location.hash) { pinned = decodeURIComponent(location.hash.slice(1)); highlight(null); }
+});
+
+hit.addEventListener("mouseover", e => {
+  const { line, tph } = e.target.dataset;
+  highlight(line);
+  tip.textContent = tph ? `${line} · at least ${tph} tph` : line;
+  tip.style.display = "block";
+});
+hit.addEventListener("mouseout", () => { highlight(null); tip.style.display = "none"; });
+hit.addEventListener("click", e => { pinned = pinned === e.target.dataset.line ? null : e.target.dataset.line; highlight(null); });
+svg.addEventListener("mousemove", e => {
+  const r = svg.getBoundingClientRect();
+  tip.style.left = e.clientX - r.left + 14 + "px";
+  tip.style.top = e.clientY - r.top + 14 + "px";
+});
+
+// Pan (drag) + zoom (wheel) by editing the viewBox
+let vb = [0, 0, 4032, 2922.48], drag = null;
+const setVB = () => svg.setAttribute("viewBox", vb.join(" "));
+svg.addEventListener("wheel", e => {
+  e.preventDefault();
+  const r = svg.getBoundingClientRect(), k = e.deltaY > 0 ? 1.15 : 1 / 1.15;
+  const mx = vb[0] + (e.clientX - r.left) / r.width * vb[2], my = vb[1] + (e.clientY - r.top) / r.height * vb[3];
+  vb = [mx - (mx - vb[0]) * k, my - (my - vb[1]) * k, vb[2] * k, vb[3] * k];
+  setVB();
+}, { passive: false });
+svg.addEventListener("mousedown", e => { drag = [e.clientX, e.clientY, vb[0], vb[1]]; });
+addEventListener("mouseup", () => { drag = null; });
+addEventListener("mousemove", e => {
+  if (!drag) return;
+  const r = svg.getBoundingClientRect(), s = Math.max(vb[2] / r.width, vb[3] / r.height);
+  vb[0] = drag[2] - (e.clientX - drag[0]) * s; vb[1] = drag[3] - (e.clientY - drag[1]) * s;
+  setVB();
+});
+</script>
+</body>
+</html>
