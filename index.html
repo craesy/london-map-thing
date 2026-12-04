@@ -11,10 +11,12 @@
   #side div:hover, #side div.on { background: #eee; }
   #side i { width: 14px; height: 14px; border-radius: 3px; flex: none; }
   #wrap { flex: 1; position: relative; overflow: hidden; }
-  svg { width: 100%; height: 100%; cursor: grab; }
-  #dim { fill: #fff; opacity: 0; pointer-events: none; transition: opacity .15s; }
+  svg { width: 100%; height: 100%; cursor: default; will-change: transform; }
+  #base { pointer-events: none; }
+  #dim { fill: #fff; opacity: 0; pointer-events: none; }
   #marks path { pointer-events: none; }
-  #labelsTop { fill: #000; stroke: #fff; stroke-width: 2; stroke-linejoin: round; paint-order: stroke; pointer-events: none; }
+  #labelsHalo { fill: #fff; stroke: #fff; stroke-width: 2; stroke-linejoin: round; pointer-events: none; }
+  #labelsTop { fill: #000; stroke: none; pointer-events: none; }
   #bridges path { fill: none; pointer-events: none; stroke-linejoin: round; }
   #show path { fill: none; stroke-linecap: butt; pointer-events: none; }
   #hit path { fill: none; stroke: transparent; pointer-events: stroke; cursor: pointer; }
@@ -41,12 +43,32 @@
   #info .arr { display: flex; gap: 8px; font-size: 12px; padding: 1px 0 1px 16px; }
   #info .arr span { width: 42px; flex: none; color: #555; text-align: right; }
   #info .foot { color: #888; font-size: 11px; margin-top: 8px; }
+  #info .ends { background: #f6f6f6; border-radius: 6px; padding: 6px 8px; margin-bottom: 8px; }
+  #info .ends .pair { font-weight: 600; }
+  #info .ends .off { color: #888; font-weight: 400; font-size: 11px; }
+  #info .ends .alt, #info .ends .warn { color: #666; font-size: 11px; margin-top: 3px; }
+  #info .ends ul { margin: 0; padding-left: 16px; }
   #stHit rect, #stHit polygon { fill: transparent; pointer-events: all; cursor: pointer; }
+  #reviewBtn { width: 100%; font: inherit; font-weight: 600; padding: 6px; margin-bottom: 8px; border: 0; border-radius: 6px; background: #1f6feb; color: #fff; cursor: pointer; }
+  #review { position: absolute; left: 10px; right: 300px; bottom: 10px; display: none; flex-wrap: wrap; align-items: center; gap: 8px;
+            background: #fff; border-radius: 8px; box-shadow: 0 2px 12px rgba(0,0,0,.25); padding: 8px 12px; }
+  #review button { font: inherit; border: 0; border-radius: 5px; padding: 5px 10px; cursor: pointer; background: #eee; }
+  #review .ok { background: #2da44e; color: #fff; font-weight: 600; }
+  #review .no { background: #cf222e; color: #fff; font-weight: 600; }
+  #review .name { font-weight: 600; min-width: 180px; }
+  #review .count { color: #666; }
+  #review .pill { border-radius: 10px; padding: 2px 8px; font-size: 12px; font-weight: 600; }
+  #review .pill.approved { background: #e3f4e6; color: #145c26; }
+  #review .pill.rejected { background: #fde2e1; color: #8f1d16; }
+  #review .pill.unchecked { background: #f0f0f0; color: #555; }
+  #review label.rej { display: flex; align-items: center; gap: 4px; cursor: pointer; padding: 4px 8px; border-radius: 5px; background: #eee; }
+  #review label.rej:has(input:checked) { background: #fde2e1; color: #8f1d16; font-weight: 600; }
+  #review input[type=text] { flex: 1; min-width: 160px; font: inherit; padding: 4px 6px; border: 1px solid #ccc; border-radius: 5px; }
   #tip { position: absolute; pointer-events: none; background: #222; color: #fff; padding: 4px 8px; border-radius: 4px; display: none; white-space: nowrap; }
 </style>
 </head>
 <body>
-<div id="side"><b>Lines</b> (click to pin)</div>
+<div id="side"><button id="reviewBtn">Review start/end</button><b>Lines</b> (click to pin)</div>
 <div id="wrap">
   <svg id="map" viewBox="0 0 4032 2922.48">
     <!-- <image href="base.svg" width="4032" height="2922.48"/> -->
@@ -54,12 +76,26 @@
     <g id="show"></g>
     <g id="bridges"></g>
     <g id="marks"></g>
+    <g id="labelsHalo"></g>
     <g id="labelsTop"></g>
+    <g id="endsG" pointer-events="none"></g>
     <g id="hit"></g>
     <g id="stHit"></g>
   </svg>
   <div id="tip"></div>
   <div id="info"></div>
+  <div id="review">
+    <span class="name"></span><span class="pill"></span><span class="count"></span>
+    <button data-r="prev">← Prev</button>
+    <button data-r="approved" class="ok">✓ Approve (A)</button>
+    <button data-r="rejected" class="no">✗ Reject (R)</button>
+    <button data-r="next">Next →</button>
+    <button data-r="unchecked">Next unchecked (U)</button>
+    <label class="rej"><input type="checkbox" id="rejOnly"> Rejected only (F)</label>
+    <input type="text" placeholder="Note: what's wrong? (Enter = next)">
+    <button data-r="export">Export review.json</button>
+    <button data-r="exit">Exit (Esc)</button>
+  </div>
 </div>
 <script>
 const NS = "http://www.w3.org/2000/svg";
@@ -69,7 +105,7 @@ const svg = document.getElementById("map"), show = document.getElementById("show
 
       
 const wrap = document.getElementById("wrap"), marks = document.getElementById("marks");
-const labelsTop = document.getElementById("labelsTop");
+const labelsTop = document.getElementById("labelsTop"), labelsHalo = document.getElementById("labelsHalo"), endsG = document.getElementById("endsG");
 let links = [], labelBox = {}, labelPoly = {}, markerInfo = {};
 let glyphs = [], labelInkCache = {};
 
@@ -86,9 +122,11 @@ let routeInfo = {}, lineColour = {}, tflStatus = null, statusError = false, pane
 
 fetch("base.svg").then(r => r.text()).then(text => {
   const root = new DOMParser().parseFromString(text, "image/svg+xml").documentElement;
-  for (const child of [...root.children]) {
-    svg.insertBefore(document.importNode(child, true), dim);
-  }
+  // the background artwork never takes the mouse, so the browser doesn't hit-test its ~33k shapes on every move
+  const base = document.createElementNS(NS, "g");
+  base.id = "base";
+  for (const child of [...root.children]) base.appendChild(document.importNode(child, true));
+  svg.insertBefore(base, dim);
   // every piece of label ink in the base map: text glyphs (<use>) + text drawn as black shapes (angled names)
   for (const u of svg.querySelectorAll("use")) glyphs.push({ el: u, x: +u.getAttribute("x"), y: +u.getAttribute("y") });
   for (const p of svg.querySelectorAll('path[fill="#000000"]')) {
@@ -309,7 +347,7 @@ function buildJoinGroups() {
 }
 
 // base-map copies of strokes redrawn in Illustrator (and their white casings): hidden while their line is lit so the old thin trunk doesn't show through
-let baseTwins = null, twinIds = null, baseReady = false;
+let baseTwins = null, twinIds = null, baseReady = false, hiddenIds = new Set();
 function findTwins() {
   if (baseTwins || !twinIds || !baseReady) return;
   const toShow = show.getScreenCTM().inverse();
@@ -326,25 +364,73 @@ function findTwins() {
     // the thin line itself, or the white casing drawn under it where it crosses other lines
     const s = casing ? want.find(s => box[0] > s.bbox[0] - 2 && box[1] > s.bbox[1] - 2 && box[2] < s.bbox[2] + 2 && box[3] < s.bbox[3] + 2)
                      : want.find(s => s.colour.toLowerCase() === c && s.bbox.every((v, i) => Math.abs(v - box[i]) < 1.5));
-    if (s) baseTwins.push({ el, line: s.line });
+    if (s) baseTwins.push({ el, line: s.line, id: s.id });
   }
 }
 
 // what to light for a set of routes/lines: their own strokes + markers, plus any shared section they merge into
+// thin central-London lines from the original map: hovering one lights the whole line,
+// drawn thin through the centre (the thick Illustrator redraws there stay off) with every branch thick
+const CENTRAL_ROUTES = new Set(["Piccadilly Line 12", "Central Line 12", "Bakerloo Line 6"]);
+// thin pieces that share a route id with thick track elsewhere
+const CENTRAL_STROKES = [
+  "s6071", "s6083", "s6478", "s6479", "s6480", "s6076", "s6077", "s6099", "s6100", "s6486", // Northern: Charing Cross + Bank
+  "s6064", "s6094", "s6095", "s6118", "s6456", // Jubilee
+  "s6069", "s6070", "s6089", "s6090", "s6091", "s6119", "s6121", // Victoria
+  "s6057", "s6061", "s6062", "s6072", "s6073", "s6084", "s6085", "s6096", "s6097", // Elizabeth
+  "s6107", "s6108", "s6109", "s6110", "s6111", "s6112", "s6113", "s6114", "s6115",
+];
+const CENTRAL_IDS = new Set(CENTRAL_STROKES);
+const centralExtras = new Set(), extraGroup = {};
+const pickOf = ds => CENTRAL_IDS.has(ds.id) ? "@" + ds.line : ds.route;
+const centralLine = a => a?.[0] === "@" ? a.slice(1) : null;
+function findCentralExtras() {
+  const byRoute = {};
+  for (const id of CENTRAL_IDS) if (strokeInfo[id]) (byRoute[strokeInfo[id].route] ??= []).push(strokeInfo[id].bbox);
+  for (const [r, thin] of Object.entries(byRoute)) {
+    const line = routeInfo[r]?.line;
+    const u = [Math.min(...thin.map(t => t[0])) - 40, Math.min(...thin.map(t => t[1])) - 40, Math.max(...thin.map(t => t[2])) + 40, Math.max(...thin.map(t => t[3])) + 40];
+    for (const p of hit.children) {
+      if (p.dataset.id[0] !== "x" || p.dataset.line !== line || p.style.pointerEvents === "none") continue;
+      const b = p.getBBox(), cx = b.x + b.width / 2, cy = b.y + b.height / 2;
+      // a redraw that runs well past the thin section is thick track the base map shows too
+      const inside = b.x > u[0] && b.y > u[1] && b.x + b.width < u[2] && b.y + b.height < u[3];
+      if (inside && thin.some(t => cx > t[0] - 25 && cx < t[2] + 25 && cy > t[1] - 25 && cy < t[3] + 25)) { centralExtras.add(p.dataset.id); extraGroup[p.dataset.id] = r; }
+    }
+  }
+  // the base map only draws the thin line there, so the redraws' hover areas would sit on white space
+  for (const p of hit.children) if (centralExtras.has(p.dataset.id)) p.style.pointerEvents = "none";
+  // a visible thin piece that is part of a real route (Victoria 1, Elizabeth 2) also lights with that route
+  for (const p of show.children) if (p.dataset.central && p.dataset.id[0] === "s" && !CENTRAL_ROUTES.has(p.dataset.route) && !hiddenIds.has(p.dataset.id)) p.dataset.central = "2";
+}
+
 function makeLit(active) {
-  active = new Set([...active].flatMap(r => routeGroup[r] ?? [r]));
+  const central = new Set([...active].map(centralLine).filter(Boolean));
+  active = new Set([...active].filter(a => !centralLine(a)).flatMap(r => routeGroup[r] ?? [r]));
+  // one-way links from ends.json: a branch also lights the trunk its trains run on (not the reverse)
+  // linked routes light only themselves, not their own trunks
+  const linked = new Set();
   const extra = new Set(), boxes = [], trunkRoutes = new Set();
-  for (const r of active) for (const id of trunkOf[r] ?? []) {
+  // entries are routes, or single stroke ids ("s123") when only part of a route is shared
+  for (const r of [...active]) for (const x of ends[endKey(r)]?.light ?? []) {
+    if (strokeInfo[x]) { extra.add(x); boxes.push(strokeInfo[x].bbox); trunkRoutes.add(strokeInfo[x].route); }
+    else if (!active.has(x)) { active.add(x); linked.add(x); }
+  }
+  // routes with explicit links in ends.json skip automatic trunk-finding
+  for (const r of active) if (!linked.has(r) && !ends[endKey(r)]?.light) for (const id of trunkOf[r] ?? []) {
     extra.add(id);
     boxes.push(strokeInfo[id].bbox);
     trunkRoutes.add(strokeInfo[id].route);
   }
   const nearTrunk = c => boxes.some(b => c[0] > b[0] - 20 && c[0] < b[2] + 20 && c[1] > b[1] - 20 && c[1] < b[3] + 20);
   return {
-    stroke: p => !bridgedIds.has(p.dataset.id) && (active.has(p.dataset.line) || active.has(p.dataset.route) || extra.has(p.dataset.id) ||
+    central,
+    stroke: p => p.dataset.central === "1" || central.has(p.dataset.line) ? central.has(p.dataset.line) && (!!p.dataset.central ||
+                   !bridgedIds.has(p.dataset.id) && !centralExtras.has(p.dataset.id)) :
+                 !bridgedIds.has(p.dataset.id) && (active.has(p.dataset.line) || active.has(p.dataset.route) || extra.has(p.dataset.id) ||
                  !!p.dataset.routes?.split("|").some(r => active.has(r))),
-    bridge: b => active.has(b.line) || active.has(b.route),
-    marker: m => m.routes.some(r => active.has(r)) || m.lines.some(l => active.has(l)) ||
+    bridge: b => central.has(b.line) || active.has(b.line) || active.has(b.route),
+    marker: m => m.routes.some(r => active.has(r)) || m.lines.some(l => active.has(l) || central.has(l)) ||
                  (m.routes.some(r => trunkRoutes.has(r)) && nearTrunk(m.c)),
   };
 }
@@ -377,6 +463,7 @@ function highlight(line) {
   for (const p of show.children) {
     const on = lit.stroke(p);
     p.style.display = on ? "" : "none";
+    if (p.dataset.thinW) p.setAttribute("stroke-width", lit.central.has(p.dataset.line) ? p.dataset.thinW : p.dataset.thickW);
     if (on) litLines.add(p.dataset.line);
   }
   bridgeList.forEach((b, i) => {
@@ -385,7 +472,25 @@ function highlight(line) {
     if (on) litLines.add(b.line);
   });
   findTwins();
-  for (const t of baseTwins ?? []) t.el.style.visibility = litLines.has(t.line) ? "hidden" : "";
+  // hide a base-map copy only where its own redrawn stroke is lit, so unlit parts of the line stay in the background
+  const litIds = new Set();
+  for (const p of show.children) if (p.style.display !== "none") litIds.add(p.dataset.id);
+  bridgeList.forEach((b, i) => { if (bridgesG.children[i].style.display !== "none") b.ids.forEach(id => litIds.add(id)); });
+  // strokes removed in overrides.json: hide the old copy only when its route, or a redrawn strand over it, is lit
+  const litRoutes = new Set(), litBoxes = [];
+  for (const p of show.children) if (p.style.display !== "none") {
+    litRoutes.add(p.dataset.route);
+    if (p.dataset.id[0] === "x") { const bb = p.getBBox(); litBoxes.push([bb.x, bb.y, bb.x + bb.width, bb.y + bb.height]); }
+  }
+  // a thick redraw lit through the centre replaces the thin line there
+  const thickCentral = new Set([...show.children].filter(p => p.style.display !== "none" && centralExtras.has(p.dataset.id)).map(p => extraGroup[p.dataset.id]));
+  const covered = bx => litBoxes.some(c => bx[0] > c[0] - 4 && bx[1] > c[1] - 4 && bx[2] < c[2] + 4 && bx[3] < c[3] + 4);
+  for (const t of baseTwins ?? []) {
+    const s = strokeInfo[t.id];
+    const off = CENTRAL_IDS.has(t.id) && thickCentral.has(s.route) ? true :
+      hiddenIds.has(t.id) ? litLines.has(t.line) && (litRoutes.has(s.route) || covered(s.bbox)) : litIds.has(t.id);
+    t.el.style.visibility = off ? "hidden" : "";
+  }
   // a selected station shows only its own bars and names; its lines stay lit
   const barSet = new Set(bars);
   // with a station selected, other stations on its lines sit on top of the lines but see-through
@@ -396,13 +501,16 @@ function highlight(line) {
   }
   showPanel();
   labelsTop.replaceChildren();
+  labelsHalo.replaceChildren();
   for (const link of st ? group : links) {
     if (!st && !link.markers.some(id => markerInfo[id] && lit.marker(markerInfo[id]))) continue;
     for (const key of link.labels) {
-      for (const el of labelInk(key)) labelsTop.appendChild(el.cloneNode(true));
+      // halo for every glyph goes underneath, so one letter's halo can't cut into its neighbour
+      for (const el of labelInk(key)) { labelsHalo.appendChild(el.cloneNode(true)); labelsTop.appendChild(el.cloneNode(true)); }
     }
   }
   for (const d of side.querySelectorAll("div")) d.classList.toggle("on", d.dataset.line === pinned);
+  drawEndRings(null);
 }
 
 // overrides.json (from overrides.py): strokes redrawn in Illustrator, used when lit
@@ -418,18 +526,24 @@ Promise.all([fetch("lines.json").then(r => r.json()), fetch("overrides.json").th
       if (layer === show) { p.setAttribute("stroke", x.colour); p.style.display = "none"; }
       if (x.cap) p.style.strokeLinecap = x.cap;
       Object.assign(p.dataset, { line: x.line, tph: "", id: "x" + i, route: x.routes[0] ?? "", routes: x.routes.join("|") });
+      // fillers that square off the thick ends only in thin central mode
+      if (x.centralOnly) { if (layer === show) p.dataset.central = "1"; else p.style.pointerEvents = "none"; }
       layer.appendChild(p);
     }
   });
+  for (const s of strokes) if (CENTRAL_ROUTES.has(s.route)) CENTRAL_IDS.add(s.id);
   for (const s of strokes) {
     const o = changed[s.id] ?? {}, w0 = o.width ?? s.width;
-    for (const [layer, w] of [[show, w0], [hit, Math.max(w0, 10)]]) {
-      if (layer === show && o.hide) continue;
+    const thin = CENTRAL_IDS.has(s.id);
+    // thin pieces widened in Illustrator (Victoria) keep a hover area the size of the thin line
+    for (const [layer, w] of [[show, w0], [hit, Math.max(thin ? s.width : w0, 10)]]) {
+      if (layer === show && o.hide && !thin) continue;
       const p = document.createElementNS(NS, "path");
       p.setAttribute("d", o.d ?? s.d);
       p.setAttribute("stroke-width", w);
       if (layer === show) { p.setAttribute("stroke", s.colour); p.style.display = "none"; }
       Object.assign(p.dataset, { line: s.line, tph: s.tph ?? "", id: s.id, route: s.route });
+      if (layer === show && thin) { p.dataset.central = "1"; if (w0 !== s.width) Object.assign(p.dataset, { thinW: s.width, thickW: w0 }); }
       layer.appendChild(p);
     }
     if (s.role === "main") colours[s.line] ??= s.colour;
@@ -442,6 +556,7 @@ Promise.all([fetch("lines.json").then(r => r.json()), fetch("overrides.json").th
   bridgeList = tr.bridges;
   bridgedIds = new Set(bridgeList.flatMap(b => [...b.ids]));
   twinIds = [...Object.keys(changed), ...bridgedIds];
+  hiddenIds = new Set(Object.keys(changed).filter(id => changed[id].hide));
   bridgesG.replaceChildren(...bridgeList.map(b => {
     const g = document.createElementNS(NS, "g");
     for (const { colour, width } of [b, b.inner].filter(Boolean)) {
@@ -453,27 +568,36 @@ Promise.all([fetch("lines.json").then(r => r.json()), fetch("overrides.json").th
     return g;
   }));
   buildJoinGroups();
+  findCentralExtras();
   for (const [line, colour] of Object.entries(colours).sort()) {
     const row = document.createElement("div");
     row.dataset.line = line;
     row.innerHTML = `<i style="background:${colour}"></i>${line}`;
-    row.onmouseenter = () => highlight(line);
-    row.onmouseleave = () => highlight(null);
+    row.onmouseenter = () => hoverTo(line);
+    row.onmouseleave = () => hoverTo(null);
     row.onclick = () => { pinned = pinned === line ? null : line; pinnedStation = null; highlight(null); };
     side.appendChild(row);
   }
   if (location.hash) { pinned = decodeURIComponent(location.hash.slice(1)); highlight(null); }
 });
 
+// hover redraws at most once per frame; moving between two pieces of the same route doesn't redraw at all
+let pendingHover = null, hoverRaf = 0;
+function hoverTo(l) {
+  if (drag) return;
+  pendingHover = l;
+  hoverRaf ||= requestAnimationFrame(() => { hoverRaf = 0; if (pendingHover !== hoverLine) highlight(pendingHover); });
+}
 hit.addEventListener("mouseover", e => {
-  const { line, tph, route } = e.target.dataset;
-  highlight(route);
-  tip.textContent = tph ? `${line} · at least ${tph} tph` : line;
+  const { line, tph } = e.target.dataset, k = pickOf(e.target.dataset);
+  hoverTo(k);
+  tip.textContent = tph && !centralLine(k) ? `${line} · at least ${tph} tph` : line;
   tip.style.display = "block";
 });
-hit.addEventListener("mouseout", () => { highlight(null); tip.style.display = "none"; });
+hit.addEventListener("mouseout", () => { hoverTo(null); tip.style.display = "none"; });
 hit.addEventListener("click", e => {
-  pinned = pinned === e.target.dataset.line ? null : e.target.dataset.route;
+  const k = pickOf(e.target.dataset);
+  pinned = pinned === e.target.dataset.line || (centralLine(k) && pinned === k) ? null : k;
   pinnedStation = null;
   highlight(null);
 });
@@ -496,7 +620,9 @@ svg.style.transformOrigin = "0 0";
 svg.addEventListener("wheel", e => {
   e.preventDefault();
   const r = wrap.getBoundingClientRect();
-  const k = e.deltaY > 0 ? 1 / 1.15 : 1.15;
+  // proportional to scroll distance: trackpads send many small deltas, mouse wheels fewer big ones (~100 px a notch → ~10%)
+  const dy = e.deltaY * (e.deltaMode === 1 ? 16 : 1);
+  const k = Math.exp(-Math.max(-100, Math.min(100, dy)) * 0.0018);
   const px = e.clientX - r.left, py = e.clientY - r.top;
   ox = px - (px - ox) * k;
   oy = py - (py - oy) * k;
@@ -521,10 +647,15 @@ function commit() {
 
 svg.addEventListener("mousedown", e => { commit(); drag = [e.clientX, e.clientY]; });
 
-addEventListener("mouseup", () => {
+addEventListener("mouseup", e => {
   if (!drag) return;
   drag = null;
   commit();
+  // hovers were skipped mid-drag: pick up whatever is under the cursor now
+  const el = document.elementFromPoint(e.clientX, e.clientY);
+  const onHit = el?.parentNode === hit;
+  if (!onHit) tip.style.display = "none";
+  hoverTo(onHit ? pickOf(el.dataset) : null);
 });
 
 addEventListener("mousemove", e => {
@@ -549,7 +680,7 @@ fetch("markers.json").then(r => r.json()).then(list => {
   for (const m of list) {
     const p = document.createElementNS(NS, "path");
     p.setAttribute("d", m.d);
-    p.setAttribute("fill", "#fff");
+    p.setAttribute("fill", m.fill ?? "#fff");
     p.setAttribute("stroke", m.stroke);
     p.setAttribute("stroke-width", m.width);
     p.style.display = "none";
@@ -571,7 +702,7 @@ fetch("markers.json").then(r => r.json()).then(list => {
 
 
 
-// ---------- info panel: line status + stations, station arrivals ----------
+// ---------- info panel: line status + stations, lines at a station ----------
 const TFL_ID = { "Docklands Light Railway": "dlr", "Croydon Tramlink": "tram", "LNER": "london-north-eastern-railway",
                  "London Northwestern Railway": "west-midlands-trains" };
 const tflId = line => TFL_ID[line] ?? line.toLowerCase().replace(/ line$/, "").replace(/ & /g, "-").replace(/ /g, "-");
@@ -585,7 +716,6 @@ const cleanName = n => n.replace(/®/g, "").replace(/(\w)- +/g, "$1-").replace(/
 const stHit = document.getElementById("stHit");
 let hoverLine = null, hoverStation = null, pinnedStation = null;
 let tflStops = [], stopIndex = null;
-const arrivals = {};
 
 function loadStatus() {
   fetch("https://api.tfl.gov.uk/Line/Mode/tube,overground,dlr,elizabeth-line,tram,national-rail/Status")
@@ -685,6 +815,7 @@ info.addEventListener("click", e => {
 svg.addEventListener("click", e => {
   if (hit.contains(e.target) || stHit.contains(e.target)) return;
   if (downAt && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 4) return;
+  if (reviewOn) { goReview(reviewAt); return; }
   if (!pinned && !pinnedStation) return;
   pinned = null;
   pinnedStation = null;
@@ -693,66 +824,12 @@ svg.addEventListener("click", e => {
 });
 addEventListener("keydown", e => { if (e.key === "Escape" && pinnedStation) { pinnedStation = null; highlight(null); showPanel(true); } });
 
-// ---- live arrivals ----
-function loadArrivals(ids, force) {
-  const key = ids.join(","), a = arrivals[key];
-  if (a && (a.loading || (!force && Date.now() - a.at < 25000))) return;
-  arrivals[key] = { ...a, loading: true };
-  Promise.all(ids.map(id => fetch(`https://api.tfl.gov.uk/StopPoint/${id}/Arrivals`).then(r => r.ok ? r.json() : Promise.reject(r.status))))
-    .then(lists => {
-      const seen = new Set(); // the same train can be listed under two of the station's TfL IDs
-      const list = lists.flat().filter(x => {
-        const k = `${x.lineId}|${x.platformName}|${x.destinationName}|${x.expectedArrival}`;
-        return !seen.has(k) && seen.add(k);
-      });
-      arrivals[key] = { at: Date.now(), list };
-    })
-    .catch(() => { arrivals[key] = { at: Date.now(), error: true }; })
-    .finally(() => showPanel(true));
-}
-setInterval(() => {
-  const st = hoverStation ?? (hoverLine ? null : pinnedStation);
-  const ids = st ? stopsFor(st).map(s => s.id) : [];
-  if (ids.length) loadArrivals(ids, true);
-}, 30000);
-
-function arrivalsHtml(link) {
-  const ids = stopsFor(link).map(s => s.id);
-  if (!ids.length) {
-    const tflLine = linesAt(link).some(l => TFL_LIVE.has(tflId(l)));
-    return `<div class="status none">${tflLine ? "No TfL station with this name – check the spelling in match.html"
-                                               : "No live arrivals for National Rail yet"}</div>`;
-  }
-  loadArrivals(ids);
-  const a = arrivals[ids.join(",")];
-  if (!a?.list) return `<div class="status none">${a?.error ? "Couldn't load arrivals (offline?)" : "Loading arrivals…"}</div>`;
-  if (!a.list.length) return `<div class="status none">No trains due right now</div>`;
-  const activeId = (hoverLine || pinned) && tflId(routeInfo[hoverLine || pinned]?.line ?? (hoverLine || pinned));
-  const groups = new Map();
-  for (const x of [...a.list].sort((p, q) => p.timeToStation - q.timeToStation)) {
-    const g = `${x.lineId}|${x.platformName}`;
-    if (!groups.has(g)) groups.set(g, []);
-    groups.get(g).push(x);
-  }
-  const order = [...groups].sort(([g1, l1], [g2, l2]) =>
-    (l1[0].lineId !== activeId) - (l2[0].lineId !== activeId) || g1.localeCompare(g2));
-  const place = n => (n || "").replace(/ (Underground|DLR|Rail|Tram) (Station|Stop)$/, "").replace(/ ELL$/, "")
-    .replace(/ \((H&C|Dist&Picc|Circle|Bakerloo|Central)( Line)?\)/, "");
-  return order.map(([, list]) => {
-    const x = list[0], line = Object.keys(lineColour).find(l => tflId(l) === x.lineId);
-    const rows = list.slice(0, 3).map(t => {
-      const mins = t.timeToStation < 60 ? "due" : Math.round(t.timeToStation / 60) + " min";
-      return `<div class="arr"><span>${mins}</span>${esc(place(t.destinationName) || t.towards || "?")}</div>`;
-    }).join("");
-    return `<div class="plat"><i style="background:${lineColour[line] ?? "#999"}"></i>${esc(x.lineName)} · ${esc(x.platformName)}</div>${rows}`;
-  }).join("") + `<div class="foot">Live from TfL · updated ${new Date(a.at).toLocaleTimeString()}</div>`;
-}
-
 function stationHtml(link) {
-  const chips = linesAt(link).map(l => `<span class="chip"><i style="background:${lineColour[l] ?? "#999"}"></i>${esc(l)}</span>`).join("");
+  const lines = linesAt(link);
+  const rows = lines.map(l => `<div class="plat"><i style="background:${lineColour[l] ?? "#999"}"></i>${esc(l)}</div>`).join("");
   const back = link === pinnedStation && link !== hoverStation ? `<button data-back>← back (Esc)</button>` : "";
-  return `${back}<h3>${esc(cleanName(link.name))}</h3><div class="chips">${chips}</div>
-    <b>Next trains</b>${arrivalsHtml(link)}`;
+  return `${back}<h3>${esc(cleanName(link.name))}</h3>
+    <div class="sub">${lines.length} line${lines.length === 1 ? "" : "s"}</div>${rows}`;
 }
 
 // ---- line view ----
@@ -779,31 +856,231 @@ function stationsOn(active, isRoute) {
   return order;
 }
 
+// ---- start/end stations (ends.json, keyed by the first route of each joined group) ----
+let ends = {};
+fetch("ends.json").then(r => r.ok ? r.json() : {}).then(d => { ends = d; updateReviewBtn(); highlight(hoverLine); showPanel(true); }).catch(() => {});
+const endKey = r => [...(routeGroup[r] ?? [r])].sort()[0];
+// map labels with typos/merged text → real name
+const MAP_ALIAS = { "Addbey Wood": "Abbey Wood", "Edware": "Edgware", "Ifielf": "Ifield", "Penhurst": "Penshurst",
+                    "Woodmasterne": "Woodmansterne", "Farnbrough (Main)": "Farnborough", "Street =Liverpool": "Liverpool Street",
+                    "Street =Fenchurch": "Fenchurch Street", "Oak Gospel": "Gospel Oak", "Park Stonebridge": "Stonebridge Park" };
+// on the map but with no named marker, so no ring and no "off map" note
+const UNMARKED = new Set(["heathrow terminal 4"]);
+const endNorm = n => n.toLowerCase().replace(/[’']/g, "").replace(/\(.*?\)/g, " ").replace(/&/g, " and ")
+  .replace(/^london /, "").replace(/heathrow airport t(\d)/, "heathrow terminal $1").replace(/[^a-z0-9]+/g, " ").trim();
+let endIndex = null;
+function findEndStation(name, line) {
+  if (!endIndex || endIndex.length !== links.length) endIndex = links.map(l => { const n = cleanName(l.name); return { link: l, n: endNorm(MAP_ALIAS[n] ?? n) }; });
+  const onLine = e => e.link.markers.some(id => markerInfo[id]?.lines?.includes(line));
+  const tries = [e => e.n === want, e => e.n.startsWith(want + " "), e => e.n.replace(/ international$/, "") === want];
+  let want = endNorm(name);
+  // prefix matches only among stations on this line, so "Cambridge" never grabs "Cambridge Heath"
+  for (const t of tries) for (const pool of [endIndex.filter(onLine), endIndex]) { if (t === tries[1] && pool === endIndex) continue; const hit = pool.find(t); if (hit) return hit.link; }
+  return null;
+}
+// a destination like "Dover Priory & Ramsgate" is two trains joined: try whole, then each part
+const endStations = (name, line) => { const s = findEndStation(name, line); return s ? [s] : name.includes(" & ") ? name.split(" & ").map(n => findEndStation(n, line)).filter(Boolean) : []; };
+// end pairs for a route (its joined group) or every route of a whole line
+function endPairs(active) {
+  const isRoute = !lineColour[active] && !!routeInfo[active];
+  const line = isRoute ? routeInfo[active].line : active;
+  const keys = isRoute ? [endKey(active)] : [...new Set(Object.keys(routeInfo).filter(r => routeInfo[r].line === line).map(endKey))];
+  const seen = new Set(), pairs = [];
+  for (const k of keys) {
+    const e = ends[k];
+    if (!e?.start) continue;
+    const id = [e.start, e.end].sort().join("|");
+    if (!seen.has(id)) { seen.add(id); pairs.push({ ...e, key: k }); }
+  }
+  return { isRoute, line, pairs };
+}
+function drawEndRings(active) {
+  endsG.replaceChildren();
+  if (!active) return;
+  const { line, pairs } = endPairs(active), done = new Set();
+  for (const e of pairs) for (const name of [e.start, e.end]) for (const link of endStations(name, line)) {
+    if (done.has(link)) continue;
+    done.add(link);
+    let ms = link.markers.map(id => markerInfo[id]).filter(Boolean);
+    const own = ms.filter(m => m.lines?.includes(line));
+    if (own.length) ms = own;
+    if (!ms.length) continue;
+    const b = [Math.min(...ms.map(m => m.box[0])), Math.min(...ms.map(m => m.box[1])), Math.max(...ms.map(m => m.box[2])), Math.max(...ms.map(m => m.box[3]))];
+    for (const [stroke, w] of [["#fff", 8], [lineColour[line] ?? "#000", 4]]) {
+      const c = document.createElementNS(NS, "ellipse");
+      Object.entries({ cx: (b[0] + b[2]) / 2, cy: (b[1] + b[3]) / 2, rx: (b[2] - b[0]) / 2 + 9, ry: (b[3] - b[1]) / 2 + 9,
+                       fill: "none", stroke, "stroke-width": w }).forEach(([k, v]) => c.setAttribute(k, v));
+      endsG.appendChild(c);
+    }
+  }
+}
+function endsHtml(active) {
+  const { isRoute, line, pairs } = endPairs(active);
+  if (!pairs.length) return `<div class="ends"><span class="off">Start/end not known yet</span></div>`;
+  const nm = n => `${esc(n)}${endStations(n, line).length || UNMARKED.has(endNorm(n)) ? "" : ` <span class="off">(off map)</span>`}`;
+  const pair = e => e.end ? `${nm(e.start)} ↔ ${nm(e.end)}` : `Starts at ${nm(e.start)}`;
+  if (!isRoute) return `<div class="ends"><b>Routes</b><ul>${pairs.map(e => `<li>${pair(e)}</li>`).join("")}</ul></div>`;
+  const e = pairs[0];
+  const alt = (e.alternatives ?? []).slice(0, 2).map(a => `${esc(a.a)} ↔ ${esc(a.b)}`).join("; ");
+  return `<div class="ends"><div class="pair">${pair(e)}</div>
+    ${alt ? `<div class="alt">Some trains: ${alt}</div>` : ""}
+    ${e.confidence === "low" ? `<div class="warn">Unverified</div>` : ""}</div>`;
+}
+
+// ---- review mode: step through every route, approve/reject its start/end (saved in this browser) ----
+const REVIEW_KEY = "londonMapReview";
+let review = JSON.parse(localStorage.getItem(REVIEW_KEY) || "{}"), reviewOn = false, reviewList = [], reviewAt = 0;
+const reviewBar = document.getElementById("review"), reviewNote = reviewBar.querySelector("input[type=text]");
+const rejOnly = document.getElementById("rejOnly");
+rejOnly.checked = localStorage.getItem(REVIEW_KEY + "RejOnly") === "1";
+const saveReview = () => { localStorage.setItem(REVIEW_KEY, JSON.stringify(review)); updateReviewBtn(); };
+const updateReviewBtn = () => {
+  const n = Object.keys(ends).length, done = Object.keys(review).filter(k => ends[k]).length;
+  document.getElementById("reviewBtn").textContent = `Review start/end (${done}/${n})`;
+};
+// step through the list; with "Rejected only" on, skip anything not rejected
+function stepReview(dir) {
+  if (!rejOnly.checked) return goReview(reviewAt + dir);
+  for (let d = 1; d <= reviewList.length; d++) {
+    const i = (reviewAt + dir * d + reviewList.length * d) % reviewList.length;
+    if (review[reviewList[i]]?.status === "rejected") return goReview(i);
+  }
+  goReview(reviewAt);
+}
+function setRejOnly(on) {
+  rejOnly.checked = on;
+  localStorage.setItem(REVIEW_KEY + "RejOnly", on ? "1" : "0");
+  if (on && review[reviewList[reviewAt]]?.status !== "rejected") stepReview(1);
+  else goReview(reviewAt);
+}
+rejOnly.addEventListener("change", () => { setRejOnly(rejOnly.checked); rejOnly.blur(); });
+function startReview() {
+  reviewList = Object.keys(ends).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  if (!reviewList.length) return;
+  reviewOn = true;
+  reviewBar.style.display = "flex";
+  const i = rejOnly.checked ? reviewList.findIndex(k => review[k]?.status === "rejected") : reviewList.findIndex(k => !review[k]?.status);
+  goReview(i < 0 ? 0 : i);
+}
+function stopReview() {
+  reviewOn = false;
+  reviewBar.style.display = "none";
+  reviewNote.blur();
+}
+function goReview(i) {
+  reviewAt = (i + reviewList.length) % reviewList.length;
+  const k = reviewList[reviewAt];
+  pinned = k; pinnedStation = null;
+  highlight(null); showPanel(true);
+  fitToLit();
+  const r = review[k], st = r?.status || "unchecked";
+  const counts = { approved: 0, rejected: 0 };
+  for (const x of reviewList) if (review[x]?.status) counts[review[x].status]++;
+  reviewBar.querySelector(".name").textContent = `${reviewAt + 1} / ${reviewList.length} · ${k}`;
+  const pill = reviewBar.querySelector(".pill");
+  pill.className = "pill " + st; pill.textContent = st === "unchecked" ? "Not checked" : st[0].toUpperCase() + st.slice(1);
+  const rej = reviewList.filter(x => review[x]?.status === "rejected"), ri = rej.indexOf(k);
+  reviewBar.querySelector(".count").textContent = `✓ ${counts.approved} · ✗ ${counts.rejected} · ${reviewList.length - counts.approved - counts.rejected} left` +
+    (rejOnly.checked ? ` · rejected ${ri < 0 ? "–" : ri + 1}/${rej.length}` : "");
+  reviewNote.value = r?.note ?? "";
+}
+function markReview(status) {
+  const k = reviewList[reviewAt], e = ends[k];
+  review[k] = { status, line: e.line, start: e.start, end: e.end, note: reviewNote.value.trim(), at: new Date().toISOString() };
+  saveReview();
+  // approve moves on; reject stays so a note can be typed (Enter then moves on)
+  if (status === "approved") stepReview(1);
+  else { goReview(reviewAt); reviewNote.focus(); }
+}
+function nextUnchecked() {
+  for (let d = 1; d <= reviewList.length; d++) {
+    const i = (reviewAt + d) % reviewList.length;
+    if (!review[reviewList[i]]?.status) return goReview(i);
+  }
+}
+function exportReview() {
+  const out = {};
+  for (const k of Object.keys(ends).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })))
+    out[k] = { line: ends[k].line, start: ends[k].start, end: ends[k].end, status: review[k]?.status ?? "unchecked", note: review[k]?.note ?? "" };
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: "application/json" }));
+  a.download = "review.json";
+  a.click();
+}
+// zoom so the lit route and its end rings fill the view
+function fitToLit() {
+  commit();
+  const boxes = [...show.children, ...bridgesG.children, ...endsG.children].filter(el => el.style.display !== "none").map(el => el.getBBox());
+  if (!boxes.length) return;
+  let x0 = Math.min(...boxes.map(b => b.x)), y0 = Math.min(...boxes.map(b => b.y));
+  let x1 = Math.max(...boxes.map(b => b.x + b.width)), y1 = Math.max(...boxes.map(b => b.y + b.height));
+  const w = Math.max(x1 - x0, 500), h = Math.max(y1 - y0, 350), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  // extra room on the right/bottom for the panel and review bar
+  vb = [cx - w * 0.6, cy - h * 0.6, w * 1.45, h * 1.4];
+  setVB();
+}
+document.getElementById("reviewBtn").onclick = () => reviewOn ? stopReview() : startReview();
+reviewBar.addEventListener("click", e => {
+  const a = e.target.closest("[data-r]")?.dataset.r;
+  if (!a) return;
+  if (a === "prev") stepReview(-1);
+  else if (a === "next") stepReview(1);
+  else if (a === "unchecked") nextUnchecked();
+  else if (a === "export") exportReview();
+  else if (a === "exit") stopReview();
+  else markReview(a);
+});
+reviewNote.addEventListener("input", () => {
+  const k = reviewList[reviewAt];
+  if (review[k]) { review[k].note = reviewNote.value.trim(); saveReview(); }
+  else if (reviewNote.value.trim()) { review[k] = { status: "", line: ends[k].line, start: ends[k].start, end: ends[k].end, note: reviewNote.value.trim() }; saveReview(); }
+});
+reviewNote.addEventListener("keydown", e => {
+  e.stopPropagation();
+  if (e.key === "Enter") { reviewNote.blur(); stepReview(1); }
+  if (e.key === "Escape") reviewNote.blur();
+});
+addEventListener("keydown", e => {
+  if (!reviewOn || e.metaKey || e.ctrlKey || e.target.tagName === "INPUT") return;
+  const k = e.key.toLowerCase();
+  if (k === "a") markReview("approved");
+  else if (k === "r") markReview("rejected");
+  else if (k === "arrowright") stepReview(1);
+  else if (k === "arrowleft") stepReview(-1);
+  else if (k === "f") setRejOnly(!rejOnly.checked);
+  else if (k === "u") nextUnchecked();
+  else if (k === "escape") stopReview();
+  else return;
+  e.preventDefault();
+});
+
 function statusHtml(line) {
   if (!tflStatus) return `<div class="status none">${statusError ? "Live status unavailable (offline?)" : "Loading live status…"}</div>`;
   const list = tflStatus[tflId(line)];
   if (!list) return `<div class="status none">No live status for this line</div>`;
   const seen = new Set();
-  return list.filter(st => !seen.has(st.statusSeverityDescription + st.reason) && seen.add(st.statusSeverityDescription + st.reason))
+  // just the status ("Minor Delays", "Part Suspended"), not TfL's long description
+  return list.filter(st => !seen.has(st.statusSeverityDescription) && seen.add(st.statusSeverityDescription))
     .map(st => {
       const sev = st.statusSeverity;
       const cls = sev === 10 || sev === 18 ? "good" : sev === 19 ? "none" : sev === 7 || sev === 9 ? "warn" : "bad";
-      const reason = st.reason ? `<div class="reason">${esc(st.reason)}</div>` : "";
-      return `<div class="status ${cls}">${esc(st.statusSeverityDescription)}${reason}</div>`;
+      return `<div class="status ${cls}">${esc(st.statusSeverityDescription)}</div>`;
     }).join("");
 }
 
 function lineHtml(active) {
+  const cl = centralLine(active);
+  if (cl) return `<h3><i style="background:${lineColour[cl] ?? "#999"}"></i>${esc(cl)}</h3>${pinned ? `<div class="sub">pinned</div>` : ""}${statusHtml(cl)}`;
   const isRoute = !lineColour[active] && !!routeInfo[active];
   const line = isRoute ? routeInfo[active].line : active;
   const group = isRoute ? routeGroup[active] ?? [active] : [];
   const tph = Object.entries(routeInfo).filter(([r, v]) => isRoute ? group.includes(r) : v.line === line).flatMap(([, v]) => [...v.tph]);
   const lo = Math.min(...tph), hi = Math.max(...tph);
   const freq = tph.length ? `at least ${lo === hi ? lo : `${lo}–${hi}`} trains/hour` : "";
-  const count = stationsOn(active, isRoute).length;
   return `
     <h3><i style="background:${lineColour[line] ?? "#999"}"></i>${esc(line)}</h3>
-    <div class="sub">${isRoute ? `Route ${esc(group.map(r => r.slice(line.length).trim()).join(" + "))}` : "Whole line"} · ${count} stations${freq ? " · " + freq : ""}${pinned ? " · pinned" : ""}</div>
+    <div class="sub">${[isRoute ? "" : "Whole line", freq, pinned ? "pinned" : ""].filter(Boolean).join(" · ")}</div>
+    ${endsHtml(active)}
     ${statusHtml(line)}`;
 }
 

@@ -161,7 +161,7 @@ def main():
     extra += [e for e in old.get("extra", []) if e["line"] not in edited]
     kept = sorted({line_of[i] for i in strokes} | {e["line"] for e in extra})
     print("lines with edits:", ", ".join(kept) or "none", f"(this run: {', '.join(sorted(edited)) or 'none'})")
-    json.dump({"strokes": strokes, "extra": extra}, open("overrides.json", "w"), indent=1)
+    json.dump({**old, "strokes": strokes, "extra": extra}, open("overrides.json", "w"), indent=1)
     route = {s["id"]: s["route"] for s in lines}
     for i in sorted(strokes): print(" ", i, route[i], strokes[i])
     for e in extra: print("  new", e["line"], e["width"], "->", ", ".join(e["routes"]) or "NOT CONNECTED")

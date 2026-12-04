@@ -1,0 +1,12 @@
+# secrets
+.raildata_key
+
+# OS / Python junk
+.DS_Store
+__pycache__/
+*.pyc
+
+# scratch copies and old backups
+* copy*.svg
+*old*.json
+linksol*.json

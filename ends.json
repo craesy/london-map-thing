@@ -1,0 +1,3388 @@
+{
+ "CrossCountry 1": {
+  "line": "CrossCountry",
+  "routes": [
+   "CrossCountry 1"
+  ],
+  "start": "Reading",
+  "end": "Manchester Piccadilly",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0,
+  "source": "manual-fix",
+  "note": "",
+  "light": []
+ },
+ "Great Western Railway 1": {
+  "line": "Great Western Railway",
+  "routes": [
+   "Great Western Railway 1"
+  ],
+  "start": "London Paddington",
+  "end": "Swansea",
+  "alternatives": [
+   {
+    "a": "Cheltenham Spa",
+    "b": "London Paddington",
+    "trains": 2
+   },
+   {
+    "a": "Bristol Temple Meads",
+    "b": "London Paddington",
+    "trains": 2
+   },
+   {
+    "a": "London Paddington",
+    "b": "Worcester Foregate Street",
+    "trains": 1
+   },
+   {
+    "a": "London Paddington",
+    "b": "Weston-super-Mare",
+    "trains": 1
+   },
+   {
+    "a": "Cardiff Central",
+    "b": "London Paddington",
+    "trains": 1
+   },
+   {
+    "a": "London Paddington",
+    "b": "Oxford",
+    "trains": 1
+   },
+   {
+    "a": "Exeter St Davids",
+    "b": "London Paddington",
+    "trains": 1
+   }
+  ],
+  "confidence": "medium",
+  "score": 1.0,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Northern Line 1": {
+  "line": "Northern Line",
+  "routes": [
+   "Northern Line 1",
+   "Northern Line 6"
+  ],
+  "start": "High Barnet",
+  "end": "Morden",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.85,
+  "source": "tfl",
+  "note": null
+ },
+ "Northern Line 10": {
+  "line": "Northern Line",
+  "routes": [
+   "Northern Line 2",
+   "Northern Line 10"
+  ],
+  "start": "Battersea Power Station",
+  "end": "High Barnet",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.71,
+  "source": "tfl",
+  "note": null
+ },
+ "Northern Line 3": {
+  "line": "Northern Line",
+  "routes": [
+   "Northern Line 3"
+  ],
+  "start": "Battersea Power Station",
+  "end": "Mill Hill East",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.56,
+  "source": "manual-fix",
+  "note": null
+ },
+ "Piccadilly Line 1": {
+  "line": "Piccadilly Line",
+  "routes": [
+   "Piccadilly Line 1",
+   "Piccadilly Line 6"
+  ],
+  "start": "Cockfosters",
+  "end": "Heathrow Terminal 5",
+  "alternatives": [
+   {
+    "a": "Cockfosters",
+    "b": "Heathrow Terminal 4",
+    "trains": 1
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.68,
+  "source": "tfl",
+  "note": null
+ },
+ "Piccadilly Line 2": {
+  "line": "Piccadilly Line",
+  "routes": [
+   "Piccadilly Line 2",
+   "Piccadilly Line 7"
+  ],
+  "start": "Arnos Grove",
+  "end": "Uxbridge",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.7,
+  "source": "manual-fix",
+  "note": null,
+  "light": [
+   "s6483",
+   "s6484",
+   "s6065",
+   "s6093",
+   "s6068",
+   "s6092",
+   "s6067",
+   "s6088",
+   "s6056",
+   "s1232"
+  ]
+ },
+ "Piccadilly Line 3": {
+  "line": "Piccadilly Line",
+  "routes": [
+   "Piccadilly Line 3",
+   "Piccadilly Line 8"
+  ],
+  "start": "Cockfosters",
+  "end": "Heathrow Terminal 4",
+  "alternatives": [
+   {
+    "a": "Cockfosters",
+    "b": "Heathrow Terminal 5",
+    "trains": 2
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.64,
+  "source": "tfl",
+  "note": null
+ },
+ "Suffragette Line 1": {
+  "line": "Suffragette Line",
+  "routes": [
+   "Suffragette Line 1"
+  ],
+  "start": "Barking Riverside",
+  "end": "Gospel Oak",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.77,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Thameslink 1": {
+  "line": "Thameslink",
+  "routes": [
+   "Thameslink 1",
+   "Thameslink 6"
+  ],
+  "start": "Bedford",
+  "end": "Three Bridges",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.79,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "East Midlands Railway 1": {
+  "line": "East Midlands Railway",
+  "routes": [
+   "East Midlands Railway 1"
+  ],
+  "start": "Corby",
+  "end": "London St Pancras (Intl)",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 1.0,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Lioness Line 1": {
+  "line": "Lioness Line",
+  "routes": [
+   "Lioness Line 1",
+   "Lioness Line 2"
+  ],
+  "start": "London Euston",
+  "end": "Watford Junction",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.83,
+  "source": "manual-fix",
+  "note": null
+ },
+ "Northern Line 11": {
+  "line": "Northern Line",
+  "routes": [
+   "Northern Line 4",
+   "Northern Line 11"
+  ],
+  "start": "Kennington",
+  "end": "Edgware",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.62,
+  "source": "manual-fix",
+  "note": null,
+  "light": []
+ },
+ "LNER 1": {
+  "line": "LNER",
+  "routes": [
+   "LNER 1"
+  ],
+  "start": "London Kings Cross",
+  "end": null,
+  "alternatives": [],
+  "confidence": "high",
+  "score": 1.0,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Great Northern 1": {
+  "line": "Great Northern",
+  "routes": [
+   "Great Northern 1"
+  ],
+  "start": "Moorgate",
+  "end": "Welwyn Garden City",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.72,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Great Northern 2": {
+  "line": "Great Northern",
+  "routes": [
+   "Great Northern 2"
+  ],
+  "start": "Moorgate",
+  "end": "Stevenage",
+  "alternatives": [
+   {
+    "a": "Hertford North",
+    "b": "Moorgate",
+    "trains": 4
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.76,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Northern Line 5": {
+  "line": "Northern Line",
+  "routes": [
+   "Northern Line 5"
+  ],
+  "start": "Edgware",
+  "end": "Morden",
+  "alternatives": [
+   {
+    "a": "Battersea Power Station",
+    "b": "Edgware",
+    "trains": 2
+   }
+  ],
+  "confidence": "low",
+  "score": 0.38,
+  "source": "tfl",
+  "note": null
+ },
+ "Victoria Line 1": {
+  "line": "Victoria Line",
+  "routes": [
+   "Victoria Line 1",
+   "Victoria Line 3"
+  ],
+  "start": "Brixton",
+  "end": "Walthamstow Central",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.67,
+  "source": "tfl",
+  "note": null
+ },
+ "Central Line 1": {
+  "line": "Central Line",
+  "routes": [
+   "Central Line 1",
+   "Central Line 8"
+  ],
+  "start": "Woodford",
+  "end": "Northolt",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.43,
+  "source": "manual-fix",
+  "note": null,
+  "light": []
+ },
+ "Central Line 2": {
+  "line": "Central Line",
+  "routes": [
+   "Central Line 2",
+   "Central Line 6"
+  ],
+  "start": "Ealing Broadway",
+  "end": "Hainault",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.53,
+  "source": "manual-fix",
+  "note": null
+ },
+ "Central Line 3": {
+  "line": "Central Line",
+  "routes": [
+   "Central Line 3",
+   "Central Line 5"
+  ],
+  "start": "White City",
+  "end": "Hainault",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.47,
+  "source": "manual-fix",
+  "note": null,
+  "light": [
+   "Central Line 9"
+  ]
+ },
+ "Central Line 4": {
+  "line": "Central Line",
+  "routes": [
+   "Central Line 4",
+   "Central Line 7"
+  ],
+  "start": "Epping",
+  "end": "West Ruislip",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.63,
+  "source": "tfl",
+  "note": null
+ },
+ "Mildmay Line 1": {
+  "line": "Mildmay Line",
+  "routes": [
+   "Mildmay Line 1"
+  ],
+  "start": "Clapham Junction",
+  "end": "Stratford (London)",
+  "alternatives": [
+   {
+    "a": "Richmond",
+    "b": "Stratford (London)",
+    "trains": 4
+   }
+  ],
+  "confidence": "high",
+  "score": 0.78,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Mildmay Line 2": {
+  "line": "Mildmay Line",
+  "routes": [
+   "Mildmay Line 2"
+  ],
+  "start": "Richmond",
+  "end": "Stratford (London)",
+  "alternatives": [
+   {
+    "a": "Clapham Junction",
+    "b": "Stratford (London)",
+    "trains": 5
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.78,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Windrush Line 1": {
+  "line": "Windrush Line",
+  "routes": [
+   "Windrush Line 1"
+  ],
+  "start": "Crystal Palace",
+  "end": "Highbury & Islington",
+  "alternatives": [
+   {
+    "a": "Highbury & Islington",
+    "b": "West Croydon",
+    "trains": 5
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.78,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Elizabeth Line 1": {
+  "line": "Elizabeth Line",
+  "routes": [
+   "Elizabeth Line 1",
+   "Elizabeth Line 6"
+  ],
+  "start": "Abbey Wood",
+  "end": "Heathrow Airport T4",
+  "alternatives": [
+   {
+    "a": "Abbey Wood",
+    "b": "Hayes & Harlington",
+    "trains": 1
+   }
+  ],
+  "confidence": "high",
+  "score": 0.73,
+  "source": "national-rail-live",
+  "note": null,
+  "light": []
+ },
+ "Elizabeth Line 2": {
+  "line": "Elizabeth Line",
+  "routes": [
+   "Elizabeth Line 2"
+  ],
+  "start": "Abbey Wood",
+  "end": "Maidenhead",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.76,
+  "source": "manual-fix",
+  "note": null
+ },
+ "Elizabeth Line 3": {
+  "line": "Elizabeth Line",
+  "routes": [
+   "Elizabeth Line 3",
+   "Elizabeth Line 8"
+  ],
+  "start": "Abbey Wood",
+  "end": "Reading",
+  "alternatives": [
+   {
+    "a": "Abbey Wood",
+    "b": "Maidenhead",
+    "trains": 1
+   }
+  ],
+  "confidence": "high",
+  "score": 0.8,
+  "source": "national-rail-live",
+  "note": null,
+  "light": []
+ },
+ "c2c 1": {
+  "line": "c2c",
+  "routes": [
+   "c2c 1"
+  ],
+  "start": "London Fenchurch Street",
+  "end": "Shoeburyness",
+  "alternatives": [
+   {
+    "a": "London Fenchurch Street",
+    "b": "Southend Central",
+    "trains": 1
+   }
+  ],
+  "confidence": "high",
+  "score": 0.8,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "c2c 2": {
+  "line": "c2c",
+  "routes": [
+   "c2c 2"
+  ],
+  "start": "London Fenchurch Street",
+  "end": "Shoeburyness",
+  "alternatives": [
+   {
+    "a": "London Fenchurch Street",
+    "b": "Southend Central",
+    "trains": 1
+   }
+  ],
+  "confidence": "high",
+  "score": 0.76,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "c2c 3": {
+  "line": "c2c",
+  "routes": [
+   "c2c 3"
+  ],
+  "start": "London Fenchurch Street",
+  "end": "Southend Central",
+  "alternatives": [
+   {
+    "a": "London Fenchurch Street",
+    "b": "Thorpe Bay",
+    "trains": 1
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.76,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "c2c 4": {
+  "line": "c2c",
+  "routes": [
+   "c2c 4"
+  ],
+  "start": "Grays",
+  "end": "London Fenchurch Street",
+  "alternatives": [
+   {
+    "a": "London Fenchurch Street",
+    "b": "Southend Central",
+    "trains": 1
+   },
+   {
+    "a": "London Fenchurch Street",
+    "b": "Pitsea",
+    "trains": 1
+   }
+  ],
+  "confidence": "high",
+  "score": 0.88,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "District Line 1": {
+  "line": "District Line",
+  "routes": [
+   "District Line 1"
+  ],
+  "start": "Richmond",
+  "end": "Upminster",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.89,
+  "source": "tfl",
+  "note": null
+ },
+ "District Line 2": {
+  "line": "District Line",
+  "routes": [
+   "District Line 2"
+  ],
+  "start": "Ealing Broadway",
+  "end": "Upminster",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.89,
+  "source": "tfl",
+  "note": null
+ },
+ "Hammersmith & City Line 1": {
+  "line": "Hammersmith & City Line",
+  "routes": [
+   "Hammersmith & City Line 1"
+  ],
+  "start": "Barking",
+  "end": "Hammersmith",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.66,
+  "source": "tfl",
+  "note": null
+ },
+ "District Line 3": {
+  "line": "District Line",
+  "routes": [
+   "District Line 3"
+  ],
+  "start": "Upminster",
+  "end": "Wimbledon",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.84,
+  "source": "tfl",
+  "note": null
+ },
+ "Greater Anglia 1": {
+  "line": "Greater Anglia",
+  "routes": [
+   "Greater Anglia 1"
+  ],
+  "start": "London Liverpool Street",
+  "end": "Southend Victoria",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.83,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Greater Anglia 2": {
+  "line": "Greater Anglia",
+  "routes": [
+   "Greater Anglia 2"
+  ],
+  "start": "London Liverpool Street",
+  "end": "Southend Victoria",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.82,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Greater Anglia 3": {
+  "line": "Greater Anglia",
+  "routes": [
+   "Greater Anglia 3"
+  ],
+  "start": "Colchester Town",
+  "end": "London Liverpool Street",
+  "alternatives": [
+   {
+    "a": "Ipswich",
+    "b": "London Liverpool Street",
+    "trains": 3
+   },
+   {
+    "a": "Braintree",
+    "b": "London Liverpool Street",
+    "trains": 2
+   },
+   {
+    "a": "Colchester",
+    "b": "London Liverpool Street",
+    "trains": 1
+   },
+   {
+    "a": "London Liverpool Street",
+    "b": "Witham",
+    "trains": 1
+   },
+   {
+    "a": "Clacton-on-Sea",
+    "b": "London Liverpool Street",
+    "trains": 1
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.8,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Greater Anglia 4": {
+  "line": "Greater Anglia",
+  "routes": [
+   "Greater Anglia 4"
+  ],
+  "start": "Braintree",
+  "end": "London Liverpool Street",
+  "alternatives": [
+   {
+    "a": "Clacton-on-Sea",
+    "b": "London Liverpool Street",
+    "trains": 3
+   },
+   {
+    "a": "Clacton-on-Sea & Walton-on-the-Naze",
+    "b": "London Liverpool Street",
+    "trains": 1
+   },
+   {
+    "a": "Colchester Town",
+    "b": "London Liverpool Street",
+    "trains": 1
+   },
+   {
+    "a": "London Liverpool Street",
+    "b": "Witham",
+    "trains": 1
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.8,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Greater Anglia 5": {
+  "line": "Greater Anglia",
+  "routes": [
+   "Greater Anglia 5"
+  ],
+  "start": "London Liverpool Street",
+  "end": "Clacton-on-Sea",
+  "alternatives": [
+   {
+    "a": "Colchester Town",
+    "b": "London Liverpool Street",
+    "trains": 1
+   },
+   {
+    "a": "Braintree",
+    "b": "London Liverpool Street",
+    "trains": 1
+   }
+  ],
+  "confidence": "high",
+  "score": 1.0,
+  "source": "manual-fix",
+  "note": null
+ },
+ "Greater Anglia 6": {
+  "line": "Greater Anglia",
+  "routes": [
+   "Greater Anglia 6"
+  ],
+  "start": "London Liverpool Street",
+  "end": "Norwich",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 1.0,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Elizabeth Line 4": {
+  "line": "Elizabeth Line",
+  "routes": [
+   "Elizabeth Line 4",
+   "Elizabeth Line 9"
+  ],
+  "start": "London Paddington",
+  "end": "Shenfield",
+  "alternatives": [
+   {
+    "a": "Gidea Park",
+    "b": "London Paddington",
+    "trains": 2
+   },
+   {
+    "a": "Heathrow Airport T5",
+    "b": "Shenfield",
+    "trains": 1
+   }
+  ],
+  "confidence": "high",
+  "score": 0.76,
+  "source": "national-rail-live",
+  "note": null,
+  "light": []
+ },
+ "Elizabeth Line 5": {
+  "line": "Elizabeth Line",
+  "routes": [
+   "Elizabeth Line 5",
+   "Elizabeth Line 7"
+  ],
+  "start": "London Paddington",
+  "end": "Shenfield",
+  "alternatives": [
+   {
+    "a": "Heathrow Airport T5",
+    "b": "Shenfield",
+    "trains": 4
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.77,
+  "source": "national-rail-live",
+  "note": null,
+  "light": []
+ },
+ "Circle Line 1": {
+  "line": "Circle Line",
+  "routes": [
+   "Circle Line 1"
+  ],
+  "start": "Edgware Road",
+  "end": "Hammersmith",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.71,
+  "source": "tfl",
+  "note": null
+ },
+ "District Line 4": {
+  "line": "District Line",
+  "routes": [
+   "District Line 4"
+  ],
+  "start": "Barking",
+  "end": "Wimbledon",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.66,
+  "source": "manual-fix",
+  "note": null
+ },
+ "Thameslink 11": {
+  "line": "Thameslink",
+  "routes": [
+   "Thameslink 2",
+   "Thameslink 11"
+  ],
+  "start": "Luton",
+  "end": "Rainham (Kent)",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.94,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Docklands Light Railway 1": {
+  "line": "Docklands Light Railway",
+  "routes": [
+   "Docklands Light Railway 1"
+  ],
+  "start": "Bank",
+  "end": "Lewisham",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.82,
+  "source": "tfl",
+  "note": null
+ },
+ "Gatwick Express 1": {
+  "line": "Gatwick Express",
+  "routes": [
+   "Gatwick Express 1"
+  ],
+  "start": "Brighton",
+  "end": "London Victoria",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 1.0,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Southern 1": {
+  "line": "Southern",
+  "routes": [
+   "Southern 1"
+  ],
+  "start": "London Victoria",
+  "end": "Portsmouth Harbour & Bognor Regis",
+  "alternatives": [
+   {
+    "a": "Bognor Regis & Portsmouth Harbour",
+    "b": "London Victoria",
+    "trains": 4
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.86,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Thameslink 3": {
+  "line": "Thameslink",
+  "routes": [
+   "Thameslink 3"
+  ],
+  "start": "Bedford",
+  "end": "Brighton",
+  "alternatives": [
+   {
+    "a": "Bedford",
+    "b": "Gatwick Airport",
+    "trains": 2
+   }
+  ],
+  "confidence": "high",
+  "score": 0.71,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Thameslink 12": {
+  "line": "Thameslink",
+  "routes": [
+   "Thameslink 4",
+   "Thameslink 12"
+  ],
+  "start": "Brighton",
+  "end": "Cambridge",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.79,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Southern 2": {
+  "line": "Southern",
+  "routes": [
+   "Southern 2"
+  ],
+  "start": "Littlehampton",
+  "end": "London Victoria",
+  "alternatives": [
+   {
+    "a": "London Victoria",
+    "b": "Ore",
+    "trains": 4
+   },
+   {
+    "a": "Eastbourne",
+    "b": "London Victoria",
+    "trains": 4
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.83,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Southern 3": {
+  "line": "Southern",
+  "routes": [
+   "Southern 3"
+  ],
+  "start": "Littlehampton",
+  "end": "London Victoria",
+  "alternatives": [
+   {
+    "a": "London Victoria",
+    "b": "Ore",
+    "trains": 2
+   },
+   {
+    "a": "Eastbourne",
+    "b": "London Victoria",
+    "trains": 2
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.83,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Thameslink 13": {
+  "line": "Thameslink",
+  "routes": [
+   "Thameslink 5",
+   "Thameslink 13"
+  ],
+  "start": "Horsham",
+  "end": "Peterborough",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.76,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Northern Line 13": {
+  "line": "Northern Line",
+  "routes": [
+   "Northern Line 7",
+   "Northern Line 13"
+  ],
+  "start": "Edgware",
+  "end": "Morden",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.88,
+  "source": "tfl",
+  "note": null
+ },
+ "Jubilee Line 1": {
+  "line": "Jubilee Line",
+  "routes": [
+   "Jubilee Line 1",
+   "Jubilee Line 5"
+  ],
+  "start": "Stanmore",
+  "end": "Stratford",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.93,
+  "source": "tfl",
+  "note": null
+ },
+ "Jubilee Line 2": {
+  "line": "Jubilee Line",
+  "routes": [
+   "Jubilee Line 2"
+  ],
+  "start": "Wembley Park",
+  "end": "Stratford",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.78,
+  "source": "manual-fix",
+  "note": null
+ },
+ "Jubilee Line 3": {
+  "line": "Jubilee Line",
+  "routes": [
+   "Jubilee Line 3",
+   "Jubilee Line 6"
+  ],
+  "start": "Willesden Green",
+  "end": "Stratford",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.74,
+  "source": "manual-fix",
+  "note": null,
+  "light": []
+ },
+ "Jubilee Line 4": {
+  "line": "Jubilee Line",
+  "routes": [
+   "Jubilee Line 4",
+   "Jubilee Line 8"
+  ],
+  "start": "West Hampstead",
+  "end": "Stratford",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.59,
+  "source": "manual-fix",
+  "note": null
+ },
+ "Southern 4": {
+  "line": "Southern",
+  "routes": [
+   "Southern 4"
+  ],
+  "start": "London Bridge",
+  "end": "Tattenham Corner",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.77,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Southern 5": {
+  "line": "Southern",
+  "routes": [
+   "Southern 5"
+  ],
+  "start": "Epsom",
+  "end": "London Bridge",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.8,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Southern 6": {
+  "line": "Southern",
+  "routes": [
+   "Southern 6"
+  ],
+  "start": "London Bridge",
+  "end": "London Victoria",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.87,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Southern 7": {
+  "line": "Southern",
+  "routes": [
+   "Southern 7"
+  ],
+  "start": "London Bridge",
+  "end": "Uckfield",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.8,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Southeastern 1": {
+  "line": "Southeastern",
+  "routes": [
+   "Southeastern 1"
+  ],
+  "start": "Hayes (Kent)",
+  "end": "London Charing Cross",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.83,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Southeastern 2": {
+  "line": "Southeastern",
+  "routes": [
+   "Southeastern 2"
+  ],
+  "start": "Hayes (Kent)",
+  "end": "London Charing Cross",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.77,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Thameslink 7": {
+  "line": "Thameslink",
+  "routes": [
+   "Thameslink 7"
+  ],
+  "start": "London Blackfriars",
+  "end": "Sevenoaks",
+  "alternatives": [
+   {
+    "a": "Finsbury Park",
+    "b": "Sevenoaks",
+    "trains": 1
+   }
+  ],
+  "confidence": "high",
+  "score": 0.75,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Southeastern 3": {
+  "line": "Southeastern",
+  "routes": [
+   "Southeastern 3"
+  ],
+  "start": "Ashford International",
+  "end": "London Victoria",
+  "alternatives": [
+   {
+    "a": "London Victoria",
+    "b": "Ramsgate",
+    "trains": 1
+   }
+  ],
+  "confidence": "high",
+  "score": 0.82,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Southeastern 4": {
+  "line": "Southeastern",
+  "routes": [
+   "Southeastern 4"
+  ],
+  "start": "Dover Priory",
+  "end": "London Victoria",
+  "alternatives": [
+   {
+    "a": "Dover Priory & Ramsgate",
+    "b": "London Victoria",
+    "trains": 2
+   },
+   {
+    "a": "London Victoria",
+    "b": "Ramsgate",
+    "trains": 1
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.86,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Southeastern 5": {
+  "line": "Southeastern",
+  "routes": [
+   "Southeastern 5"
+  ],
+  "start": "Dover Priory & Ramsgate",
+  "end": "London Victoria",
+  "alternatives": [
+   {
+    "a": "London Victoria",
+    "b": "Ramsgate",
+    "trains": 1
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.8,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Thameslink 10": {
+  "line": "Thameslink",
+  "routes": [
+   "Thameslink 8",
+   "Thameslink 9",
+   "Thameslink 10"
+  ],
+  "start": "St Albans City",
+  "end": "Sutton (London)",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.74,
+  "source": "manual-fix",
+  "note": null
+ },
+ "Southeastern 6": {
+  "line": "Southeastern",
+  "routes": [
+   "Southeastern 6"
+  ],
+  "start": "London Victoria",
+  "end": "Orpington",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.77,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Southern 8": {
+  "line": "Southern",
+  "routes": [
+   "Southern 8"
+  ],
+  "start": "Beckenham Junction",
+  "end": "London Bridge",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.83,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Southern 9": {
+  "line": "Southern",
+  "routes": [
+   "Southern 9"
+  ],
+  "start": "East Croydon",
+  "end": "Watford Junction",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.79,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Southern 10": {
+  "line": "Southern",
+  "routes": [
+   "Southern 10"
+  ],
+  "start": "East Croydon",
+  "end": "London Bridge",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.77,
+  "source": "manual-fix",
+  "note": null
+ },
+ "Southern 11": {
+  "line": "Southern",
+  "routes": [
+   "Southern 11"
+  ],
+  "start": "East Grinstead",
+  "end": "London Victoria",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.83,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Piccadilly Line 4": {
+  "line": "Piccadilly Line",
+  "routes": [
+   "Piccadilly Line 4"
+  ],
+  "start": "Cockfosters",
+  "end": "Heathrow Terminal 5",
+  "alternatives": [
+   {
+    "a": "Cockfosters",
+    "b": "Heathrow Terminal 4",
+    "trains": 1
+   }
+  ],
+  "confidence": "low",
+  "score": 0.24,
+  "source": "tfl",
+  "note": null
+ },
+ "Piccadilly Line 5": {
+  "line": "Piccadilly Line",
+  "routes": [
+   "Piccadilly Line 5"
+  ],
+  "start": "Cockfosters",
+  "end": "Heathrow Terminal 5",
+  "alternatives": [
+   {
+    "a": "Cockfosters",
+    "b": "Heathrow Terminal 4",
+    "trains": 2
+   },
+   {
+    "a": "Cockfosters",
+    "b": "Uxbridge",
+    "trains": 2
+   }
+  ],
+  "confidence": "low",
+  "score": 0.05,
+  "source": "tfl",
+  "note": null
+ },
+ "Southern 12": {
+  "line": "Southern",
+  "routes": [
+   "Southern 12"
+  ],
+  "start": "Horsham",
+  "end": "London Victoria",
+  "alternatives": [
+   {
+    "a": "Dorking",
+    "b": "London Victoria",
+    "trains": 2
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.72,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Southern 13": {
+  "line": "Southern",
+  "routes": [
+   "Southern 13"
+  ],
+  "start": "Dorking",
+  "end": "London Victoria",
+  "alternatives": [
+   {
+    "a": "Horsham",
+    "b": "London Victoria",
+    "trains": 2
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.83,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Northern Line 9": {
+  "line": "Northern Line",
+  "routes": [
+   "Northern Line 9"
+  ],
+  "start": "Mill Hill East",
+  "end": "Morden",
+  "alternatives": [
+   {
+    "a": "Edgware",
+    "b": "Morden",
+    "trains": 2
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.52,
+  "source": "tfl",
+  "note": null
+ },
+ "South Western Railway 1": {
+  "line": "South Western Railway",
+  "routes": [
+   "South Western Railway 1"
+  ],
+  "start": "London Waterloo",
+  "end": "Weymouth & Poole",
+  "alternatives": [
+   {
+    "a": "London Waterloo",
+    "b": "Yeovil Junction & Yeovil Junction",
+    "trains": 1
+   }
+  ],
+  "confidence": "medium",
+  "score": 1.0,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "South Western Railway 2": {
+  "line": "South Western Railway",
+  "routes": [
+   "South Western Railway 2"
+  ],
+  "start": "Basingstoke",
+  "end": "London Waterloo",
+  "alternatives": [
+   {
+    "a": "London Waterloo",
+    "b": "Portsmouth Harbour",
+    "trains": 1
+   },
+   {
+    "a": "London Waterloo",
+    "b": "Southampton Central",
+    "trains": 1
+   }
+  ],
+  "confidence": "high",
+  "score": 0.82,
+  "source": "national-rail-live",
+  "note": null,
+  "light": []
+ },
+ "South Western Railway 3": {
+  "line": "South Western Railway",
+  "routes": [
+   "South Western Railway 3"
+  ],
+  "start": "London Waterloo",
+  "end": "Portsmouth Harbour",
+  "alternatives": [
+   {
+    "a": "London Waterloo",
+    "b": "Weymouth & Poole",
+    "trains": 1
+   },
+   {
+    "a": "London Waterloo",
+    "b": "Weymouth",
+    "trains": 1
+   },
+   {
+    "a": "London Waterloo",
+    "b": "Salisbury",
+    "trains": 1
+   }
+  ],
+  "confidence": "medium",
+  "score": 1.0,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "South Western Railway 4": {
+  "line": "South Western Railway",
+  "routes": [
+   "South Western Railway 4"
+  ],
+  "start": "London Waterloo",
+  "end": "Portsmouth Harbour",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.8,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "South Western Railway 5": {
+  "line": "South Western Railway",
+  "routes": [
+   "South Western Railway 5"
+  ],
+  "start": "London Waterloo",
+  "end": "Weymouth & Poole",
+  "alternatives": [
+   {
+    "a": "London Waterloo",
+    "b": "Salisbury",
+    "trains": 1
+   },
+   {
+    "a": "London Waterloo",
+    "b": "Yeovil Junction & Yeovil Junction",
+    "trains": 1
+   },
+   {
+    "a": "Exeter St Davids & Yeovil Junction",
+    "b": "London Waterloo",
+    "trains": 1
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.75,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Great Western Railway 2": {
+  "line": "Great Western Railway",
+  "routes": [
+   "Great Western Railway 2"
+  ],
+  "start": "Basingstoke",
+  "end": "Reading",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.75,
+  "source": "national-rail-live",
+  "note": null,
+  "light": []
+ },
+ "CrossCountry 2": {
+  "line": "CrossCountry",
+  "routes": [
+   "CrossCountry 2"
+  ],
+  "start": "Reading",
+  "end": "Bournemouth",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0,
+  "source": "manual-fix",
+  "note": ""
+ },
+ "Great Western Railway 3": {
+  "line": "Great Western Railway",
+  "routes": [
+   "Great Western Railway 3"
+  ],
+  "start": "Gatwick Airport",
+  "end": "Reading",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.53,
+  "source": "manual-fix",
+  "note": null,
+  "light": [
+   "Great Western Railway 13",
+   "s3394"
+  ]
+ },
+ "Great Western Railway 4": {
+  "line": "Great Western Railway",
+  "routes": [
+   "Great Western Railway 4"
+  ],
+  "start": "Gatwick Airport",
+  "end": "Reading",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.69,
+  "source": "manual-fix",
+  "note": null,
+  "light": [
+   "s3397"
+  ]
+ },
+ "South Western Railway 6": {
+  "line": "South Western Railway",
+  "routes": [
+   "South Western Railway 6"
+  ],
+  "start": "Aldershot",
+  "end": "Ascot",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.83,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "South Western Railway 7": {
+  "line": "South Western Railway",
+  "routes": [
+   "South Western Railway 7"
+  ],
+  "start": "London Waterloo",
+  "end": "London Waterloo",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.71,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "South Western Railway 8": {
+  "line": "South Western Railway",
+  "routes": [
+   "South Western Railway 8"
+  ],
+  "start": "London Waterloo",
+  "end": "Shepperton",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.76,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "South Western Railway 9": {
+  "line": "South Western Railway",
+  "routes": [
+   "South Western Railway 9"
+  ],
+  "start": "Hampton Court",
+  "end": "London Waterloo",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.82,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "South Western Railway 10": {
+  "line": "South Western Railway",
+  "routes": [
+   "South Western Railway 10"
+  ],
+  "start": "London Waterloo",
+  "end": "Woking",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.77,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "South Western Railway 11": {
+  "line": "South Western Railway",
+  "routes": [
+   "South Western Railway 11"
+  ],
+  "start": "Guildford",
+  "end": "London Waterloo",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.8,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "South Western Railway 12": {
+  "line": "South Western Railway",
+  "routes": [
+   "South Western Railway 12"
+  ],
+  "start": "Chessington South",
+  "end": "London Waterloo",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.82,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "South Western Railway 13": {
+  "line": "South Western Railway",
+  "routes": [
+   "South Western Railway 13"
+  ],
+  "start": "Guildford",
+  "end": "London Waterloo",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.78,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "South Western Railway 14": {
+  "line": "South Western Railway",
+  "routes": [
+   "South Western Railway 14"
+  ],
+  "start": "Dorking",
+  "end": "London Waterloo",
+  "alternatives": [
+   {
+    "a": "Guildford",
+    "b": "London Waterloo",
+    "trains": 3
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.8,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Southern 14": {
+  "line": "Southern",
+  "routes": [
+   "Southern 14"
+  ],
+  "start": "London Victoria",
+  "end": "Reigate",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.88,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "South Western Railway 15": {
+  "line": "South Western Railway",
+  "routes": [
+   "South Western Railway 15"
+  ],
+  "start": "Alton",
+  "end": "London Waterloo",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.78,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "South Western Railway 16": {
+  "line": "South Western Railway",
+  "routes": [
+   "South Western Railway 16"
+  ],
+  "start": "London Waterloo",
+  "end": "Portsmouth Harbour",
+  "alternatives": [
+   {
+    "a": "London Waterloo",
+    "b": "Portsmouth & Southsea",
+    "trains": 2
+   }
+  ],
+  "confidence": "high",
+  "score": 0.8,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "South Western Railway 17": {
+  "line": "South Western Railway",
+  "routes": [
+   "South Western Railway 17"
+  ],
+  "start": "London Waterloo",
+  "end": "Portsmouth & Southsea",
+  "alternatives": [
+   {
+    "a": "Haslemere",
+    "b": "London Waterloo",
+    "trains": 1
+   },
+   {
+    "a": "London Waterloo",
+    "b": "Southampton Central",
+    "trains": 1
+   },
+   {
+    "a": "Fareham",
+    "b": "London Waterloo",
+    "trains": 1
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.86,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Bakerloo Line 1": {
+  "line": "Bakerloo Line",
+  "routes": [
+   "Bakerloo Line 1",
+   "Bakerloo Line 5"
+  ],
+  "start": "Elephant & Castle",
+  "end": "Harrow & Wealdstone",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.62,
+  "source": "tfl",
+  "note": null
+ },
+ "London Northwestern Railway 1": {
+  "line": "London Northwestern Railway",
+  "routes": [
+   "London Northwestern Railway 1"
+  ],
+  "start": "London Euston",
+  "end": "Milton Keynes Central",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.82,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "London Northwestern Railway 2": {
+  "line": "London Northwestern Railway",
+  "routes": [
+   "London Northwestern Railway 2"
+  ],
+  "start": "London Euston",
+  "end": "Tring",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.83,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Avanti West Coast 1": {
+  "line": "Avanti West Coast",
+  "routes": [
+   "Avanti West Coast 1",
+   "Avanti West Coast 2",
+   "Avanti West Coast 3"
+  ],
+  "start": "Birmingham New Street",
+  "end": "London Euston",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 1.0,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "London Northwestern Railway 3": {
+  "line": "London Northwestern Railway",
+  "routes": [
+   "London Northwestern Railway 3"
+  ],
+  "start": "Birmingham New Street",
+  "end": "London Euston",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 1.0,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "London Northwestern Railway 4": {
+  "line": "London Northwestern Railway",
+  "routes": [
+   "London Northwestern Railway 4"
+  ],
+  "start": "Birmingham New Street",
+  "end": "London Euston",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 1.0,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Metropolitan Line 1": {
+  "line": "Metropolitan Line",
+  "routes": [
+   "Metropolitan Line 1"
+  ],
+  "start": "Aldgate",
+  "end": "Amersham",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.7,
+  "source": "tfl",
+  "note": null
+ },
+ "Metropolitan Line 2": {
+  "line": "Metropolitan Line",
+  "routes": [
+   "Metropolitan Line 2"
+  ],
+  "start": "Aldgate",
+  "end": "Chesham",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.7,
+  "source": "tfl",
+  "note": null
+ },
+ "Metropolitan Line 3": {
+  "line": "Metropolitan Line",
+  "routes": [
+   "Metropolitan Line 3"
+  ],
+  "start": "Baker Street",
+  "end": "Watford",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.62,
+  "source": "manual-fix",
+  "note": null
+ },
+ "District Line 5": {
+  "line": "District Line",
+  "routes": [
+   "District Line 5"
+  ],
+  "start": "Edgware Road",
+  "end": "Wimbledon",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.87,
+  "source": "tfl",
+  "note": null
+ },
+ "Great Western Railway 6": {
+  "line": "Great Western Railway",
+  "routes": [
+   "Great Western Railway 6"
+  ],
+  "start": "Didcot Parkway",
+  "end": "London Paddington",
+  "alternatives": [
+   {
+    "a": "Didcot Parkway",
+    "b": "Slough",
+    "trains": 1
+   }
+  ],
+  "confidence": "high",
+  "score": 0.86,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Heathrow Express 1": {
+  "line": "Heathrow Express",
+  "routes": [
+   "Heathrow Express 1"
+  ],
+  "start": "Heathrow Airport T5",
+  "end": "London Paddington",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 1.0,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Great Western Railway 7": {
+  "line": "Great Western Railway",
+  "routes": [
+   "Great Western Railway 7"
+  ],
+  "start": "London Paddington",
+  "end": "Swansea",
+  "alternatives": [
+   {
+    "a": "Cheltenham Spa",
+    "b": "London Paddington",
+    "trains": 2
+   },
+   {
+    "a": "Bristol Temple Meads",
+    "b": "London Paddington",
+    "trains": 2
+   },
+   {
+    "a": "London Paddington",
+    "b": "Worcester Foregate Street",
+    "trains": 1
+   },
+   {
+    "a": "London Paddington",
+    "b": "Weston-super-Mare",
+    "trains": 1
+   },
+   {
+    "a": "Cardiff Central",
+    "b": "London Paddington",
+    "trains": 1
+   },
+   {
+    "a": "London Paddington",
+    "b": "Oxford",
+    "trains": 1
+   },
+   {
+    "a": "Exeter St Davids",
+    "b": "London Paddington",
+    "trains": 1
+   }
+  ],
+  "confidence": "medium",
+  "score": 1.0,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Piccadilly Line 9": {
+  "line": "Piccadilly Line",
+  "routes": [
+   "Piccadilly Line 9"
+  ],
+  "start": "Cockfosters",
+  "end": "Heathrow Terminal 5",
+  "alternatives": [
+   {
+    "a": "Cockfosters",
+    "b": "Heathrow Terminal 4",
+    "trains": 1
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.42,
+  "source": "tfl",
+  "note": null
+ },
+ "Windrush Line 2": {
+  "line": "Windrush Line",
+  "routes": [
+   "Windrush Line 2"
+  ],
+  "start": "Clapham Junction",
+  "end": "Dalston Junction",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.81,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "South Western Railway 18": {
+  "line": "South Western Railway",
+  "routes": [
+   "South Western Railway 18"
+  ],
+  "start": "London Waterloo",
+  "end": "Reading",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.79,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "South Western Railway 19": {
+  "line": "South Western Railway",
+  "routes": [
+   "South Western Railway 19"
+  ],
+  "start": "London Waterloo",
+  "end": "Windsor & Eton Riverside",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.79,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "South Western Railway 20": {
+  "line": "South Western Railway",
+  "routes": [
+   "South Western Railway 20"
+  ],
+  "start": "London Waterloo",
+  "end": "Weybridge",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.76,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "District Line 6": {
+  "line": "District Line",
+  "routes": [
+   "District Line 6"
+  ],
+  "start": "Ealing Broadway",
+  "end": "Barking",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.71,
+  "source": "manual-fix",
+  "note": null
+ },
+ "Piccadilly Line 10": {
+  "line": "Piccadilly Line",
+  "routes": [
+   "Piccadilly Line 10"
+  ],
+  "start": "Cockfosters",
+  "end": "Heathrow Terminal 4",
+  "alternatives": [
+   {
+    "a": "Cockfosters",
+    "b": "Heathrow Terminal 5",
+    "trains": 2
+   }
+  ],
+  "confidence": "high",
+  "score": 0.0,
+  "source": "manual-fix",
+  "note": null
+ },
+ "Great Western Railway 8": {
+  "line": "Great Western Railway",
+  "routes": [
+   "Great Western Railway 8"
+  ],
+  "start": "Greenford",
+  "end": "West Ealing",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.8,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Great Western Railway 9": {
+  "line": "Great Western Railway",
+  "routes": [
+   "Great Western Railway 9"
+  ],
+  "start": "Slough",
+  "end": "Windsor & Eton Central",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 1.0,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Metropolitan Line 4": {
+  "line": "Metropolitan Line",
+  "routes": [
+   "Metropolitan Line 4"
+  ],
+  "start": "Aldgate",
+  "end": "Uxbridge",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.69,
+  "source": "tfl",
+  "note": null
+ },
+ "Chiltern Railways 1": {
+  "line": "Chiltern Railways",
+  "routes": [
+   "Chiltern Railways 1"
+  ],
+  "start": "Birmingham Snow Hill",
+  "end": "London Marylebone",
+  "alternatives": [
+   {
+    "a": "Birmingham Moor Street",
+    "b": "London Marylebone",
+    "trains": 1
+   }
+  ],
+  "confidence": "medium",
+  "score": 1.0,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Chiltern Railways 2": {
+  "line": "Chiltern Railways",
+  "routes": [
+   "Chiltern Railways 2"
+  ],
+  "start": "Aylesbury Vale Parkway",
+  "end": "London Marylebone",
+  "alternatives": [
+   {
+    "a": "Aylesbury",
+    "b": "London Marylebone",
+    "trains": 3
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.82,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Chiltern Railways 3": {
+  "line": "Chiltern Railways",
+  "routes": [
+   "Chiltern Railways 3"
+  ],
+  "start": "London Marylebone",
+  "end": "Oxford",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.83,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Chiltern Railways 4": {
+  "line": "Chiltern Railways",
+  "routes": [
+   "Chiltern Railways 4"
+  ],
+  "start": "London Marylebone",
+  "end": "Oxford",
+  "alternatives": [
+   {
+    "a": "High Wycombe",
+    "b": "London Marylebone",
+    "trains": 1
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.83,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Chiltern Railways 5": {
+  "line": "Chiltern Railways",
+  "routes": [
+   "Chiltern Railways 5"
+  ],
+  "start": "High Wycombe",
+  "end": "London Marylebone",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.73,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Piccadilly Line 11": {
+  "line": "Piccadilly Line",
+  "routes": [
+   "Piccadilly Line 11"
+  ],
+  "start": "Arnos Grove",
+  "end": "Uxbridge",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.43,
+  "source": "manual-fix",
+  "note": null,
+  "light": [
+   "Piccadilly Line 2",
+   "Piccadilly Line 7"
+  ]
+ },
+ "Great Western Railway 10": {
+  "line": "Great Western Railway",
+  "routes": [
+   "Great Western Railway 10"
+  ],
+  "start": "Henley-on-Thames",
+  "end": "Twyford",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 1.0,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Great Western Railway 11": {
+  "line": "Great Western Railway",
+  "routes": [
+   "Great Western Railway 11",
+   "Great Western Railway 12"
+  ],
+  "start": "Marlow",
+  "end": "Maidenhead",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.75,
+  "source": "manual-fix",
+  "note": null
+ },
+ "Luton Airport DART 1": {
+  "line": "Luton Airport DART",
+  "routes": [
+   "Luton Airport DART 1"
+  ],
+  "start": "Luton Airport Parkway",
+  "end": "Luton Airport",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0,
+  "source": "manual-fix",
+  "note": null
+ },
+ "South Western Railway 21": {
+  "line": "South Western Railway",
+  "routes": [
+   "South Western Railway 21"
+  ],
+  "start": "Farnham",
+  "end": "Guildford",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.8,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Great Western Railway 13": {
+  "line": "Great Western Railway",
+  "routes": [
+   "Great Western Railway 13"
+  ],
+  "start": "Gatwick Airport",
+  "end": "Reading",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.53,
+  "source": "manual-fix",
+  "note": null,
+  "light": [
+   "Great Western Railway 3",
+   "s3394"
+  ]
+ },
+ "Chiltern Railways 6": {
+  "line": "Chiltern Railways",
+  "routes": [
+   "Chiltern Railways 6"
+  ],
+  "start": "Aylesbury",
+  "end": "Princes Risborough",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 1.0,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Chiltern Railways 7": {
+  "line": "Chiltern Railways",
+  "routes": [
+   "Chiltern Railways 7"
+  ],
+  "start": "Aylesbury Vale Parkway",
+  "end": "London Marylebone",
+  "alternatives": [
+   {
+    "a": "Aylesbury",
+    "b": "London Marylebone",
+    "trains": 3
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.8,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "London Northwestern Railway 5": {
+  "line": "London Northwestern Railway",
+  "routes": [
+   "London Northwestern Railway 5"
+  ],
+  "start": "St Albans Abbey",
+  "end": "Watford Junction",
+  "alternatives": [
+   {
+    "a": "London Euston",
+    "b": "St Albans Abbey",
+    "trains": 1
+   }
+  ],
+  "confidence": "high",
+  "score": 0.86,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Southern 15": {
+  "line": "Southern",
+  "routes": [
+   "Southern 15"
+  ],
+  "start": "Epsom Downs",
+  "end": "London Victoria",
+  "alternatives": [
+   {
+    "a": "London Victoria",
+    "b": "Sutton (London)",
+    "trains": 1
+   }
+  ],
+  "confidence": "high",
+  "score": 0.76,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Southern 16": {
+  "line": "Southern",
+  "routes": [
+   "Southern 16"
+  ],
+  "start": "London Victoria",
+  "end": "West Croydon",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.9,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Southeastern 7": {
+  "line": "Southeastern",
+  "routes": [
+   "Southeastern 7"
+  ],
+  "start": "Gillingham (Kent)",
+  "end": "London Victoria",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.83,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Southeastern 8": {
+  "line": "Southeastern",
+  "routes": [
+   "Southeastern 8"
+  ],
+  "start": "Gravesend",
+  "end": "London Victoria",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.81,
+  "source": "manual-fix",
+  "note": null,
+  "light": []
+ },
+ "Croydon Tramlink 1": {
+  "line": "Croydon Tramlink",
+  "routes": [
+   "Croydon Tramlink 1"
+  ],
+  "start": "Elmers End",
+  "end": "Wimbledon",
+  "alternatives": [],
+  "confidence": "medium",
+  "score": 0.58,
+  "source": "tfl",
+  "note": null
+ },
+ "Croydon Tramlink 2": {
+  "line": "Croydon Tramlink",
+  "routes": [
+   "Croydon Tramlink 2"
+  ],
+  "start": "Elmers End",
+  "end": "Wimbledon",
+  "alternatives": [],
+  "confidence": "medium",
+  "score": 0.57,
+  "source": "tfl",
+  "note": null
+ },
+ "Northern Line 12": {
+  "line": "Northern Line",
+  "routes": [
+   "Northern Line 12"
+  ],
+  "start": "Battersea Power Station",
+  "end": "Mill Hill East",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.14,
+  "source": "manual-fix",
+  "note": null
+ },
+ "Croydon Tramlink 3": {
+  "line": "Croydon Tramlink",
+  "routes": [
+   "Croydon Tramlink 3"
+  ],
+  "start": "Elmers End",
+  "end": "Wimbledon",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.92,
+  "source": "tfl",
+  "note": null
+ },
+ "Croydon Tramlink 4": {
+  "line": "Croydon Tramlink",
+  "routes": [
+   "Croydon Tramlink 4"
+  ],
+  "start": "Elmers End",
+  "end": "Wimbledon",
+  "alternatives": [],
+  "confidence": "medium",
+  "score": 0.58,
+  "source": "tfl",
+  "note": null
+ },
+ "Croydon Tramlink 5": {
+  "line": "Croydon Tramlink",
+  "routes": [
+   "Croydon Tramlink 5"
+  ],
+  "start": "Elmers End",
+  "end": "Wimbledon",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.68,
+  "source": "tfl",
+  "note": null
+ },
+ "Croydon Tramlink 6": {
+  "line": "Croydon Tramlink",
+  "routes": [
+   "Croydon Tramlink 6"
+  ],
+  "start": "Beckenham Junction",
+  "end": "Wimbledon",
+  "alternatives": [],
+  "confidence": "medium",
+  "score": 0.59,
+  "source": "tfl",
+  "note": null
+ },
+ "Croydon Tramlink 7": {
+  "line": "Croydon Tramlink",
+  "routes": [
+   "Croydon Tramlink 7"
+  ],
+  "start": "Elmers End",
+  "end": "Wimbledon",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 1.0,
+  "source": "tfl",
+  "note": null
+ },
+ "Croydon Tramlink 8": {
+  "line": "Croydon Tramlink",
+  "routes": [
+   "Croydon Tramlink 8"
+  ],
+  "start": "Church Street",
+  "end": "New Addington",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.93,
+  "source": "tfl",
+  "note": null
+ },
+ "Croydon Tramlink 9": {
+  "line": "Croydon Tramlink",
+  "routes": [
+   "Croydon Tramlink 9"
+  ],
+  "start": "Beckenham Junction",
+  "end": "Wimbledon",
+  "alternatives": [],
+  "confidence": "medium",
+  "score": 0.5,
+  "source": "tfl",
+  "note": null
+ },
+ "Croydon Tramlink 10": {
+  "line": "Croydon Tramlink",
+  "routes": [
+   "Croydon Tramlink 10"
+  ],
+  "start": "Beckenham Junction",
+  "end": "Wimbledon",
+  "alternatives": [],
+  "confidence": "medium",
+  "score": 0.55,
+  "source": "tfl",
+  "note": null
+ },
+ "Croydon Tramlink 11": {
+  "line": "Croydon Tramlink",
+  "routes": [
+   "Croydon Tramlink 11"
+  ],
+  "start": "Church Street",
+  "end": "New Addington",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.93,
+  "source": "tfl",
+  "note": null
+ },
+ "Croydon Tramlink 12": {
+  "line": "Croydon Tramlink",
+  "routes": [
+   "Croydon Tramlink 12"
+  ],
+  "start": "Elmers End",
+  "end": "Wimbledon",
+  "alternatives": [],
+  "confidence": "medium",
+  "score": 0.42,
+  "source": "tfl",
+  "note": null
+ },
+ "Windrush Line 3": {
+  "line": "Windrush Line",
+  "routes": [
+   "Windrush Line 3"
+  ],
+  "start": "Highbury & Islington",
+  "end": "West Croydon",
+  "alternatives": [
+   {
+    "a": "Crystal Palace",
+    "b": "Highbury & Islington",
+    "trains": 5
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.76,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Southeastern 9": {
+  "line": "Southeastern",
+  "routes": [
+   "Southeastern 9"
+  ],
+  "start": "London Charing Cross",
+  "end": "Ramsgate",
+  "alternatives": [
+   {
+    "a": "Hastings",
+    "b": "London Charing Cross",
+    "trains": 3
+   },
+   {
+    "a": "Dover Priory",
+    "b": "London Charing Cross",
+    "trains": 2
+   },
+   {
+    "a": "London Charing Cross",
+    "b": "Sandwich & Canterbury West",
+    "trains": 1
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.83,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Southeastern 10": {
+  "line": "Southeastern",
+  "routes": [
+   "Southeastern 10"
+  ],
+  "start": "London Cannon Street",
+  "end": "London Cannon Street",
+  "alternatives": [
+   {
+    "a": "Dartford",
+    "b": "London Cannon Street",
+    "trains": 3
+   },
+   {
+    "a": "London Cannon Street",
+    "b": "Slade Green",
+    "trains": 2
+   }
+  ],
+  "confidence": "high",
+  "score": 0.58,
+  "source": "manual-fix",
+  "note": null
+ },
+ "Southeastern 11": {
+  "line": "Southeastern",
+  "routes": [
+   "Southeastern 11"
+  ],
+  "start": "Dartford",
+  "end": "London Cannon Street",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.8,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Southeastern 12": {
+  "line": "Southeastern",
+  "routes": [
+   "Southeastern 12"
+  ],
+  "start": "London Charing Cross",
+  "end": "Hastings",
+  "alternatives": [
+   {
+    "a": "London Charing Cross",
+    "b": "Tunbridge Wells",
+    "trains": 2
+   }
+  ],
+  "confidence": "high",
+  "score": 0.78,
+  "source": "manual-fix",
+  "note": null
+ },
+ "Southeastern 13": {
+  "line": "Southeastern",
+  "routes": [
+   "Southeastern 13"
+  ],
+  "start": "London Charing Cross",
+  "end": "Sevenoaks",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.79,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Southeastern 14": {
+  "line": "Southeastern",
+  "routes": [
+   "Southeastern 14"
+  ],
+  "start": "London Cannon Street",
+  "end": "Orpington",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.8,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Southeastern 15": {
+  "line": "Southeastern",
+  "routes": [
+   "Southeastern 15"
+  ],
+  "start": "London Charing Cross",
+  "end": "Maidstone East",
+  "alternatives": [
+   {
+    "a": "Ashford International",
+    "b": "London Charing Cross",
+    "trains": 1
+   }
+  ],
+  "confidence": "high",
+  "score": 0.88,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Southeastern 16": {
+  "line": "Southeastern",
+  "routes": [
+   "Southeastern 16"
+  ],
+  "start": "Dartford",
+  "end": "London Charing Cross",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.77,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Southeastern 17": {
+  "line": "Southeastern",
+  "routes": [
+   "Southeastern 17"
+  ],
+  "start": "Gravesend",
+  "end": "London Charing Cross",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.78,
+  "source": "manual-fix",
+  "note": null,
+  "light": []
+ },
+ "Southeastern 18": {
+  "line": "Southeastern",
+  "routes": [
+   "Southeastern 18"
+  ],
+  "start": "Bromley North",
+  "end": "Grove Park",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 1.0,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Southern 17": {
+  "line": "Southern",
+  "routes": [
+   "Southern 17"
+  ],
+  "start": "East Croydon",
+  "end": "London Bridge",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.77,
+  "source": "manual-fix",
+  "note": null
+ },
+ "Southeastern 19": {
+  "line": "Southeastern",
+  "routes": [
+   "Southeastern 19"
+  ],
+  "start": "Dartford",
+  "end": "London Charing Cross",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.83,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Windrush Line 4": {
+  "line": "Windrush Line",
+  "routes": [
+   "Windrush Line 4"
+  ],
+  "start": "Dalston Junction",
+  "end": "New Cross",
+  "alternatives": [
+   {
+    "a": "Crystal Palace",
+    "b": "Highbury & Islington",
+    "trains": 3
+   },
+   {
+    "a": "Clapham Junction",
+    "b": "Dalston Junction",
+    "trains": 2
+   },
+   {
+    "a": "Highbury & Islington",
+    "b": "West Croydon",
+    "trains": 2
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.82,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Southern 18": {
+  "line": "Southern",
+  "routes": [
+   "Southern 18"
+  ],
+  "start": "Caterham",
+  "end": "London Bridge",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.8,
+  "source": "manual-fix",
+  "note": null,
+  "light": [
+   "s2883",
+   "s246",
+   "s279",
+   "s285"
+  ]
+ },
+ "Southern 19": {
+  "line": "Southern",
+  "routes": [
+   "Southern 19"
+  ],
+  "start": "Redhill",
+  "end": "Tonbridge",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.54,
+  "source": "manual-fix",
+  "note": null,
+  "light": []
+ },
+ "Southern 20": {
+  "line": "Southern",
+  "routes": [
+   "Southern 20"
+  ],
+  "start": "Horsham",
+  "end": "London Victoria",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.72,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Southern 21": {
+  "line": "Southern",
+  "routes": [
+   "Southern 21"
+  ],
+  "start": "Dorking",
+  "end": "London Victoria",
+  "alternatives": [
+   {
+    "a": "Horsham",
+    "b": "London Victoria",
+    "trains": 2
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.82,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Docklands Light Railway 2": {
+  "line": "Docklands Light Railway",
+  "routes": [
+   "Docklands Light Railway 2"
+  ],
+  "start": "Bank",
+  "end": "Woolwich Arsenal",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.92,
+  "source": "tfl",
+  "note": null
+ },
+ "Docklands Light Railway 3": {
+  "line": "Docklands Light Railway",
+  "routes": [
+   "Docklands Light Railway 3"
+  ],
+  "start": "Stratford International",
+  "end": "Woolwich Arsenal",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 1.0,
+  "source": "tfl",
+  "note": null
+ },
+ "Southeastern 20": {
+  "line": "Southeastern",
+  "routes": [
+   "Southeastern 20"
+  ],
+  "start": "Faversham",
+  "end": "London St Pancras (Intl)",
+  "alternatives": [
+   {
+    "a": "London St Pancras (Intl)",
+    "b": "Ramsgate",
+    "trains": 2
+   }
+  ],
+  "confidence": "high",
+  "score": 0.82,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Southeastern 21": {
+  "line": "Southeastern",
+  "routes": [
+   "Southeastern 21"
+  ],
+  "start": "Paddock Wood",
+  "end": "Strood",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.79,
+  "source": "manual-fix",
+  "note": null,
+  "light": []
+ },
+ "Southeastern 22": {
+  "line": "Southeastern",
+  "routes": [
+   "Southeastern 22"
+  ],
+  "start": "Sheerness-on-Sea",
+  "end": "Sittingbourne",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.8,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Southeastern 23": {
+  "line": "Southeastern",
+  "routes": [
+   "Southeastern 23"
+  ],
+  "start": "London St Pancras (Intl)",
+  "end": "Margate",
+  "alternatives": [
+   {
+    "a": "Dover Priory",
+    "b": "London St Pancras (Intl)",
+    "trains": 1
+   },
+   {
+    "a": "London St Pancras (Intl)",
+    "b": "Sandwich",
+    "trains": 1
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.75,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Waterloo & City Line 1": {
+  "line": "Waterloo & City Line",
+  "routes": [
+   "Waterloo & City Line 1"
+  ],
+  "start": "Bank",
+  "end": "Waterloo",
+  "alternatives": [],
+  "confidence": "medium",
+  "score": 0.5,
+  "source": "tfl",
+  "note": null
+ },
+ "Weaver Line 1": {
+  "line": "Weaver Line",
+  "routes": [
+   "Weaver Line 1"
+  ],
+  "start": "Chingford",
+  "end": "London Liverpool Street",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.82,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Greater Anglia 7": {
+  "line": "Greater Anglia",
+  "routes": [
+   "Greater Anglia 7"
+  ],
+  "start": "London Liverpool Street",
+  "end": "Stansted Airport",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 1.0,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Greater Anglia 8": {
+  "line": "Greater Anglia",
+  "routes": [
+   "Greater Anglia 8"
+  ],
+  "start": "London Liverpool Street",
+  "end": "Stansted Airport",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.83,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Greater Anglia 9": {
+  "line": "Greater Anglia",
+  "routes": [
+   "Greater Anglia 9"
+  ],
+  "start": "Hertford East",
+  "end": "London Liverpool Street",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.77,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Greater Anglia 10": {
+  "line": "Greater Anglia",
+  "routes": [
+   "Greater Anglia 10"
+  ],
+  "start": "Cambridge North",
+  "end": "London Liverpool Street",
+  "alternatives": [
+   {
+    "a": "Cambridge",
+    "b": "London Liverpool Street",
+    "trains": 1
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.83,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Greater Anglia 11": {
+  "line": "Greater Anglia",
+  "routes": [
+   "Greater Anglia 11"
+  ],
+  "start": "Cambridge North",
+  "end": "London Liverpool Street",
+  "alternatives": [
+   {
+    "a": "Cambridge",
+    "b": "London Liverpool Street",
+    "trains": 1
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.78,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Weaver Line 2": {
+  "line": "Weaver Line",
+  "routes": [
+   "Weaver Line 2"
+  ],
+  "start": "Cheshunt",
+  "end": "London Liverpool Street",
+  "alternatives": [
+   {
+    "a": "Enfield Town",
+    "b": "London Liverpool Street",
+    "trains": 6
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.76,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Weaver Line 3": {
+  "line": "Weaver Line",
+  "routes": [
+   "Weaver Line 3"
+  ],
+  "start": "Enfield Town",
+  "end": "London Liverpool Street",
+  "alternatives": [
+   {
+    "a": "Cheshunt",
+    "b": "London Liverpool Street",
+    "trains": 4
+   }
+  ],
+  "confidence": "high",
+  "score": 0.8,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Greater Anglia 12": {
+  "line": "Greater Anglia",
+  "routes": [
+   "Greater Anglia 12"
+  ],
+  "start": "Meridian Water",
+  "end": "Stratford (London)",
+  "alternatives": [
+   {
+    "a": "Bishops Stortford",
+    "b": "Stratford (London)",
+    "trains": 2
+   }
+  ],
+  "confidence": "high",
+  "score": 0.8,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Greater Anglia 13": {
+  "line": "Greater Anglia",
+  "routes": [
+   "Greater Anglia 13"
+  ],
+  "start": "Bishops Stortford",
+  "end": "Stratford (London)",
+  "alternatives": [
+   {
+    "a": "Cambridge North",
+    "b": "London Liverpool Street",
+    "trains": 2
+   },
+   {
+    "a": "Ely",
+    "b": "London Liverpool Street",
+    "trains": 1
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.7,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Greater Anglia 14": {
+  "line": "Greater Anglia",
+  "routes": [
+   "Greater Anglia 14"
+  ],
+  "start": "Bishops Stortford",
+  "end": "Stratford (London)",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.77,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Docklands Light Railway 4": {
+  "line": "Docklands Light Railway",
+  "routes": [
+   "Docklands Light Railway 4"
+  ],
+  "start": "Canary Wharf",
+  "end": "Stratford",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.8,
+  "source": "manual-fix",
+  "note": null
+ },
+ "Docklands Light Railway 5": {
+  "line": "Docklands Light Railway",
+  "routes": [
+   "Docklands Light Railway 5"
+  ],
+  "start": "Beckton",
+  "end": "Tower Gateway",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.78,
+  "source": "tfl",
+  "note": null
+ },
+ "Docklands Light Railway 6": {
+  "line": "Docklands Light Railway",
+  "routes": [
+   "Docklands Light Railway 6"
+  ],
+  "start": "Canning Town",
+  "end": "Beckton",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.39,
+  "source": "manual-fix",
+  "note": null
+ },
+ "Liberty Line 1": {
+  "line": "Liberty Line",
+  "routes": [
+   "Liberty Line 1"
+  ],
+  "start": "Romford",
+  "end": "Upminster",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 1.0,
+  "source": "national-rail-live",
+  "note": null
+ },
+ "Greater Anglia 15": {
+  "line": "Greater Anglia",
+  "routes": [
+   "Greater Anglia 15"
+  ],
+  "start": "Southminster",
+  "end": "Wickford",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.83,
+  "source": "manual-fix",
+  "note": null
+ },
+ "Central Line 10": {
+  "line": "Central Line",
+  "routes": [
+   "Central Line 10"
+  ],
+  "start": "Ealing Broadway",
+  "end": "Hainault",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.34,
+  "source": "manual-fix",
+  "note": null,
+  "light": [
+   "Central Line 2",
+   "Central Line 6"
+  ]
+ },
+ "Central Line 11": {
+  "line": "Central Line",
+  "routes": [
+   "Central Line 11"
+  ],
+  "start": "Woodford",
+  "end": "Hainault",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.11,
+  "source": "manual-fix",
+  "note": null
+ },
+ "Great Northern 3": {
+  "line": "Great Northern",
+  "routes": [
+   "Great Northern 3"
+  ],
+  "start": "Cambridge",
+  "end": "London Kings Cross",
+  "alternatives": [
+   {
+    "a": "Letchworth Garden City",
+    "b": "London Kings Cross",
+    "trains": 3
+   }
+  ],
+  "confidence": "high",
+  "score": 0.82,
+  "source": "manual-fix",
+  "note": null
+ },
+ "Great Northern 4": {
+  "line": "Great Northern",
+  "routes": [
+   "Great Northern 4"
+  ],
+  "start": "Cambridge",
+  "end": "London Kings Cross",
+  "alternatives": [
+   {
+    "a": "Letchworth Garden City",
+    "b": "London Kings Cross",
+    "trains": 3
+   }
+  ],
+  "confidence": "high",
+  "score": 0.82,
+  "source": "manual-fix",
+  "note": null
+ },
+ "Piccadilly Line 12": {
+  "line": "Piccadilly Line",
+  "routes": [
+   "Piccadilly Line 12"
+  ],
+  "start": "Cockfosters",
+  "end": "Heathrow Terminal 4",
+  "alternatives": [
+   {
+    "a": "Cockfosters",
+    "b": "Heathrow Terminal 5",
+    "trains": 2
+   }
+  ],
+  "confidence": "medium",
+  "score": 0.56,
+  "source": "tfl",
+  "note": null
+ },
+ "Central Line 12": {
+  "line": "Central Line",
+  "routes": [
+   "Central Line 12"
+  ],
+  "start": "Woodford",
+  "end": "Northolt",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.54,
+  "source": "manual-fix",
+  "note": null,
+  "light": [
+   "Central Line 1",
+   "Central Line 8"
+  ]
+ },
+ "Docklands Light Railway 7": {
+  "line": "Docklands Light Railway",
+  "routes": [
+   "Docklands Light Railway 7"
+  ],
+  "start": "Bank",
+  "end": "Lewisham",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.76,
+  "source": "tfl",
+  "note": null
+ },
+ "Bakerloo Line 6": {
+  "line": "Bakerloo Line",
+  "routes": [
+   "Bakerloo Line 6"
+  ],
+  "start": "Elephant & Castle",
+  "end": "Stonebridge Park",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 0.5,
+  "source": "manual-fix",
+  "note": null,
+  "light": [
+   "Bakerloo Line 1",
+   "Bakerloo Line 5"
+  ]
+ },
+ "Bakerloo Line 3": {
+  "line": "Bakerloo Line",
+  "routes": [
+   "Bakerloo Line 3",
+   "Bakerloo Line 4"
+  ],
+  "start": "Elephant & Castle",
+  "end": "Queen's Park",
+  "alternatives": [],
+  "confidence": "high",
+  "score": 1,
+  "source": "manual-fix",
+  "note": null
+ }
+}

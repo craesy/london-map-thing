@@ -174,6 +174,24 @@ def main():
         })
 
 
+    # off-legend colours are guessed by nearest colour; if such a stroke instead joins end-to-end onto
+    # another line's exact-colour strokes (e.g. Avanti's #004c45 bends near Euston), it belongs to that line
+    def tips(s):
+        nums = [float(n) for n in re.findall(r"-?\d+\.?\d*", s["d"])]
+        return (nums[0], nums[1]), (nums[-2], nums[-1])
+    for s in lines:
+        if s["colour"] in palette:
+            continue
+        near = {}
+        for t in lines:
+            if t is s or t["colour"] not in palette or t["role"] != s["role"] or abs(t["width"] - s["width"]) > 0.01:
+                continue
+            hits = sum(math.dist(p, q) < 1.5 for p in tips(s) for q in tips(t))
+            if hits:
+                near[t["line"]] = near.get(t["line"], 0) + hits
+        if near and s["line"] not in near:
+            s["line"] = max(near, key=near.get)
+
     # individual line parse: join strokes whose ends touch (within 1pt) into routes
     def ends(s):
         nums = [float(n) for n in re.findall(r"-?\d+\.?\d*", s["d"])]

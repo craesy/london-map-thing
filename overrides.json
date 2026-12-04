@@ -1,5 +1,89 @@
 {
  "strokes": {
+  "s6057": {
+   "width": 4.5
+  },
+  "s6062": {
+   "width": 4.5,
+   "d": "M1729.72 1132.09L1923.57 1132.09"
+  },
+  "s6072": {
+   "width": 4.5,
+   "d": "M1929.43 1129.72L1969.96 1089.23"
+  },
+  "s6096": {
+   "width": 4.5,
+   "d": "M1923.38 1132.15C1925.64 1132.17 1927.83 1131.28 1929.44 1129.68"
+  },
+  "s6107": {
+   "width": 1.5
+  },
+  "s6109": {
+   "width": 1.5,
+   "d": "M1729.72 1132.07L1923.57 1132.07"
+  },
+  "s6110": {
+   "width": 1.5,
+   "d": "M1929.43 1129.70L1969.96 1089.21"
+  },
+  "s6114": {
+   "width": 1.5,
+   "d": "M1923.38 1132.13C1925.64 1132.15 1927.83 1131.26 1929.44 1129.66"
+  },
+  "s178": {
+   "hide": true
+  },
+  "s179": {
+   "hide": true
+  },
+  "s182": {
+   "hide": true
+  },
+  "s183": {
+   "hide": true
+  },
+  "s186": {
+   "hide": true
+  },
+  "s188": {
+   "hide": true
+  },
+  "s809": {
+   "hide": true
+  },
+  "s810": {
+   "hide": true
+  },
+  "s6061": {
+   "hide": true
+  },
+  "s6073": {
+   "hide": true
+  },
+  "s6084": {
+   "hide": true
+  },
+  "s6085": {
+   "hide": true
+  },
+  "s6097": {
+   "hide": true
+  },
+  "s6108": {
+   "hide": true
+  },
+  "s6111": {
+   "hide": true
+  },
+  "s6112": {
+   "hide": true
+  },
+  "s6113": {
+   "hide": true
+  },
+  "s6115": {
+   "hide": true
+  },
   "s130": {
    "hide": true
   },
@@ -146,9 +230,574 @@
   },
   "s6456": {
    "hide": true
+  },
+  "s6081": {
+   "d": "M2226.55 1142.27L2221.09 1142.27"
   }
  },
  "extra": [
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 2"
+   ],
+   "colour": "#60399e",
+   "width": 4.5,
+   "d": "M1710.96 1120.60C1713.23 1120.58 1715.42 1121.47 1717.03 1123.07C1719.91 1125.74 1721.78 1127.65 1722.99 1128.93C1723.18 1129.14 1723.39 1129.36 1723.71 1129.64C1725.71 1131.41 1728.08 1131.94 1729.78 1132.11"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 2"
+   ],
+   "colour": "#60399e",
+   "width": 4.5,
+   "d": "M1979.93 1086.78L1975.98 1086.78C1973.72 1086.75 1971.53 1087.64 1969.92 1089.24"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 2"
+   ],
+   "colour": "#8159c3",
+   "width": 1.5,
+   "d": "M1710.96 1120.58C1713.23 1120.56 1715.42 1121.45 1717.03 1123.05C1719.91 1125.72 1721.78 1127.63 1722.99 1128.91C1723.18 1129.12 1723.39 1129.34 1723.71 1129.62C1725.71 1131.39 1728.08 1131.92 1729.78 1132.09"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 2"
+   ],
+   "colour": "#8159c3",
+   "width": 1.5,
+   "d": "M1979.93 1086.78L1975.98 1086.75C1973.72 1086.73 1971.53 1087.62 1969.92 1089.22"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 3",
+    "Elizabeth Line 8"
+   ],
+   "colour": "#60399e",
+   "width": 4.5,
+   "d": "M2423.56 1080.62L1979.72 1080.62"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 3",
+    "Elizabeth Line 8"
+   ],
+   "colour": "#60399e",
+   "width": 4.5,
+   "d": "M1667.18 1114.40L1714.29 1114.40"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 3",
+    "Elizabeth Line 8"
+   ],
+   "colour": "#60399e",
+   "width": 4.5,
+   "d": "M1732.14 1125.95L1919.51 1125.95"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 3",
+    "Elizabeth Line 8"
+   ],
+   "colour": "#60399e",
+   "width": 4.5,
+   "d": "M1925.56 1123.50L1966.09 1083.01"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 3",
+    "Elizabeth Line 8"
+   ],
+   "colour": "#60399e",
+   "width": 4.5,
+   "d": "M1714.26 1114.46C1716.53 1114.44 1718.72 1115.33 1720.33 1116.93C1723.21 1119.60 1725.08 1121.51 1726.29 1122.79C1726.48 1123.00 1726.69 1123.22 1727.01 1123.50C1729.01 1125.27 1731.38 1125.80 1733.08 1125.97"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 3",
+    "Elizabeth Line 8"
+   ],
+   "colour": "#60399e",
+   "width": 4.5,
+   "d": "M1919.51 1125.93C1921.77 1125.95 1923.96 1125.06 1925.57 1123.46"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 3",
+    "Elizabeth Line 8"
+   ],
+   "colour": "#60399e",
+   "width": 4.5,
+   "d": "M1975.95 1080.65L1972.00 1080.65C1969.74 1080.62 1967.55 1081.51 1965.94 1083.11"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 3",
+    "Elizabeth Line 8"
+   ],
+   "colour": "#8159c3",
+   "width": 1.5,
+   "d": "M2423.55 1080.62L1979.72 1080.62"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 3",
+    "Elizabeth Line 8"
+   ],
+   "colour": "#8159c3",
+   "width": 1.5,
+   "d": "M1667.18 1114.39L1714.29 1114.39"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 3",
+    "Elizabeth Line 8"
+   ],
+   "colour": "#8159c3",
+   "width": 1.5,
+   "d": "M1732.14 1125.93L1919.51 1125.93"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 3",
+    "Elizabeth Line 8"
+   ],
+   "colour": "#8159c3",
+   "width": 1.5,
+   "d": "M1925.56 1123.48L1966.09 1082.99"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 3",
+    "Elizabeth Line 8"
+   ],
+   "colour": "#8159c3",
+   "width": 1.5,
+   "d": "M1714.28 1114.46C1716.55 1114.44 1718.74 1115.33 1720.35 1116.93C1723.23 1119.60 1725.10 1121.51 1726.31 1122.79C1726.50 1123.00 1726.71 1123.22 1727.03 1123.50C1729.03 1125.27 1731.40 1125.80 1733.10 1125.97"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 3",
+    "Elizabeth Line 8"
+   ],
+   "colour": "#8159c3",
+   "width": 1.5,
+   "d": "M1919.51 1125.91C1921.77 1125.93 1923.96 1125.04 1925.57 1123.44"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 3",
+    "Elizabeth Line 8"
+   ],
+   "colour": "#8159c3",
+   "width": 1.5,
+   "d": "M1975.95 1080.65L1972.00 1080.62C1969.74 1080.60 1967.55 1081.49 1965.94 1083.09"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 5",
+    "Elizabeth Line 7"
+   ],
+   "colour": "#60399e",
+   "width": 4.5,
+   "d": "M1663.49 1126.91L1707.48 1126.91"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 5",
+    "Elizabeth Line 7"
+   ],
+   "colour": "#60399e",
+   "width": 4.5,
+   "d": "M1725.93 1138.45L1926.72 1138.45"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 5",
+    "Elizabeth Line 7"
+   ],
+   "colour": "#60399e",
+   "width": 4.5,
+   "d": "M1932.78 1136.03L1973.31 1095.54"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 5",
+    "Elizabeth Line 7"
+   ],
+   "colour": "#60399e",
+   "width": 4.5,
+   "d": "M1707.17 1126.96C1709.44 1126.94 1711.63 1127.83 1713.24 1129.43C1716.12 1132.10 1717.99 1134.01 1719.20 1135.29C1719.39 1135.50 1719.60 1135.72 1719.92 1136.00C1721.92 1137.77 1724.29 1138.30 1725.99 1138.47"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 5",
+    "Elizabeth Line 7"
+   ],
+   "colour": "#60399e",
+   "width": 4.5,
+   "d": "M1926.72 1138.43C1928.98 1138.45 1931.17 1137.56 1932.78 1135.96"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 5",
+    "Elizabeth Line 7"
+   ],
+   "colour": "#60399e",
+   "width": 4.5,
+   "d": "M1983.23 1093.16L1979.28 1093.16C1977.02 1093.13 1974.83 1094.02 1973.22 1095.62"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 5",
+    "Elizabeth Line 7"
+   ],
+   "colour": "#8159c3",
+   "width": 1.5,
+   "d": "M1663.49 1126.89L1707.48 1126.89"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 5",
+    "Elizabeth Line 7"
+   ],
+   "colour": "#8159c3",
+   "width": 1.5,
+   "d": "M1725.93 1138.43L1926.72 1138.43"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 5",
+    "Elizabeth Line 7"
+   ],
+   "colour": "#8159c3",
+   "width": 1.5,
+   "d": "M1932.78 1136.01L1973.31 1095.52"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 5",
+    "Elizabeth Line 7"
+   ],
+   "colour": "#8159c3",
+   "width": 1.5,
+   "d": "M1707.17 1126.94C1709.44 1126.92 1711.63 1127.81 1713.24 1129.41C1716.12 1132.08 1717.99 1133.99 1719.20 1135.27C1719.39 1135.48 1719.60 1135.70 1719.92 1135.98C1721.92 1137.75 1724.29 1138.28 1725.99 1138.45"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 5",
+    "Elizabeth Line 7"
+   ],
+   "colour": "#8159c3",
+   "width": 1.5,
+   "d": "M1926.72 1138.41C1928.98 1138.43 1931.17 1137.54 1932.78 1135.94"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 5",
+    "Elizabeth Line 7"
+   ],
+   "colour": "#8159c3",
+   "width": 1.5,
+   "d": "M1983.23 1093.18L1979.28 1093.15C1977.02 1093.13 1974.83 1094.02 1973.22 1095.62"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 1",
+    "Elizabeth Line 6"
+   ],
+   "colour": "#60399e",
+   "width": 7.5,
+   "d": "M2427.12 1100.90L1983.15 1100.90"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 1",
+    "Elizabeth Line 6"
+   ],
+   "colour": "#60399e",
+   "width": 7.5,
+   "d": "M1665.50 1134.64L1702.24 1134.64"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 1",
+    "Elizabeth Line 6"
+   ],
+   "colour": "#60399e",
+   "width": 7.5,
+   "d": "M1719.40 1146.22L1930.15 1146.22"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 1",
+    "Elizabeth Line 6"
+   ],
+   "colour": "#60399e",
+   "width": 7.5,
+   "d": "M1936.02 1143.85L1976.55 1103.36"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 1",
+    "Elizabeth Line 6"
+   ],
+   "colour": "#60399e",
+   "width": 7.5,
+   "d": "M1701.55 1134.64C1703.82 1134.62 1706.01 1135.51 1707.62 1137.11C1710.50 1139.78 1712.37 1141.69 1713.58 1142.97C1713.77 1143.18 1713.98 1143.40 1714.30 1143.68C1716.30 1145.45 1718.67 1145.98 1720.37 1146.15"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 1",
+    "Elizabeth Line 6"
+   ],
+   "colour": "#60399e",
+   "width": 7.5,
+   "d": "M1929.97 1146.28C1932.23 1146.30 1934.42 1145.41 1936.03 1143.81"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 1",
+    "Elizabeth Line 6"
+   ],
+   "colour": "#60399e",
+   "width": 7.5,
+   "d": "M1986.51 1100.91L1982.56 1100.91C1980.30 1100.88 1978.11 1101.77 1976.50 1103.37"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 1",
+    "Elizabeth Line 6"
+   ],
+   "colour": "#8159c3",
+   "width": 3.0,
+   "d": "M2427.12 1100.90L1986.28 1100.90"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 1",
+    "Elizabeth Line 6"
+   ],
+   "colour": "#8159c3",
+   "width": 3.0,
+   "d": "M1665.30 1134.64L1702.04 1134.64"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 1",
+    "Elizabeth Line 6"
+   ],
+   "colour": "#8159c3",
+   "width": 3.0,
+   "d": "M1719.15 1146.22L1929.90 1146.22"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 1",
+    "Elizabeth Line 6"
+   ],
+   "colour": "#8159c3",
+   "width": 3.0,
+   "d": "M1935.79 1143.85L1976.32 1103.36"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 1",
+    "Elizabeth Line 6"
+   ],
+   "colour": "#8159c3",
+   "width": 3.0,
+   "d": "M1701.55 1134.64C1703.82 1134.62 1706.01 1135.51 1707.62 1137.11C1710.50 1139.78 1712.37 1141.69 1713.58 1142.97C1713.77 1143.18 1713.98 1143.40 1714.30 1143.68C1716.30 1145.45 1718.67 1145.98 1720.37 1146.15"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 1",
+    "Elizabeth Line 6"
+   ],
+   "colour": "#8159c3",
+   "width": 3.0,
+   "d": "M1929.74 1146.28C1932.00 1146.30 1934.19 1145.41 1935.80 1143.81"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 1",
+    "Elizabeth Line 6"
+   ],
+   "colour": "#8159c3",
+   "width": 3.0,
+   "d": "M1986.51 1100.94L1982.47 1100.91C1980.15 1100.89 1977.92 1101.78 1976.27 1103.37"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 4"
+   ],
+   "colour": "#60399e",
+   "width": 7.5,
+   "d": "M2461.37 1072.98L1979.72 1072.98"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 4"
+   ],
+   "colour": "#60399e",
+   "width": 7.5,
+   "d": "M1655.16 1106.96L1720.81 1106.96"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 4"
+   ],
+   "colour": "#60399e",
+   "width": 7.5,
+   "d": "M1737.93 1118.54L1914.89 1118.54"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 4"
+   ],
+   "colour": "#60399e",
+   "width": 7.5,
+   "d": "M1920.85 1116.11L1962.15 1075.28"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 4"
+   ],
+   "colour": "#60399e",
+   "width": 7.5,
+   "d": "M1720.13 1106.96C1722.40 1106.94 1724.59 1107.83 1726.20 1109.43C1729.08 1112.10 1730.95 1114.01 1732.16 1115.29C1732.35 1115.50 1732.56 1115.72 1732.88 1116.00C1734.88 1117.77 1737.25 1118.30 1738.95 1118.47"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 4"
+   ],
+   "colour": "#60399e",
+   "width": 7.5,
+   "d": "M1914.76 1118.54C1917.02 1118.56 1919.21 1117.67 1920.82 1116.07"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 4"
+   ],
+   "colour": "#60399e",
+   "width": 7.5,
+   "d": "M1971.68 1073.27L1967.73 1073.27C1965.47 1073.24 1963.28 1074.13 1961.67 1075.73"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 4"
+   ],
+   "colour": "#8159c3",
+   "width": 3.0,
+   "d": "M2461.36 1072.98L1979.72 1072.98"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 4"
+   ],
+   "colour": "#8159c3",
+   "width": 3.0,
+   "d": "M1655.16 1106.96L1720.44 1106.96"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 4"
+   ],
+   "colour": "#8159c3",
+   "width": 3.0,
+   "d": "M1737.72 1118.54L1914.68 1118.54"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 4"
+   ],
+   "colour": "#8159c3",
+   "width": 3.0,
+   "d": "M1920.61 1116.11L1961.91 1075.28"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 4"
+   ],
+   "colour": "#8159c3",
+   "width": 3.0,
+   "d": "M1720.13 1106.96C1722.40 1106.94 1724.59 1107.83 1726.20 1109.43C1729.08 1112.10 1730.95 1114.01 1732.16 1115.29C1732.35 1115.50 1732.56 1115.72 1732.88 1116.00C1734.88 1117.77 1737.25 1118.30 1738.95 1118.47"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 4"
+   ],
+   "colour": "#8159c3",
+   "width": 3.0,
+   "d": "M1914.61 1118.54C1916.87 1118.56 1919.06 1117.67 1920.67 1116.07"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 4"
+   ],
+   "colour": "#8159c3",
+   "width": 3.0,
+   "d": "M1972.00 1073.01L1967.96 1072.98C1965.64 1072.96 1963.41 1073.85 1961.76 1075.44"
+  },
   {
    "line": "Central Line",
    "routes": [
@@ -442,47 +1091,11 @@
   {
    "line": "Bakerloo Line",
    "routes": [
-    "Bakerloo Line 4"
+    "Bakerloo Line 5"
    ],
    "colour": "#b26300",
    "width": 15.0,
-   "d": "M1878.48 1211.22L1878.48 1156.58"
-  },
-  {
-   "line": "Bakerloo Line",
-   "routes": [
-    "Bakerloo Line 4"
-   ],
-   "colour": "#b26300",
-   "width": 15.0,
-   "d": "M1872.69 1150.93C1875.82 1150.90 1878.38 1153.42 1878.40 1156.56L1878.40 1156.59"
-  },
-  {
-   "line": "Bakerloo Line",
-   "routes": [
-    "Bakerloo Line 4"
-   ],
-   "colour": "#b26300",
-   "width": 15.0,
-   "d": "M1830.20 1148.55L1800.84 1119.19"
-  },
-  {
-   "line": "Bakerloo Line",
-   "routes": [
-    "Bakerloo Line 4"
-   ],
-   "colour": "#b26300",
-   "width": 15.0,
-   "d": "M1836.17 1150.94C1833.90 1150.96 1831.72 1150.07 1830.11 1148.47"
-  },
-  {
-   "line": "Bakerloo Line",
-   "routes": [
-    "Bakerloo Line 4"
-   ],
-   "colour": "#b26300",
-   "width": 15.0,
-   "d": "M1836.00 1150.93L1872.84 1150.93"
+   "d": "M1895.24 1211.29L1895.24 1152.50"
   },
   {
    "line": "Bakerloo Line",
@@ -491,7 +1104,7 @@
    ],
    "colour": "#b26300",
    "width": 15.0,
-   "d": "M1895.24 1211.29L1895.24 1139.31"
+   "d": "M1895.24 1153.00L1895.24 1139.31"
   },
   {
    "line": "Bakerloo Line",
@@ -547,7 +1160,7 @@
    ],
    "colour": "#000000",
    "width": 15.0,
-   "d": "M1838.63 1210.92L1838.63 1132.62"
+   "d": "M1838.63 1210.92L1838.63 1153.07"
   },
   {
    "line": "Northern Line",
@@ -729,7 +1342,7 @@
    ],
    "colour": "#000000",
    "width": 15.0,
-   "d": "M1907.05 1130.38L1907.05 798.52"
+   "d": "M1907.05 1115.95L1907.05 798.52"
   },
   {
    "line": "Northern Line",
@@ -1213,6 +1826,149 @@
    "colour": "#838393",
    "width": 7.5,
    "d": "M1791.13 1176.97L1791.13 1149.21"
+  },
+  {
+   "line": "Southern",
+   "routes": [
+    "Southern 18"
+   ],
+   "colour": "#5ea339",
+   "width": 4.5,
+   "d": "M2056.90 2100.16L2056.90 1814.68"
+  },
+  {
+   "line": "Bakerloo Line",
+   "routes": [
+    "Bakerloo Line 4"
+   ],
+   "colour": "#b26300",
+   "width": 15.0,
+   "d": "M1878.48 1211.22L1878.48 1156.58"
+  },
+  {
+   "line": "Bakerloo Line",
+   "routes": [
+    "Bakerloo Line 4"
+   ],
+   "colour": "#b26300",
+   "width": 15.0,
+   "d": "M1872.69 1150.93C1875.82 1150.90 1878.38 1153.42 1878.40 1156.56L1878.40 1156.59"
+  },
+  {
+   "line": "Bakerloo Line",
+   "routes": [
+    "Bakerloo Line 4"
+   ],
+   "colour": "#b26300",
+   "width": 15.0,
+   "d": "M1830.20 1148.55L1800.84 1119.19"
+  },
+  {
+   "line": "Bakerloo Line",
+   "routes": [
+    "Bakerloo Line 4"
+   ],
+   "colour": "#b26300",
+   "width": 15.0,
+   "d": "M1836.17 1150.94C1833.90 1150.96 1831.72 1150.07 1830.11 1148.47"
+  },
+  {
+   "line": "Bakerloo Line",
+   "routes": [
+    "Bakerloo Line 4"
+   ],
+   "colour": "#b26300",
+   "width": 15.0,
+   "d": "M1836.00 1150.93L1872.84 1150.93"
+  },
+  {
+   "line": "Northern Line",
+   "routes": [
+    "Northern Line 11",
+    "Northern Line 4"
+   ],
+   "colour": "#000000",
+   "width": 15.0,
+   "d": "M1838.63 1153.07L1838.63 1132.62"
+  },
+  {
+   "line": "Northern Line",
+   "routes": [
+    "Northern Line 10",
+    "Northern Line 2"
+   ],
+   "colour": "#000000",
+   "width": 15.0,
+   "d": "M1907.05 1130.38L1907.05 1115.95"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 3",
+    "Elizabeth Line 8"
+   ],
+   "colour": "#60399e",
+   "width": 4.5,
+   "d": "M1979.72 1080.62L1975.96 1080.62"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 3",
+    "Elizabeth Line 8"
+   ],
+   "colour": "#8159c3",
+   "width": 1.5,
+   "d": "M1979.72 1080.62L1975.95 1080.62"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 4"
+   ],
+   "colour": "#60399e",
+   "width": 7.5,
+   "d": "M1979.72 1072.98L1970.67 1072.98"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 4"
+   ],
+   "colour": "#8159c3",
+   "width": 3.0,
+   "d": "M1979.72 1072.98L1970.66 1072.98"
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 1",
+    "Elizabeth Line 6"
+   ],
+   "colour": "#60399e",
+   "width": 7.5,
+   "d": "M1990.00 1100.90L1979.72 1100.90",
+   "centralOnly": true
+  },
+  {
+   "line": "Elizabeth Line",
+   "routes": [
+    "Elizabeth Line 1",
+    "Elizabeth Line 6"
+   ],
+   "colour": "#8159c3",
+   "width": 3.0,
+   "d": "M1990.00 1100.90L1979.72 1100.90",
+   "centralOnly": true
+  },
+  {
+   "line": "CrossCountry",
+   "routes": [
+    "CrossCountry 2"
+   ],
+   "colour": "#660f21",
+   "width": 1.5,
+   "d": "M349.00 1112.92L364.01 1112.92"
   }
  ]
 }
