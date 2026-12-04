@@ -1,0 +1,14 @@
+.git
+.gitignore
+.assetsignore
+wrangler.jsonc
+.wrangler
+.raildata_key
+.DS_Store
+__pycache__
+*.py
+* copy*.svg
+*old*.json
+linksol*.json
+match.html
+cmp

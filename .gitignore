@@ -10,3 +10,6 @@ __pycache__/
 * copy*.svg
 *old*.json
 linksol*.json
+
+# cloudflare local state
+.wrangler/
