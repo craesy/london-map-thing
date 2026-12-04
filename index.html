@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>London Frequency Map – interactive</title>
 <style>
   html, body { margin: 0; height: 100%; font: 13px system-ui, sans-serif; }
@@ -49,12 +50,28 @@
   #info .ends .alt, #info .ends .warn { color: #666; font-size: 11px; margin-top: 3px; }
   #info .ends ul { margin: 0; padding-left: 16px; }
   #stHit rect, #stHit polygon { fill: transparent; pointer-events: all; cursor: pointer; }
+  #wrap { touch-action: none; }
+  #menu { display: none; }
+  @media (max-width: 700px) {
+    body { height: 100dvh; }
+    #side { position: fixed; z-index: 10; top: 0; bottom: 0; left: 0; width: 240px; background: #fff;
+            transform: translateX(-100%); transition: transform .2s; box-shadow: 0 0 16px rgba(0,0,0,.3); }
+    body.menu #side { transform: none; }
+    #side div { padding: 7px 6px; font-size: 14px; }
+    #menu { display: block; position: absolute; z-index: 5; top: 10px; left: 10px; font: 600 14px system-ui, sans-serif;
+            border: 0; border-radius: 8px; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.25); padding: 8px 12px; }
+    #info { top: auto; bottom: 0; left: 0; right: 0; width: auto; max-height: 45%; border-radius: 12px 12px 0 0;
+            padding-bottom: calc(10px + env(safe-area-inset-bottom)); font-size: 14px; }
+    #info li[data-i] { padding: 4px 0; }
+    #tip { display: none !important; }
+  }
   #tip { position: absolute; pointer-events: none; background: #222; color: #fff; padding: 4px 8px; border-radius: 4px; display: none; white-space: nowrap; }
 </style>
 </head>
 <body>
 <div id="side"><b>Lines</b> (click to pin)</div>
 <div id="wrap">
+  <button id="menu">☰ Lines</button>
   <svg id="map" viewBox="0 0 4032 2922.48">
     <!-- <image href="base.svg" width="4032" height="2922.48"/> -->
     <rect id="dim" width="4032" height="2922.48"/>
@@ -548,7 +565,7 @@ Promise.all([fetch("lines.json").then(r => r.json()), fetch("overrides.json").th
     row.innerHTML = `<i style="background:${colour}"></i>${line}`;
     row.onmouseenter = () => hoverTo(line);
     row.onmouseleave = () => hoverTo(null);
-    row.onclick = () => { pinned = pinned === line ? null : line; pinnedStation = null; highlight(null); };
+    row.onclick = () => { pinned = pinned === line ? null : line; pinnedStation = null; highlight(null); document.body.classList.remove("menu"); };
     side.appendChild(row);
   }
   if (location.hash) { pinned = decodeURIComponent(location.hash.slice(1)); highlight(null); }
@@ -569,6 +586,7 @@ hit.addEventListener("mouseover", e => {
 });
 hit.addEventListener("mouseout", () => { hoverTo(null); tip.style.display = "none"; });
 hit.addEventListener("click", e => {
+  if (wasPan(e)) return;
   const k = pickOf(e.target.dataset);
   pinned = pinned === e.target.dataset.line || (centralLine(k) && pinned === k) ? null : k;
   pinnedStation = null;
@@ -638,6 +656,42 @@ addEventListener("mousemove", e => {
   drag = [e.clientX, e.clientY];
   svg.style.transform = `translate(${ox}px, ${oy}px) scale(${scale})`;
 });
+
+// Touch: one finger pans, two fingers pinch-zoom. preventDefault stops the fake mouse events (no sticky hover); taps still fire click.
+let downAt = null;
+const wasPan = e => downAt && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 8;
+const touches = new Map();
+svg.addEventListener("pointerdown", e => {
+  if (e.pointerType !== "touch") return;
+  e.preventDefault();
+  if (!touches.size) { commit(); downAt = [e.clientX, e.clientY]; }
+  else downAt = [-1e9, -1e9]; // a second finger means pinch, never a tap
+  touches.set(e.pointerId, [e.clientX, e.clientY]);
+});
+addEventListener("pointermove", e => {
+  if (!touches.has(e.pointerId)) return;
+  const before = [...touches.values()];
+  touches.set(e.pointerId, [e.clientX, e.clientY]);
+  const after = [...touches.values()];
+  if (after.length === 1) { ox += after[0][0] - before[0][0]; oy += after[0][1] - before[0][1]; }
+  else {
+    const r = wrap.getBoundingClientRect();
+    const mid = ([a, b]) => [(a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top];
+    const dist = ([a, b]) => Math.hypot(a[0] - b[0], a[1] - b[1]) || 1;
+    const k = dist(after) / dist(before), [x0, y0] = mid(before), [x1, y1] = mid(after);
+    ox = x1 - (x0 - ox) * k;
+    oy = y1 - (y0 - oy) * k;
+    scale *= k;
+  }
+  svg.style.transform = `translate(${ox}px, ${oy}px) scale(${scale})`;
+});
+const touchEnd = e => { if (touches.delete(e.pointerId) && !touches.size) commit(); };
+addEventListener("pointerup", touchEnd);
+addEventListener("pointercancel", touchEnd);
+document.getElementById("menu").onclick = () => document.body.classList.toggle("menu");
+wrap.addEventListener("pointerdown", e => { if (e.target.id !== "menu") document.body.classList.remove("menu"); });
+// phones: start on central London instead of the whole (tiny) map
+if (innerWidth <= 700) { vb = [1300, 750, 1300, 1000]; setVB(); }
 
 Promise.all([fetch("stations.json").then(r => r.json()), fetch("links.json").then(r => r.json())])
   .then(([stations, list]) => {
@@ -763,7 +817,6 @@ function buildStationHits() {
   });
 }
 
-let downAt = null;
 svg.addEventListener("mousedown", e => { downAt = [e.clientX, e.clientY]; });
 stHit.addEventListener("mouseover", e => {
   hoverStation = links[+e.target.parentNode.dataset.i];
@@ -773,7 +826,7 @@ stHit.addEventListener("mouseover", e => {
 });
 stHit.addEventListener("mouseout", () => { hoverStation = null; tip.style.display = "none"; showPanel(); });
 stHit.addEventListener("click", e => {
-  if (downAt && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 4) return; // was a pan, not a click
+  if (wasPan(e)) return;
   const link = links[+e.target.parentNode.dataset.i];
   pinnedStation = pinnedStation === link ? null : link;
   highlight(null);
@@ -787,7 +840,7 @@ info.addEventListener("click", e => {
 // clicking empty map (not a line or station, and not the end of a pan) clears every selection
 svg.addEventListener("click", e => {
   if (hit.contains(e.target) || stHit.contains(e.target)) return;
-  if (downAt && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 4) return;
+  if (wasPan(e)) return;
   if (!pinned && !pinnedStation) return;
   pinned = null;
   pinnedStation = null;
