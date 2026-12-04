@@ -49,26 +49,11 @@
   #info .ends .alt, #info .ends .warn { color: #666; font-size: 11px; margin-top: 3px; }
   #info .ends ul { margin: 0; padding-left: 16px; }
   #stHit rect, #stHit polygon { fill: transparent; pointer-events: all; cursor: pointer; }
-  #reviewBtn { width: 100%; font: inherit; font-weight: 600; padding: 6px; margin-bottom: 8px; border: 0; border-radius: 6px; background: #1f6feb; color: #fff; cursor: pointer; }
-  #review { position: absolute; left: 10px; right: 300px; bottom: 10px; display: none; flex-wrap: wrap; align-items: center; gap: 8px;
-            background: #fff; border-radius: 8px; box-shadow: 0 2px 12px rgba(0,0,0,.25); padding: 8px 12px; }
-  #review button { font: inherit; border: 0; border-radius: 5px; padding: 5px 10px; cursor: pointer; background: #eee; }
-  #review .ok { background: #2da44e; color: #fff; font-weight: 600; }
-  #review .no { background: #cf222e; color: #fff; font-weight: 600; }
-  #review .name { font-weight: 600; min-width: 180px; }
-  #review .count { color: #666; }
-  #review .pill { border-radius: 10px; padding: 2px 8px; font-size: 12px; font-weight: 600; }
-  #review .pill.approved { background: #e3f4e6; color: #145c26; }
-  #review .pill.rejected { background: #fde2e1; color: #8f1d16; }
-  #review .pill.unchecked { background: #f0f0f0; color: #555; }
-  #review label.rej { display: flex; align-items: center; gap: 4px; cursor: pointer; padding: 4px 8px; border-radius: 5px; background: #eee; }
-  #review label.rej:has(input:checked) { background: #fde2e1; color: #8f1d16; font-weight: 600; }
-  #review input[type=text] { flex: 1; min-width: 160px; font: inherit; padding: 4px 6px; border: 1px solid #ccc; border-radius: 5px; }
   #tip { position: absolute; pointer-events: none; background: #222; color: #fff; padding: 4px 8px; border-radius: 4px; display: none; white-space: nowrap; }
 </style>
 </head>
 <body>
-<div id="side"><button id="reviewBtn">Review start/end</button><b>Lines</b> (click to pin)</div>
+<div id="side"><b>Lines</b> (click to pin)</div>
 <div id="wrap">
   <svg id="map" viewBox="0 0 4032 2922.48">
     <!-- <image href="base.svg" width="4032" height="2922.48"/> -->
@@ -84,18 +69,6 @@
   </svg>
   <div id="tip"></div>
   <div id="info"></div>
-  <div id="review">
-    <span class="name"></span><span class="pill"></span><span class="count"></span>
-    <button data-r="prev">← Prev</button>
-    <button data-r="approved" class="ok">✓ Approve (A)</button>
-    <button data-r="rejected" class="no">✗ Reject (R)</button>
-    <button data-r="next">Next →</button>
-    <button data-r="unchecked">Next unchecked (U)</button>
-    <label class="rej"><input type="checkbox" id="rejOnly"> Rejected only (F)</label>
-    <input type="text" placeholder="Note: what's wrong? (Enter = next)">
-    <button data-r="export">Export review.json</button>
-    <button data-r="exit">Exit (Esc)</button>
-  </div>
 </div>
 <script>
 const NS = "http://www.w3.org/2000/svg";
@@ -815,7 +788,6 @@ info.addEventListener("click", e => {
 svg.addEventListener("click", e => {
   if (hit.contains(e.target) || stHit.contains(e.target)) return;
   if (downAt && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 4) return;
-  if (reviewOn) { goReview(reviewAt); return; }
   if (!pinned && !pinnedStation) return;
   pinned = null;
   pinnedStation = null;
@@ -858,7 +830,7 @@ function stationsOn(active, isRoute) {
 
 // ---- start/end stations (ends.json, keyed by the first route of each joined group) ----
 let ends = {};
-fetch("ends.json").then(r => r.ok ? r.json() : {}).then(d => { ends = d; updateReviewBtn(); highlight(hoverLine); showPanel(true); }).catch(() => {});
+fetch("ends.json").then(r => r.ok ? r.json() : {}).then(d => { ends = d; highlight(hoverLine); showPanel(true); }).catch(() => {});
 const endKey = r => [...(routeGroup[r] ?? [r])].sort()[0];
 // map labels with typos/merged text → real name
 const MAP_ALIAS = { "Addbey Wood": "Abbey Wood", "Edware": "Edgware", "Ifielf": "Ifield", "Penhurst": "Penshurst",
@@ -926,133 +898,6 @@ function endsHtml(active) {
     ${alt ? `<div class="alt">Some trains: ${alt}</div>` : ""}
     ${e.confidence === "low" ? `<div class="warn">Unverified</div>` : ""}</div>`;
 }
-
-// ---- review mode: step through every route, approve/reject its start/end (saved in this browser) ----
-const REVIEW_KEY = "londonMapReview";
-let review = JSON.parse(localStorage.getItem(REVIEW_KEY) || "{}"), reviewOn = false, reviewList = [], reviewAt = 0;
-const reviewBar = document.getElementById("review"), reviewNote = reviewBar.querySelector("input[type=text]");
-const rejOnly = document.getElementById("rejOnly");
-rejOnly.checked = localStorage.getItem(REVIEW_KEY + "RejOnly") === "1";
-const saveReview = () => { localStorage.setItem(REVIEW_KEY, JSON.stringify(review)); updateReviewBtn(); };
-const updateReviewBtn = () => {
-  const n = Object.keys(ends).length, done = Object.keys(review).filter(k => ends[k]).length;
-  document.getElementById("reviewBtn").textContent = `Review start/end (${done}/${n})`;
-};
-// step through the list; with "Rejected only" on, skip anything not rejected
-function stepReview(dir) {
-  if (!rejOnly.checked) return goReview(reviewAt + dir);
-  for (let d = 1; d <= reviewList.length; d++) {
-    const i = (reviewAt + dir * d + reviewList.length * d) % reviewList.length;
-    if (review[reviewList[i]]?.status === "rejected") return goReview(i);
-  }
-  goReview(reviewAt);
-}
-function setRejOnly(on) {
-  rejOnly.checked = on;
-  localStorage.setItem(REVIEW_KEY + "RejOnly", on ? "1" : "0");
-  if (on && review[reviewList[reviewAt]]?.status !== "rejected") stepReview(1);
-  else goReview(reviewAt);
-}
-rejOnly.addEventListener("change", () => { setRejOnly(rejOnly.checked); rejOnly.blur(); });
-function startReview() {
-  reviewList = Object.keys(ends).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-  if (!reviewList.length) return;
-  reviewOn = true;
-  reviewBar.style.display = "flex";
-  const i = rejOnly.checked ? reviewList.findIndex(k => review[k]?.status === "rejected") : reviewList.findIndex(k => !review[k]?.status);
-  goReview(i < 0 ? 0 : i);
-}
-function stopReview() {
-  reviewOn = false;
-  reviewBar.style.display = "none";
-  reviewNote.blur();
-}
-function goReview(i) {
-  reviewAt = (i + reviewList.length) % reviewList.length;
-  const k = reviewList[reviewAt];
-  pinned = k; pinnedStation = null;
-  highlight(null); showPanel(true);
-  fitToLit();
-  const r = review[k], st = r?.status || "unchecked";
-  const counts = { approved: 0, rejected: 0 };
-  for (const x of reviewList) if (review[x]?.status) counts[review[x].status]++;
-  reviewBar.querySelector(".name").textContent = `${reviewAt + 1} / ${reviewList.length} · ${k}`;
-  const pill = reviewBar.querySelector(".pill");
-  pill.className = "pill " + st; pill.textContent = st === "unchecked" ? "Not checked" : st[0].toUpperCase() + st.slice(1);
-  const rej = reviewList.filter(x => review[x]?.status === "rejected"), ri = rej.indexOf(k);
-  reviewBar.querySelector(".count").textContent = `✓ ${counts.approved} · ✗ ${counts.rejected} · ${reviewList.length - counts.approved - counts.rejected} left` +
-    (rejOnly.checked ? ` · rejected ${ri < 0 ? "–" : ri + 1}/${rej.length}` : "");
-  reviewNote.value = r?.note ?? "";
-}
-function markReview(status) {
-  const k = reviewList[reviewAt], e = ends[k];
-  review[k] = { status, line: e.line, start: e.start, end: e.end, note: reviewNote.value.trim(), at: new Date().toISOString() };
-  saveReview();
-  // approve moves on; reject stays so a note can be typed (Enter then moves on)
-  if (status === "approved") stepReview(1);
-  else { goReview(reviewAt); reviewNote.focus(); }
-}
-function nextUnchecked() {
-  for (let d = 1; d <= reviewList.length; d++) {
-    const i = (reviewAt + d) % reviewList.length;
-    if (!review[reviewList[i]]?.status) return goReview(i);
-  }
-}
-function exportReview() {
-  const out = {};
-  for (const k of Object.keys(ends).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })))
-    out[k] = { line: ends[k].line, start: ends[k].start, end: ends[k].end, status: review[k]?.status ?? "unchecked", note: review[k]?.note ?? "" };
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: "application/json" }));
-  a.download = "review.json";
-  a.click();
-}
-// zoom so the lit route and its end rings fill the view
-function fitToLit() {
-  commit();
-  const boxes = [...show.children, ...bridgesG.children, ...endsG.children].filter(el => el.style.display !== "none").map(el => el.getBBox());
-  if (!boxes.length) return;
-  let x0 = Math.min(...boxes.map(b => b.x)), y0 = Math.min(...boxes.map(b => b.y));
-  let x1 = Math.max(...boxes.map(b => b.x + b.width)), y1 = Math.max(...boxes.map(b => b.y + b.height));
-  const w = Math.max(x1 - x0, 500), h = Math.max(y1 - y0, 350), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-  // extra room on the right/bottom for the panel and review bar
-  vb = [cx - w * 0.6, cy - h * 0.6, w * 1.45, h * 1.4];
-  setVB();
-}
-document.getElementById("reviewBtn").onclick = () => reviewOn ? stopReview() : startReview();
-reviewBar.addEventListener("click", e => {
-  const a = e.target.closest("[data-r]")?.dataset.r;
-  if (!a) return;
-  if (a === "prev") stepReview(-1);
-  else if (a === "next") stepReview(1);
-  else if (a === "unchecked") nextUnchecked();
-  else if (a === "export") exportReview();
-  else if (a === "exit") stopReview();
-  else markReview(a);
-});
-reviewNote.addEventListener("input", () => {
-  const k = reviewList[reviewAt];
-  if (review[k]) { review[k].note = reviewNote.value.trim(); saveReview(); }
-  else if (reviewNote.value.trim()) { review[k] = { status: "", line: ends[k].line, start: ends[k].start, end: ends[k].end, note: reviewNote.value.trim() }; saveReview(); }
-});
-reviewNote.addEventListener("keydown", e => {
-  e.stopPropagation();
-  if (e.key === "Enter") { reviewNote.blur(); stepReview(1); }
-  if (e.key === "Escape") reviewNote.blur();
-});
-addEventListener("keydown", e => {
-  if (!reviewOn || e.metaKey || e.ctrlKey || e.target.tagName === "INPUT") return;
-  const k = e.key.toLowerCase();
-  if (k === "a") markReview("approved");
-  else if (k === "r") markReview("rejected");
-  else if (k === "arrowright") stepReview(1);
-  else if (k === "arrowleft") stepReview(-1);
-  else if (k === "f") setRejOnly(!rejOnly.checked);
-  else if (k === "u") nextUnchecked();
-  else if (k === "escape") stopReview();
-  else return;
-  e.preventDefault();
-});
 
 function statusHtml(line) {
   if (!tflStatus) return `<div class="status none">${statusError ? "Live status unavailable (offline?)" : "Loading live status…"}</div>`;

@@ -1540,7 +1540,7 @@
   "routes": [
    "Great Western Railway 3"
   ],
-  "start": "Gatwick Airport",
+  "start": "Redhill",
   "end": "Reading",
   "alternatives": [],
   "confidence": "high",
@@ -1548,8 +1548,7 @@
   "source": "manual-fix",
   "note": null,
   "light": [
-   "Great Western Railway 13",
-   "s3394"
+   "Great Western Railway 13"
   ]
  },
  "Great Western Railway 4": {
@@ -1557,16 +1556,14 @@
   "routes": [
    "Great Western Railway 4"
   ],
-  "start": "Gatwick Airport",
+  "start": "Redhill",
   "end": "Reading",
   "alternatives": [],
   "confidence": "high",
   "score": 0.69,
   "source": "manual-fix",
   "note": null,
-  "light": [
-   "s3397"
-  ]
+  "light": []
  },
  "South Western Railway 6": {
   "line": "South Western Railway",
@@ -2279,7 +2276,7 @@
   "routes": [
    "Great Western Railway 13"
   ],
-  "start": "Gatwick Airport",
+  "start": "Redhill",
   "end": "Reading",
   "alternatives": [],
   "confidence": "high",
@@ -2287,8 +2284,7 @@
   "source": "manual-fix",
   "note": null,
   "light": [
-   "Great Western Railway 3",
-   "s3394"
+   "Great Western Railway 3"
   ]
  },
  "Chiltern Railways 6": {
